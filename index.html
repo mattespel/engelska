@@ -171,22 +171,13 @@
       color: var(--incorrect-text);
     }
 
-    .mode-area { display: flex; align-items: stretch; gap: 14px; }
-    .modes { display: grid; gap: 8px; flex: 1; min-width: 0; }
-
-    .scale {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .scale i { flex: 1; width: 2px; border-radius: 2px; background: linear-gradient(var(--line), var(--accent)); }
+    .modes { display: grid; gap: 8px; }
 
     .mode {
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
       width: 100%;
       padding: 14px 16px;
       text-align: left;
@@ -197,9 +188,12 @@
 
     .mode:hover { background: var(--sunken-hover); border-color: var(--accent); }
     .mode strong { display: block; font-size: 1.05rem; }
-    .mode span { display: block; color: var(--muted); font-size: 0.9rem; }
+    .mode em { display: block; font-style: normal; color: var(--muted); font-size: 0.9rem; }
+    .mode small { flex: none; color: var(--muted); opacity: 0.8; font-size: 0.82rem; }
 
-    .note { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+    .quote { margin: 34px 0 0; text-align: center; }
+    .quote blockquote { margin: 0 auto; max-width: 44ch; font: italic 1.05rem/1.55 var(--serif); }
+    .quote figcaption { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
 
     /* ---------- Övning ---------- */
     .quiz-top {
@@ -360,22 +354,20 @@
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Öva på fem slumpmässigt valda ord.</p>
 
-      <div class="mode-area">
-        <div class="modes" id="modeList"></div>
-        <div class="scale" aria-hidden="true"><span>Lättare</span><i></i><span>Svårare</span></div>
-      </div>
+      <div class="modes" id="modeList"></div>
 
       <p class="message" id="startMessage" role="alert"></p>
-
-      <p class="note">
-        Ju svårare övningen är, desto starkare blir minnet.
-      </p>
 
       <fieldset class="categories">
         <legend>Ordlistor</legend>
         <div class="wordlists" id="categoryList"></div>
         <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
+
+      <figure class="quote" id="quote" hidden>
+        <blockquote id="quoteText"></blockquote>
+        <figcaption id="quoteAuthor"></figcaption>
+      </figure>
     </section>
 
     <!-- Övning -->
@@ -428,6 +420,7 @@
 
 <script type="module">
   import { vocabulary } from './vocabulary.js';
+  import { quotes } from './quotes.js';
 
   // ---------- Inställningar ----------
   const SESSION_LENGTH = 5;
@@ -435,9 +428,9 @@
   const DELAY_OTHER = 2000;
 
   const MODES = [
-    { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.' },
-    { id: 'recall', name: 'Återkallning', desc: 'Tänk eller säg ditt svar högt och kontrollera om det var rätt.' },
-    { id: 'production', name: 'Produktion', desc: 'Skriv rätt svar.' }
+    { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
+    { id: 'recall', name: 'Återkallning', desc: 'Tänk eller säg ditt svar högt och kontrollera om det var rätt.', level: 'medel' },
+    { id: 'production', name: 'Produktion', desc: 'Skriv rätt svar.', level: 'svår' }
   ];
 
   const PANELS = { recognition: 'options', recall: 'recall', production: 'typing' };
@@ -525,11 +518,11 @@
   }
 
   function buildModes() {
-    $('modeList').replaceChildren(...MODES.map(({ id, name, desc }) => {
+    $('modeList').replaceChildren(...MODES.map(({ id, name, desc, level }) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'mode';
-      button.innerHTML = `<strong>${name}</strong><span>${desc}</span>`;
+      button.innerHTML = `<span><strong>${name}</strong><em>${desc}</em></span><small>${level}</small>`;
       button.onclick = () => startSession(id);
       return button;
     }));
@@ -543,6 +536,26 @@
     setMessage('');
     updateToggleLabel();
   };
+
+  // Visar ett nytt citat varje gång startsidan visas. Alla citat visas en gång
+  // i slumpmässig ordning innan något upprepas.
+  let quoteQueue = [];
+  let lastQuote = null;
+
+  function showQuote() {
+    $('quote').hidden = !quotes.length;
+    if (!quotes.length) return;
+
+    if (!quoteQueue.length) {
+      quoteQueue = shuffle(quotes);
+      if (quoteQueue.length > 1 && quoteQueue.at(-1) === lastQuote) quoteQueue.unshift(quoteQueue.pop());
+    }
+
+    lastQuote = quoteQueue.pop();
+    $('quoteText').textContent = `“${lastQuote.text}”`;
+    $('quoteAuthor').textContent = lastQuote.author ? `– ${lastQuote.author}` : '';
+    $('quoteAuthor').hidden = !lastQuote.author;
+  }
 
   // ---------- Bedömning av skrivna svar ----------
   const LEADING_WORDS = new Set(['to', 'a', 'an', 'the']);
@@ -651,6 +664,7 @@
   function backToMenu() {
     clearTimeout(timer);
     show('startScreen');
+    showQuote();
   }
 
   function showQuestion() {
@@ -800,6 +814,7 @@
 
   buildCategories();
   buildModes();
+  showQuote();
   updateThemeLabel();
   updateSoundLabel();
 </script>
