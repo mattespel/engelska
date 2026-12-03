@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="sv">
 <head>
@@ -7,9 +6,7 @@
   <title>Bygg upp ditt engelska ordförråd</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -32,17 +29,9 @@
       box-shadow: 0 4px 20px rgba(0,0,0,0.06);
     }
 
-    h1 {
-      text-align: center;
-      margin-top: 0;
-      font-size: 1.7rem;
-    }
+    h1 { text-align: center; margin-top: 0; font-size: 1.7rem; }
 
-    .subtitle {
-      text-align: center;
-      color: #777;
-      margin-bottom: 30px;
-    }
+    .subtitle { text-align: center; color: #777; margin-bottom: 30px; }
 
     button {
       font: inherit;
@@ -53,33 +42,14 @@
       transition: background 0.2s;
     }
 
-    button:focus-visible {
-      outline: 3px solid #6b9ce8;
-      outline-offset: 3px;
-    }
+    button:focus-visible { outline: 3px solid #6b9ce8; outline-offset: 3px; }
 
-    .primary {
-      background: #315fce;
-      color: white;
-      width: 100%;
-      font-weight: 600;
-    }
+    .primary { background: #315fce; color: white; width: 100%; font-weight: 600; }
+    .primary:hover { background: #244ba9; }
 
-    .primary:hover {
-      background: #244ba9;
-    }
+    .start-screen { text-align: center; }
 
-    .start-screen {
-      text-align: center;
-    }
-
-    .progress {
-      color: #777;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
+    .progress { color: #777; font-size: 0.9rem; margin-bottom: 12px; }
 
     .progress-bar {
       height: 6px;
@@ -89,18 +59,7 @@
       overflow: hidden;
     }
 
-    .progress-fill {
-      height: 100%;
-      background: #315fce;
-      transition: width 0.3s;
-    }
-
-    .question-label {
-      text-align: center;
-      color: #888;
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
+    .progress-fill { height: 100%; background: #315fce; transition: width 0.3s; }
 
     .word {
       text-align: center;
@@ -109,11 +68,7 @@
       margin: 15px 0 35px;
     }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .options { display: flex; flex-direction: column; gap: 12px; }
 
     .option {
       background: #f2f3f6;
@@ -124,80 +79,46 @@
       font-size: 1rem;
     }
 
-    .option:hover:not(:disabled) {
-      background: #e8ebf2;
-    }
+    .option:hover:not(:disabled) { background: #e8ebf2; }
+    .option:disabled { cursor: default; opacity: 1; }
 
-    .option:disabled {
-      cursor: default;
-      opacity: 1;
-    }
+    .option.correct { background: #e1f4e7; border-color: #42a36a; color: #226b3e; }
+    .option.incorrect { background: #fbe5e5; border-color: #d96b6b; color: #a52e2e; }
 
-    .option.correct {
-      background: #e1f4e7;
-      border-color: #42a36a;
-      color: #226b3e;
-    }
+    .results { text-align: center; }
 
-    .option.incorrect {
-      background: #fbe5e5;
-      border-color: #d96b6b;
-      color: #a52e2e;
-    }
-
-    .results {
-      text-align: center;
-    }
-
-    .score {
-      font-size: 3rem;
-      font-weight: 700;
-      margin: 20px 0 5px;
-      color: #315fce;
-    }
-
-    .score-label {
-      color: #777;
-      margin-bottom: 30px;
-    }
+    .score { font-size: 3rem; font-weight: 700; margin: 20px 0 5px; color: #315fce; }
+    .score-label { color: #777; margin-bottom: 30px; }
 
     .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       text-align: left;
       margin: 25px 0;
     }
 
     .result-item {
-      padding: 13px 0;
-      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 2px solid transparent;
     }
 
-    .result-item strong {
-      display: block;
-      margin-bottom: 4px;
-    }
+    .result-item.correct { background: #e1f4e7; border-color: #42a36a; color: #226b3e; }
+    .result-item.incorrect { background: #fbe5e5; border-color: #d96b6b; color: #a52e2e; }
 
-    .result-item .answer {
-      color: #777;
-      font-size: 0.9rem;
-    }
+    .result-item .pair { font-weight: 600; }
+    .result-item .mark { font-weight: 700; }
 
-    .result-item .status {
-      font-size: 0.85rem;
-      margin-top: 4px;
-    }
-
-    .hidden {
-      display: none;
-    }
+    .hidden { display: none; }
 
     @media (max-width: 480px) {
-      .container {
-        padding: 25px 20px;
-      }
-
-      .word {
-        font-size: 1.7rem;
-      }
+      .container { padding: 25px 20px; }
+      .word { font-size: 1.7rem; }
     }
   </style>
 </head>
@@ -206,14 +127,12 @@
 
 <div class="container">
 
-  <!-- Startsida -->
+  <!-- Startsida / meny -->
   <section id="startScreen" class="start-screen">
     <h1>Bygg upp ditt engelska ordförråd</h1>
     <p class="subtitle">Träna på engelska och svenska</p>
     <p>Öva på fem slumpmässigt valda ord.</p>
-    <button class="primary" id="startButton">
-      Starta
-    </button>
+    <button class="primary" id="startButton">Starta</button>
   </section>
 
   <!-- Frågesida -->
@@ -221,14 +140,11 @@
 
     <div class="progress">
       <span id="questionCounter"></span>
-      <span id="scoreCounter"></span>
     </div>
 
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
     </div>
-
-    <p class="question-label">Vad betyder ordet på engelska?</p>
 
     <div class="word" id="questionWord"></div>
 
@@ -248,9 +164,7 @@
 
     <div class="result-list" id="resultList"></div>
 
-    <button class="primary" id="restartButton">
-      Försök igen
-    </button>
+    <button class="primary" id="menuButton">Tillbaka till menyn</button>
 
   </section>
 
@@ -262,7 +176,8 @@
 
   // Inställningar
   const SESSION_LENGTH = 5;
-  const NEXT_QUESTION_DELAY = 1000;
+  const DELAY_CORRECT = 1000;
+  const DELAY_INCORRECT = 2000;
 
   // Tillstånd
   let questions = [];
@@ -278,7 +193,7 @@
   const resultsScreen = document.getElementById('resultsScreen');
 
   const startButton = document.getElementById('startButton');
-  const restartButton = document.getElementById('restartButton');
+  const menuButton = document.getElementById('menuButton');
 
   // Blanda en array slumpmässigt
   function shuffle(array) {
@@ -309,10 +224,7 @@
 
     questions = selectedWords.map(word => {
 
-      const distractors = pickRandom(
-        word.multipleChoice || [],
-        2
-      );
+      const distractors = pickRandom(word.multipleChoice || [], 2);
 
       if (distractors.length < 2) {
         throw new Error(
@@ -320,16 +232,9 @@
         );
       }
 
-      const options = shuffle([
-        word.english.main,
-        ...distractors
-      ]);
+      const options = shuffle([word.english.main, ...distractors]);
 
-      return {
-        word,
-        options,
-        correctAnswer: word.english.main
-      };
+      return { word, options, correctAnswer: word.english.main };
 
     });
 
@@ -360,6 +265,15 @@
     showQuestion();
   }
 
+  // Tillbaka till menyn
+  function backToMenu() {
+    clearTimeout(nextQuestionTimer);
+
+    resultsScreen.classList.add('hidden');
+    quizScreen.classList.add('hidden');
+    startScreen.classList.remove('hidden');
+  }
+
   // Visa aktuell fråga
   function showQuestion() {
 
@@ -369,9 +283,6 @@
 
     document.getElementById('questionCounter').textContent =
       `Fråga ${currentQuestion + 1} av ${SESSION_LENGTH}`;
-
-    document.getElementById('scoreCounter').textContent =
-      `Poäng: ${score}`;
 
     document.getElementById('progressFill').style.width =
       `${(currentQuestion / SESSION_LENGTH) * 100}%`;
@@ -407,8 +318,7 @@
 
     const question = questions[currentQuestion];
 
-    const isCorrect =
-      selectedAnswer === question.correctAnswer;
+    const isCorrect = selectedAnswer === question.correctAnswer;
 
     if (isCorrect) {
       score++;
@@ -422,9 +332,7 @@
     });
 
     // Markera svarsalternativen
-    const buttons = document.querySelectorAll('.option');
-
-    buttons.forEach(button => {
+    document.querySelectorAll('.option').forEach(button => {
 
       button.disabled = true;
 
@@ -432,23 +340,17 @@
         button.classList.add('correct');
       }
 
-      if (
-        button.textContent === selectedAnswer &&
-        !isCorrect
-      ) {
+      if (button.textContent === selectedAnswer && !isCorrect) {
         button.classList.add('incorrect');
       }
 
     });
 
-    // Uppdatera poängen
-    document.getElementById('scoreCounter').textContent =
-      `Poäng: ${score}`;
-
-    // Gå automatiskt vidare efter en sekund
-    nextQuestionTimer = setTimeout(() => {
-      nextQuestion();
-    }, NEXT_QUESTION_DELAY);
+    // Gå vidare automatiskt – längre paus efter ett fel svar
+    nextQuestionTimer = setTimeout(
+      nextQuestion,
+      isCorrect ? DELAY_CORRECT : DELAY_INCORRECT
+    );
 
   }
 
@@ -471,45 +373,33 @@
     quizScreen.classList.add('hidden');
     resultsScreen.classList.remove('hidden');
 
-    document.getElementById('progressFill').style.width = '100%';
-
     document.getElementById('finalScore').textContent =
       `${score}/${SESSION_LENGTH}`;
 
-    const percentage = Math.round(
-      (score / SESSION_LENGTH) * 100
-    );
+    const percentage = Math.round((score / SESSION_LENGTH) * 100);
 
     document.getElementById('finalScoreLabel').textContent =
       `${percentage}% rätt`;
 
     const resultList = document.getElementById('resultList');
-
     resultList.innerHTML = '';
 
     results.forEach(result => {
 
       const item = document.createElement('div');
-      item.className = 'result-item';
+      item.className = `result-item ${result.isCorrect ? 'correct' : 'incorrect'}`;
 
-      const word = document.createElement('strong');
-      word.textContent = result.swedish;
+      const pair = document.createElement('span');
+      pair.className = 'pair';
+      pair.textContent = `${result.swedish} – ${result.correctAnswer}`;
 
-      const answer = document.createElement('div');
-      answer.className = 'answer';
+      // Symbol så att resultatet inte bara förmedlas med färg
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+      mark.textContent = result.isCorrect ? '✓' : '✗';
+      mark.setAttribute('aria-label', result.isCorrect ? 'Rätt' : 'Fel');
 
-      answer.textContent = result.isCorrect
-        ? result.correctAnswer
-        : `Ditt svar: ${result.selectedAnswer} · Rätt svar: ${result.correctAnswer}`;
-
-      const status = document.createElement('div');
-      status.className = 'status';
-
-      status.textContent = result.isCorrect
-        ? '✓'
-        : '✗';
-
-      item.append(word, answer, status);
+      item.append(pair, mark);
       resultList.appendChild(item);
 
     });
@@ -520,7 +410,6 @@
   document.addEventListener('keydown', event => {
     if (quizScreen.classList.contains('hidden') || answered) return;
 
-    // Ignorera genvägar om fokus ligger i ett skrivbart fält.
     if (
       event.target instanceof HTMLInputElement ||
       event.target instanceof HTMLTextAreaElement ||
@@ -529,9 +418,7 @@
 
     if (!['1', '2', '3'].includes(event.key)) return;
 
-    const optionIndex = Number(event.key) - 1;
-    const optionButtons = document.querySelectorAll('.option');
-    const selectedButton = optionButtons[optionIndex];
+    const selectedButton = document.querySelectorAll('.option')[Number(event.key) - 1];
 
     if (selectedButton && !selectedButton.disabled) {
       event.preventDefault();
@@ -541,7 +428,7 @@
 
   // Händelser
   startButton.addEventListener('click', startSession);
-  restartButton.addEventListener('click', startSession);
+  menuButton.addEventListener('click', backToMenu);
 
 </script>
 
