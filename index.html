@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glosträning</title>
+  <title>Bygg upp ditt engelska ordförråd</title>
 
   <style>
     * {
@@ -206,11 +206,10 @@
 
 <div class="container">
 
-  <h1>Glosförhör</h1>
-  <p class="subtitle">Träna på engelska och svenska</p>
-
   <!-- Startsida -->
   <section id="startScreen" class="start-screen">
+    <h1>Bygg upp ditt engelska ordförråd</h1>
+    <p class="subtitle">Träna på engelska och svenska</p>
     <p>Öva på fem slumpmässigt valda ord.</p>
     <button class="primary" id="startButton">
       Starta
@@ -516,6 +515,29 @@
     });
 
   }
+
+  // Tangentbordsgenvägar: tryck 1, 2 eller 3 för att välja ett svar.
+  document.addEventListener('keydown', event => {
+    if (quizScreen.classList.contains('hidden') || answered) return;
+
+    // Ignorera genvägar om fokus ligger i ett skrivbart fält.
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target.isContentEditable
+    ) return;
+
+    if (!['1', '2', '3'].includes(event.key)) return;
+
+    const optionIndex = Number(event.key) - 1;
+    const optionButtons = document.querySelectorAll('.option');
+    const selectedButton = optionButtons[optionIndex];
+
+    if (selectedButton && !selectedButton.disabled) {
+      event.preventDefault();
+      selectedButton.click();
+    }
+  });
 
   // Händelser
   startButton.addEventListener('click', startSession);
