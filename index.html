@@ -136,57 +136,42 @@
     :root:not([data-theme="dark"]) .icon-sun { display: none; }
 
     /* ---------- Startsida ---------- */
-    .lede { color: var(--muted); margin: 8px 0 26px; }
+    .lede { color: var(--muted); margin: 8px 0 24px; }
 
-    .categories { border: 0; padding: 0; margin: 0; }
+    .categories { border: 0; padding: 0; margin: 30px 0 0; }
     .categories legend { font-weight: 600; font-size: 0.95rem; padding: 0 0 10px; }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .wordlists { display: grid; gap: 6px; }
 
-    .chip {
-      display: inline-flex;
+    .wordlist {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
+      gap: 12px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.92rem;
+      border-radius: 10px;
       cursor: pointer;
       user-select: none;
     }
 
-    .chip:hover { border-color: var(--muted); }
-    .chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
-    .chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .chip input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
-    .chip small { color: var(--muted); font-size: 0.82rem; }
+    .wordlist:hover { border-color: var(--muted); }
+    .wordlist:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+    .wordlist:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wordlist input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
+    .wordlist small { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 0.82rem; }
 
     .message {
       min-height: 1.4em;
-      margin: 12px 0 0;
+      margin: 10px 0 0;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--incorrect-text);
     }
 
-    .scale {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 18px 0 8px;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .scale i { flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--line), var(--accent)); }
-
     .modes { display: grid; gap: 8px; }
 
     .mode {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      display: block;
       width: 100%;
       padding: 14px 16px;
       text-align: left;
@@ -197,16 +182,9 @@
 
     .mode:hover { background: var(--sunken-hover); border-color: var(--accent); }
     .mode strong { display: block; font-size: 1.05rem; }
-    .mode span span { display: block; color: var(--muted); font-size: 0.9rem; }
+    .mode span { display: block; color: var(--muted); font-size: 0.9rem; }
 
-    .level { display: flex; align-items: flex-end; gap: 3px; flex: none; }
-    .level i { width: 6px; border-radius: 2px; background: var(--faint); }
-    .level i:nth-child(1) { height: 9px; }
-    .level i:nth-child(2) { height: 15px; }
-    .level i:nth-child(3) { height: 21px; }
-    .level i.on { background: var(--accent); }
-
-    .note { color: var(--muted); font-size: 0.9rem; margin: 20px 0 0; }
+    .note { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
 
     /* ---------- Övning ---------- */
     .quiz-top {
@@ -261,14 +239,18 @@
       border-radius: 6px;
     }
 
-    .recall-prompt { color: var(--muted); text-align: center; margin: 0 0 20px; }
+    /* Text och knappar ligger i samma ruta, så rutan ändrar inte storlek när svaret visas */
+    .stack { display: grid; }
+    .stack > * { grid-area: 1 / 1; }
 
-    .revealed {
-      font: 600 1.8rem/1.2 var(--serif);
-      color: var(--accent);
-      text-align: center;
-      margin: 0 0 24px;
-    }
+    .recall-text { align-items: center; margin-bottom: 32px; }
+    .recall-text > * { margin: 0; text-align: center; }
+    .recall-prompt { color: var(--muted); }
+    .revealed { font: 600 1.8rem/1.2 var(--serif); color: var(--accent); }
+
+    #recall .revealed, #recall .grades { visibility: hidden; }
+    #recall[data-revealed] :is(.revealed, .grades) { visibility: visible; }
+    #recall[data-revealed] :is(.recall-prompt, #revealButton) { visibility: hidden; }
 
     .grades { display: flex; gap: 10px; }
 
@@ -359,20 +341,19 @@
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Träna på engelska och svenska. Öva på fem slumpmässigt valda ord.</p>
 
-      <fieldset class="categories">
-        <legend>Kategorier</legend>
-        <div class="chips" id="categoryList"></div>
-        <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
-      </fieldset>
+      <div class="modes" id="modeList"></div>
 
       <p class="message" id="startMessage" role="alert"></p>
-
-      <div class="scale" aria-hidden="true"><span>Lättare</span><i></i><span>Mer utmanande</span></div>
-      <div class="modes" id="modeList"></div>
 
       <p class="note">
         Det är svårare att komma på ett ord själv än att känna igen det – och just därför lär du dig mer. Det är okej om det känns knepigt.
       </p>
+
+      <fieldset class="categories">
+        <legend>Ordlistor</legend>
+        <div class="wordlists" id="categoryList"></div>
+        <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
+      </fieldset>
     </section>
 
     <!-- Övning -->
@@ -390,10 +371,12 @@
 
       <!-- Återkallning -->
       <div id="recall" hidden>
-        <p class="recall-prompt" id="recallPrompt">Säg det tyst eller högt på engelska.</p>
-        <button class="secondary" id="revealButton" type="button">Visa svaret</button>
-        <div id="recallReveal" hidden>
+        <div class="stack recall-text">
+          <p class="recall-prompt">Säg det tyst eller högt på engelska.</p>
           <p class="revealed" id="revealed"></p>
+        </div>
+        <div class="stack">
+          <button class="secondary" id="revealButton" type="button">Visa svaret</button>
           <div class="grades">
             <button class="grade incorrect" id="gradeWrong" type="button">Jag hade fel</button>
             <button class="grade correct" id="gradeRight" type="button">Jag hade rätt</button>
@@ -494,7 +477,7 @@
 
     $('categoryList').replaceChildren(...[...counts].map(([category, count]) => {
       const label = document.createElement('label');
-      label.className = 'chip';
+      label.className = 'wordlist';
       label.innerHTML = '<input type="checkbox" checked><span></span><small></small>';
       label.querySelector('input').value = category;
       label.querySelector('span').textContent = category;
@@ -506,15 +489,11 @@
   }
 
   function buildModes() {
-    $('modeList').replaceChildren(...MODES.map(({ id, name, desc }, i) => {
+    $('modeList').replaceChildren(...MODES.map(({ id, name, desc }) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'mode';
-      button.innerHTML = `
-        <span><strong>${name}</strong><span>${desc}</span></span>
-        <span class="level" role="img" aria-label="Svårighetsgrad ${i + 1} av ${MODES.length}">
-          ${MODES.map((_, n) => `<i${n <= i ? ' class="on"' : ''}></i>`).join('')}
-        </span>`;
+      button.innerHTML = `<strong>${name}</strong><span>${desc}</span>`;
       button.onclick = () => startSession(id);
       return button;
     }));
@@ -600,12 +579,12 @@
     clearTimeout(timer);
 
     const chosen = new Set(selectedCategories());
-    if (!chosen.size) return setMessage('Välj minst en kategori.');
+    if (!chosen.size) return setMessage('Välj minst en ordlista.');
 
     const pool = vocabulary.filter(word => chosen.has(categoryOf(word)));
     if (pool.length < SESSION_LENGTH) {
       return setMessage(
-        `Det finns bara ${pool.length} ord i de valda kategorierna. Välj fler kategorier (minst ${SESSION_LENGTH} ord behövs).`
+        `Det finns bara ${pool.length} ord i de valda ordlistorna. Välj fler ordlistor (minst ${SESSION_LENGTH} ord behövs).`
       );
     }
 
@@ -699,11 +678,7 @@
   }
 
   // ---------- Återkallning ----------
-  function setRevealed(shown) {
-    $('recallPrompt').hidden = shown;
-    $('revealButton').hidden = shown;
-    $('recallReveal').hidden = !shown;
-  }
+  const setRevealed = shown => $('recall').toggleAttribute('data-revealed', shown);
 
   function renderRecall(question) {
     $('revealed').textContent = question.correctAnswer;
