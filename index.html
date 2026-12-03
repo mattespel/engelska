@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swedish Vocabulary Practice</title>
+  <title>Glosträning</title>
 
   <style>
     * {
@@ -145,31 +145,6 @@
       color: #a52e2e;
     }
 
-    .feedback {
-      margin-top: 22px;
-      padding: 15px;
-      border-radius: 8px;
-      display: none;
-      line-height: 1.5;
-    }
-
-    .feedback.correct {
-      display: block;
-      background: #e1f4e7;
-      color: #226b3e;
-    }
-
-    .feedback.incorrect {
-      display: block;
-      background: #fbe5e5;
-      color: #a52e2e;
-    }
-
-    .next-button {
-      margin-top: 20px;
-      display: none;
-    }
-
     .results {
       text-align: center;
     }
@@ -231,18 +206,18 @@
 
 <div class="container">
 
-  <h1>Swedish Vocabulary</h1>
-  <p class="subtitle">Practice your Swedish – English vocabulary</p>
+  <h1>Glosförhör</h1>
+  <p class="subtitle">Träna på engelska och svenska</p>
 
-  <!-- Start screen -->
+  <!-- Startsida -->
   <section id="startScreen" class="start-screen">
-    <p>Test your vocabulary with five random words.</p>
+    <p>Öva på fem slumpmässigt valda ord.</p>
     <button class="primary" id="startButton">
-      Start session
+      Starta
     </button>
   </section>
 
-  <!-- Quiz screen -->
+  <!-- Frågesida -->
   <section id="quizScreen" class="hidden">
 
     <div class="progress">
@@ -254,34 +229,28 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <p class="question-label">What does this word mean in English?</p>
+    <p class="question-label">Vad betyder ordet på engelska?</p>
 
     <div class="word" id="questionWord"></div>
 
     <div class="options" id="options"></div>
 
-    <div class="feedback" id="feedback" aria-live="polite"></div>
-
-    <button class="primary next-button" id="nextButton">
-      Next question
-    </button>
-
   </section>
 
-  <!-- Results screen -->
+  <!-- Resultatsida -->
   <section id="resultsScreen" class="results hidden">
 
-    <h2>Session complete!</h2>
+    <h2>Förhöret är klart!</h2>
 
     <div class="score" id="finalScore"></div>
     <div class="score-label" id="finalScoreLabel"></div>
 
-    <h3>Review your answers</h3>
+    <h3>Dina svar</h3>
 
     <div class="result-list" id="resultList"></div>
 
     <button class="primary" id="restartButton">
-      Start another session
+      Försök igen
     </button>
 
   </section>
@@ -292,56 +261,55 @@
 
   import { vocabulary } from './vocabulary.js';
 
-  // Session settings
+  // Inställningar
   const SESSION_LENGTH = 5;
+  const NEXT_QUESTION_DELAY = 1000;
 
-  // State
+  // Tillstånd
   let questions = [];
   let currentQuestion = 0;
   let score = 0;
   let results = [];
+  let answered = false;
+  let nextQuestionTimer = null;
 
-  // Elements
+  // Element
   const startScreen = document.getElementById('startScreen');
   const quizScreen = document.getElementById('quizScreen');
   const resultsScreen = document.getElementById('resultsScreen');
 
   const startButton = document.getElementById('startButton');
   const restartButton = document.getElementById('restartButton');
-  const nextButton = document.getElementById('nextButton');
 
-  // Utility: randomly shuffle an array
+  // Blanda en array slumpmässigt
   function shuffle(array) {
     const shuffled = [...array];
 
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
 
     return shuffled;
   }
 
-  // Utility: pick random items from an array
+  // Välj slumpmässiga element
   function pickRandom(array, count) {
     return shuffle(array).slice(0, count);
   }
 
-  // Create a session of random questions
+  // Skapa ett nytt förhör
   function createSession() {
 
     if (vocabulary.length < SESSION_LENGTH) {
-      alert(`You need at least ${SESSION_LENGTH} vocabulary items.`);
+      alert(`Du behöver minst ${SESSION_LENGTH} glosor.`);
       return false;
     }
 
-    // Select five unique vocabulary items
     const selectedWords = pickRandom(vocabulary, SESSION_LENGTH);
 
     questions = selectedWords.map(word => {
 
-      // Pick two random distractors
       const distractors = pickRandom(
         word.multipleChoice || [],
         2
@@ -349,11 +317,10 @@
 
       if (distractors.length < 2) {
         throw new Error(
-          `Vocabulary item "${word.swedish.main}" needs at least two multipleChoice options.`
+          `Glosan "${word.swedish.main}" behöver minst två svarsalternativ i multipleChoice.`
         );
       }
 
-      // Combine correct answer and distractors
       const options = shuffle([
         word.english.main,
         ...distractors
@@ -370,8 +337,10 @@
     return true;
   }
 
-  // Start or restart a session
+  // Starta förhöret
   function startSession() {
+
+    clearTimeout(nextQuestionTimer);
 
     try {
       if (!createSession()) return;
@@ -383,6 +352,7 @@
     currentQuestion = 0;
     score = 0;
     results = [];
+    answered = false;
 
     startScreen.classList.add('hidden');
     resultsScreen.classList.add('hidden');
@@ -391,16 +361,18 @@
     showQuestion();
   }
 
-  // Display the current question
+  // Visa aktuell fråga
   function showQuestion() {
+
+    answered = false;
 
     const question = questions[currentQuestion];
 
     document.getElementById('questionCounter').textContent =
-      `Question ${currentQuestion + 1} of ${SESSION_LENGTH}`;
+      `Fråga ${currentQuestion + 1} av ${SESSION_LENGTH}`;
 
     document.getElementById('scoreCounter').textContent =
-      `Score: ${score}`;
+      `Poäng: ${score}`;
 
     document.getElementById('progressFill').style.width =
       `${(currentQuestion / SESSION_LENGTH) * 100}%`;
@@ -411,15 +383,6 @@
     const optionsContainer = document.getElementById('options');
     optionsContainer.innerHTML = '';
 
-    // Reset feedback and next button
-    const feedback = document.getElementById('feedback');
-
-    feedback.className = 'feedback';
-    feedback.textContent = '';
-
-    nextButton.style.display = 'none';
-
-    // Create answer buttons
     question.options.forEach(option => {
 
       const button = document.createElement('button');
@@ -437,8 +400,11 @@
 
   }
 
-  // Check the student's answer
+  // Kontrollera svaret
   function checkAnswer(selectedAnswer) {
+
+    if (answered) return;
+    answered = true;
 
     const question = questions[currentQuestion];
 
@@ -449,7 +415,6 @@
       score++;
     }
 
-    // Save result
     results.push({
       swedish: question.word.swedish.main,
       correctAnswer: question.correctAnswer,
@@ -457,7 +422,7 @@
       isCorrect
     });
 
-    // Disable all answer buttons
+    // Markera svarsalternativen
     const buttons = document.querySelectorAll('.option');
 
     buttons.forEach(button => {
@@ -477,34 +442,18 @@
 
     });
 
-    // Display feedback
-    const feedback = document.getElementById('feedback');
-
-    if (isCorrect) {
-      feedback.textContent = 'Correct! Well done.';
-      feedback.className = 'feedback correct';
-    } else {
-      feedback.textContent =
-        `Not quite. The correct answer is "${question.correctAnswer}".`;
-
-      feedback.className = 'feedback incorrect';
-    }
-
-    // Update score
+    // Uppdatera poängen
     document.getElementById('scoreCounter').textContent =
-      `Score: ${score}`;
+      `Poäng: ${score}`;
 
-    // Show next button
-    nextButton.textContent =
-      currentQuestion === SESSION_LENGTH - 1
-        ? 'See results'
-        : 'Next question';
-
-    nextButton.style.display = 'block';
+    // Gå automatiskt vidare efter en sekund
+    nextQuestionTimer = setTimeout(() => {
+      nextQuestion();
+    }, NEXT_QUESTION_DELAY);
 
   }
 
-  // Move to next question
+  // Nästa fråga
   function nextQuestion() {
 
     currentQuestion++;
@@ -517,7 +466,7 @@
 
   }
 
-  // Display final results
+  // Visa resultatet
   function showResults() {
 
     quizScreen.classList.add('hidden');
@@ -533,9 +482,8 @@
     );
 
     document.getElementById('finalScoreLabel').textContent =
-      `${percentage}% correct`;
+      `${percentage}% rätt`;
 
-    // Build answer review
     const resultList = document.getElementById('resultList');
 
     resultList.innerHTML = '';
@@ -553,14 +501,14 @@
 
       answer.textContent = result.isCorrect
         ? result.correctAnswer
-        : `Your answer: ${result.selectedAnswer} · Correct: ${result.correctAnswer}`;
+        : `Ditt svar: ${result.selectedAnswer} · Rätt svar: ${result.correctAnswer}`;
 
       const status = document.createElement('div');
       status.className = 'status';
 
       status.textContent = result.isCorrect
-        ? '✓ Correct'
-        : '✗ Incorrect';
+        ? '✓'
+        : '✗';
 
       item.append(word, answer, status);
       resultList.appendChild(item);
@@ -569,12 +517,9 @@
 
   }
 
-  // Event listeners
+  // Händelser
   startButton.addEventListener('click', startSession);
-
   restartButton.addEventListener('click', startSession);
-
-  nextButton.addEventListener('click', nextQuestion);
 
 </script>
 
