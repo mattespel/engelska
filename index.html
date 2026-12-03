@@ -1,204 +1,582 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ordkoll – word practice</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef6f3;--card:#fff;--ink:#17302b;--mute:#5d7a73;--line:#cfe2dc;--easy:#3fa77a;--norm:#3f7fd6;--hard:#a8589c;--gold:#f0a030;--ok:#2f9a6b;--soft:#e2f0eb;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1a;--card:#182a27;--ink:#e6f3ef;--mute:#93b0a8;--line:#2b4540;--soft:#213a35;--easy:#5cc79a;--norm:#6fa5ee;--hard:#cf86c4;--gold:#f5b552;--ok:#5cc79a}}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
-h1,h2,.big{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:0}
-main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
-.mode{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:16px 18px;margin:10px 0;cursor:pointer;font:inherit;border-left-width:10px}
-.mode b{font-family:Fredoka,sans-serif;font-size:1.25rem;display:block}
-.mode span{color:var(--mute)}
-.mode:hover{background:var(--soft)}
-.mode.easy{border-left-color:var(--easy)}.mode.normal{border-left-color:var(--norm)}.mode.hard{border-left-color:var(--hard)}
-button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-.btn{font:600 1.05rem Fredoka,sans-serif;border:0;border-radius:16px;padding:13px 22px;cursor:pointer;background:var(--norm);color:#fff}
-.btn.ghost{background:var(--soft);color:var(--ink)}.btn.good{background:var(--ok)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.chip{border:2px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;background:var(--card);user-select:none}
-.chip:has(input:checked){background:var(--soft);border-color:var(--norm);font-weight:700}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.dots{display:flex;gap:6px;margin-bottom:18px}
-.dots i{flex:1;height:10px;border-radius:6px;background:var(--line)}
-.dots i.done{background:var(--ok)}.dots i.now{background:var(--gold)}
-.word{font-size:2.3rem;text-align:center;margin:14px 0 4px;font-family:Fredoka,sans-serif;font-weight:600;overflow-wrap:anywhere}
-.hint{text-align:center;color:var(--mute);margin:0}
-.ans{font-size:1.6rem;text-align:center;font-family:Fredoka,sans-serif;color:var(--ok);margin:14px 0 4px}
-.msg{text-align:center;min-height:1.6em;margin:10px 0 0;font-weight:700}
-input[type=text]{width:100%;font:inherit;font-size:1.3rem;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:14px;text-align:center}
-.opts{display:grid;gap:10px;margin-top:16px}
-.opt{font:600 1.15rem Fredoka,sans-serif;padding:13px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.wrong{opacity:.5}
-.cue{background:var(--soft);border-radius:14px;padding:10px 14px;margin-top:12px;text-align:center}
-.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--easy)}
-ul.sum{list-style:none;padding:0;margin:14px 0}ul.sum li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
-.tiny{font-size:.85rem;color:var(--mute)}
-a.reset{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;padding:0}
-@media (prefers-reduced-motion:no-preference){.card{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.98);opacity:.6}}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swedish Vocabulary Practice</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 20px;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+      background: #f5f6f8;
+      color: #252525;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 550px;
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      font-size: 1.7rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 20px;
+      transition: background 0.2s;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #6b9ce8;
+      outline-offset: 3px;
+    }
+
+    .primary {
+      background: #315fce;
+      color: white;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    .primary:hover {
+      background: #244ba9;
+    }
+
+    .start-screen {
+      text-align: center;
+    }
+
+    .progress {
+      color: #777;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #eee;
+      border-radius: 10px;
+      margin-bottom: 35px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #315fce;
+      transition: width 0.3s;
+    }
+
+    .question-label {
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .word {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 650;
+      margin: 15px 0 35px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      background: #f2f3f6;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .option:hover:not(:disabled) {
+      background: #e8ebf2;
+    }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 1;
+    }
+
+    .option.correct {
+      background: #e1f4e7;
+      border-color: #42a36a;
+      color: #226b3e;
+    }
+
+    .option.incorrect {
+      background: #fbe5e5;
+      border-color: #d96b6b;
+      color: #a52e2e;
+    }
+
+    .feedback {
+      margin-top: 22px;
+      padding: 15px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.5;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #e1f4e7;
+      color: #226b3e;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: #fbe5e5;
+      color: #a52e2e;
+    }
+
+    .next-button {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .results {
+      text-align: center;
+    }
+
+    .score {
+      font-size: 3rem;
+      font-weight: 700;
+      margin: 20px 0 5px;
+      color: #315fce;
+    }
+
+    .score-label {
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .result-list {
+      text-align: left;
+      margin: 25px 0;
+    }
+
+    .result-item {
+      padding: 13px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .result-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .result-item .answer {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .result-item .status {
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 20px;
+      }
+
+      .word {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<main id="app"></main>
-<script>
-/* ===== DATA: in the real repo replace this block with:
-   import { ordlistaKapitel } from './ordlista.js';  (use <script type="module">)
-   Optional extra fields per word: cue: "short example or learning hint" ===== */
-const ordlistaKapitel=[
-{kapitel:1,titel:"Trädkojan i skogen",ord:[
-{sv:"skogsstig",en:"forest path",difficulty:.25},{sv:"repstege",en:"rope ladder",difficulty:.35},{sv:"kikare",en:"binoculars",difficulty:.45},{sv:"ficklampa",en:"flashlight",difficulty:.3},{sv:"kotte",en:"pinecone",difficulty:.4},{sv:"bark",en:"tree bark",difficulty:.5},{sv:"gömställe",en:"hiding spot",difficulty:.35},{sv:"visselpipa",en:"whistle",difficulty:.4}]},
-{kapitel:2,titel:"Uppfinningarnas verkstad",ord:[
-{sv:"kugghjul",en:"gear",difficulty:.6},{sv:"batteri",en:"battery",difficulty:.25},{sv:"magnet",en:"magnet",difficulty:.2},{sv:"skruvmejsel",en:"screwdriver",difficulty:.5},{sv:"ritning",en:"blueprint",difficulty:.75},{sv:"metallfjäder",en:"spring",difficulty:.65},{sv:"knapp",en:"button",difficulty:.15},{sv:"strömbrytare",en:"switch",difficulty:.6}]},
-{kapitel:3,titel:"Havets hemliga stad",ord:[
-{sv:"korallrev",en:"coral reef",difficulty:.45},{sv:"ubåt",en:"submarine",difficulty:.4},{sv:"ankare",en:"anchor",difficulty:.5},{sv:"manet",en:"jellyfish",difficulty:.35},{sv:"djuphav",en:"deep sea",difficulty:.55},{sv:"skattkista",en:"treasure chest",difficulty:.3},{sv:"kompass",en:"compass",difficulty:.4},{sv:"strömvirvel",en:"whirlpool",difficulty:.75}]},
-{kapitel:4,titel:"Tidsresan till medeltiden",ord:[
-{sv:"riddare",en:"knight",difficulty:.3},{sv:"sköld",en:"shield",difficulty:.35},{sv:"marknadstorg",en:"marketplace",difficulty:.5},{sv:"fackla",en:"torch",difficulty:.45},{sv:"pergament",en:"parchment",difficulty:.8},{sv:"fana",en:"banner",difficulty:.7},{sv:"smedja",en:"smithy",difficulty:.85}]}];
 
-/* ===== STORAGE (localStorage only, no personal data) ===== */
-const KEY="ordkoll-v1",DAY=864e5,SESSION=10;
-let store={};try{store=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-const ALL=ordlistaKapitel.flatMap(c=>c.ord.map(w=>({...w,ch:c.kapitel})));
-const st=w=>store[w.sv]||{s:.3,iv:0,due:0,ok:0,fail:0,last:0};
-const $=id=>document.getElementById(id),app=$("app");
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const pickOne=a=>a[Math.random()*a.length|0];
+<div class="container">
 
-/* ===== SCHEDULING: memory strength + interval ===== */
-function review(w,ok){const s=st(w),n=Date.now();
- if(ok){s.s=Math.min(1,s.s+.2*(1-s.s)+.1);s.iv=s.iv?s.iv*(1.6+s.s):1;s.ok++}
- else{s.s*=.6;s.iv=.1;s.fail++}
- s.last=n;s.due=n+s.iv*DAY;store[w.sv]=s;save()}
-function hardness(w){const s=st(w),n=Date.now();
- const over=s.last?Math.max(0,Math.min(1,(n-s.due)/(DAY*Math.max(s.iv,1)))):.5;
- return .5*(1-s.s)+.3*w.difficulty+.2*over}
+  <h1>Swedish Vocabulary</h1>
+  <p class="subtitle">Practice your Swedish – English vocabulary</p>
 
-/* ===== SESSION BUILDER: controlled randomness ===== */
-const MIX={easy:[6,3,1],normal:[3,4,3],hard:[2,2,6]}; // familiar, medium, challenging
-function wsample(arr,n,wf){arr=[...arr];const out=[];
- while(out.length<n&&arr.length){const ws=arr.map(wf),t=ws.reduce((a,b)=>a+b,0);let r=Math.random()*t,i=0;
-  while(i<arr.length-1&&(r-=ws[i])>0)i++;out.push(arr.splice(i,1)[0])}return out}
-function buildSession(mode,chapters){
- let pool=ALL.filter(w=>chapters.includes(w.ch));
- const total=Math.min(SESSION,pool.length);
- const ranked=pool.map(w=>({w,h:hardness(w)})).sort((a,b)=>a.h-b.h).map(x=>x.w);
- const k=Math.ceil(ranked.length/3),F=ranked.slice(0,k),M=ranked.slice(k,2*k),H=ranked.slice(2*k);
- const [f,m,h]=MIX[mode];
- const pf=wsample(F,f,w=>1+(1-hardness(w))),pm=wsample(M,m,()=>1),ph=wsample(H,h,w=>.5+hardness(w));
- let chosen=[...pf,...pm,...ph];
- if(chosen.length<total)chosen.push(...shuffle(pool.filter(w=>!chosen.includes(w))).slice(0,total-chosen.length));
- chosen=chosen.slice(0,total);
- // begin and end on a positive note: easiest words open and close the session
- const byEase=[...chosen].sort((a,b)=>hardness(a)-hardness(b));
- const open=byEase[0],close=byEase.length>2?byEase[1]:null;
- const mid=shuffle(chosen.filter(w=>w!==open&&w!==close));
- return [open,...mid,...(close?[close]:[])].map(w=>({w,retry:0}));
-}
+  <!-- Start screen -->
+  <section id="startScreen" class="start-screen">
+    <p>Test your vocabulary with five random words.</p>
+    <button class="primary" id="startButton">
+      Start session
+    </button>
+  </section>
 
-/* ===== ANSWER CHECKING ===== */
-const norm=s=>s.toLowerCase().replace(/[.,!?']/g,"").replace(/^(to|a|an|the) /,"").replace(/\s+/g," ").trim();
-function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
- for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
- return d[a.length][b.length]}
-function judge(input,w){const x=norm(input);if(!x)return "empty";
- const answers=w.en.split("/").map(norm);
- if(answers.includes(x))return "right";
- if(answers.some(a=>a.length>=5&&lev(a,x)<=1))return "almost";return "wrong"}
-const PRAISE=["Nice one!","You got it!","Great remembering!","Brain power!","Well done!"];
-const CHEER=["No worries – now you’ve seen it. We’ll try it again soon.","Good try! Seeing it again will help it stick.","That one’s growing. It’ll come back in a moment."];
+  <!-- Quiz screen -->
+  <section id="quizScreen" class="hidden">
 
-/* ===== UI ===== */
-let chosenCh=ALL.map(w=>w.ch).filter((v,i,a)=>a.indexOf(v)===i),sess=null;
+    <div class="progress">
+      <span id="questionCounter"></span>
+      <span id="scoreCounter"></span>
+    </div>
 
-function home(){
- const solid=ALL.filter(w=>st(w).s>=.7).length,seen=ALL.filter(w=>st(w).last).length;
- const chips=ordlistaKapitel.map(c=>`<label class="chip"><input type="checkbox" value="${c.kapitel}" ${chosenCh.includes(c.kapitel)?"checked":""}> ${esc(c.titel)}</label>`).join("");
- app.innerHTML=`<h1 style="font-size:2rem;margin:6px 0 4px">What kind of practice would you like today?</h1>
- <p class="hint" style="text-align:left">10 words · about 3 minutes · you can change your mind every time</p>
- <button class="mode easy" data-m="easy"><b>Easy</b><span>Let’s build confidence</span></button>
- <button class="mode normal" data-m="normal"><b>Normal</b><span>A bit of everything</span></button>
- <button class="mode hard" data-m="hard"><b>Hard</b><span>Challenge me!</span></button>
- <div class="card" style="margin-top:18px;padding:16px 18px">
-  <b>Your words are growing</b>
-  <div class="bar"><div style="width:${solid/ALL.length*100}%"></div></div>
-  <span class="tiny">${solid} of ${ALL.length} words feel solid · ${seen} practised so far</span>
-  <p style="margin:14px 0 0"><b>Practise these chapters</b></p><div class="chips" id="chips">${chips}</div>
-  <a class="reset" id="reset">Start over (clears saved progress on this device)</a></div>`;
- app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
- $("chips").onchange=()=>{chosenCh=[...app.querySelectorAll("#chips input:checked")].map(i=>+i.value)};
- $("reset").onclick=()=>{if(confirm("Clear all saved progress on this device?")){store={};save();home()}};
-}
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
 
-function start(mode){
- if(!chosenCh.length)chosenCh=ordlistaKapitel.map(c=>c.kapitel);
- sess={mode,queue:buildSession(mode,chosenCh),i:0,done:new Set(),log:[]};card();
-}
+    <p class="question-label">What does this word mean in English?</p>
 
-function dots(){const n=sess.log.length+0,tot=new Set(sess.queue.map(q=>q.w.sv)).size;
- return `<div class="dots" aria-label="Progress: ${sess.done.size} of ${tot}">${Array.from({length:tot},(_,k)=>`<i class="${k<sess.done.size?"done":k===sess.done.size?"now":""}"></i>`).join("")}</div>`}
+    <div class="word" id="questionWord"></div>
 
-function card(){
- if(sess.i>=sess.queue.length)return summary();
- const q=sess.queue[sess.i],w=q.w;
- const r=Math.random();q.type=q.retry?(r<.5?"recall":"typed"):(r<.42?"recall":r<.85?"typed":"mc");
- const head=`${dots()}<div class="card"><p class="hint">How do you say…</p><div class="word">${esc(w.sv)}</div>`;
- if(q.type==="recall"){
-  app.innerHTML=head+`<p class="hint">Think or say it out loud, then check.</p><div class="row"><button class="btn" id="show">Show answer</button></div></div>`;
-  $("show").onclick=()=>{
-   app.innerHTML=head+`<div class="ans">${esc(w.en)}</div><p class="hint">Did you know it?</p>
-   <div class="row"><button class="btn good" id="y">I knew it</button><button class="btn ghost" id="n">Not yet</button></div></div>`;
-   $("y").onclick=()=>result(true);$("n").onclick=()=>result(false)}
- }else if(q.type==="typed"){
-  app.innerHTML=head+`<input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it in English"><p class="msg" id="msg"></p><div class="row"><button class="btn" id="ck">Check</button><button class="btn ghost" id="idk">I’m not sure</button></div></div>`;
-  const go=()=>{const v=judge($("in").value,w);if(v==="empty"){$("msg").textContent="Type your answer, or press “I’m not sure”.";return}
-   if(v==="right")result(true);else if(v==="almost")result(true,`Almost perfect! It’s spelled “${w.en}”.`);else result(false)};
-  $("ck").onclick=go;$("in").onkeydown=e=>{if(e.key==="Enter")go()};$("idk").onclick=()=>result(false);$("in").focus();
- }else{
-  const ds=shuffle(ALL.filter(x=>x.en!==w.en)).slice(0,3),opts=shuffle([w,...ds]);
-  app.innerHTML=head+`<div class="opts">${opts.map(o=>`<button class="opt" data-e="${esc(o.en)}">${esc(o.en)}</button>`).join("")}</div></div>`;
-  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-   const ok=b.dataset.e===w.en;app.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.e===w.en)x.classList.add("right");else x!==b&&x.classList.add("wrong")});
-   setTimeout(()=>result(ok),700)});
- }
-}
+    <div class="options" id="options"></div>
 
-function result(ok,note){
- const q=sess.queue[sess.i],w=q.w,first=!sess.done.has(w.sv)&&!q.retry;
- if(first)review(w,ok);else if(ok){const s=st(w);s.s=Math.min(1,s.s+.05);store[w.sv]=s;save()}
- if(ok){sess.done.add(w.sv);if(first)sess.log.push({w,ok:true})}
- else{ // show answer + cue, schedule another attempt later in this session
-  if(first)sess.log.push({w,ok:false});
-  if(q.retry<2){const at=Math.min(sess.queue.length,sess.i+1+3+q.retry);sess.queue.splice(at,0,{w,retry:q.retry+1})}
-  else sess.done.add(w.sv);
- }
- const cue=w.cue?esc(w.cue):`Hint: starts with “${esc(w.en[0])}” · ${w.en.replace(/\s/g,"").length} letters`;
- app.innerHTML=`${dots()}<div class="card"><div class="word">${esc(w.sv)}</div>
- <div class="ans" style="color:${ok?"var(--ok)":"var(--norm)"}">${esc(w.en)}</div>
- <p class="msg">${esc(note||(ok?pickOne(PRAISE):pickOne(CHEER)))}</p>
- ${ok?"":`<div class="cue">💡 ${cue}</div>`}
- <div class="row"><button class="btn" id="nx">Next</button></div></div>`;
- $("nx").onclick=()=>{sess.i++;card()};$("nx").focus();
-}
+    <div class="feedback" id="feedback" aria-live="polite"></div>
 
-function summary(){
- const good=sess.log.filter(l=>l.ok).length;
- app.innerHTML=`<h1 style="font-size:2rem;margin:6px 0">Session complete – well done!</h1>
- <div class="card"><p style="margin:0">You practised ${sess.log.length} words and remembered ${good} of them first time. Every round makes the rest easier.</p>
- <ul class="sum">${sess.log.map(l=>`<li><span>${esc(l.w.sv)} → ${esc(l.w.en)}</span><span>${l.ok?"🌳":"🌱 growing"}</span></li>`).join("")}</ul>
- <p class="tiny">Words you found tricky come back sooner. Words you knew come back later.</p>
- <div class="row"><button class="btn" id="again">Practise again</button><button class="btn ghost" id="hm">Change practice type</button></div></div>`;
- $("again").onclick=()=>start(sess.mode);$("hm").onclick=home;
-}
-home();
+    <button class="primary next-button" id="nextButton">
+      Next question
+    </button>
+
+  </section>
+
+  <!-- Results screen -->
+  <section id="resultsScreen" class="results hidden">
+
+    <h2>Session complete!</h2>
+
+    <div class="score" id="finalScore"></div>
+    <div class="score-label" id="finalScoreLabel"></div>
+
+    <h3>Review your answers</h3>
+
+    <div class="result-list" id="resultList"></div>
+
+    <button class="primary" id="restartButton">
+      Start another session
+    </button>
+
+  </section>
+
+</div>
+
+<script type="module">
+
+  import { vocabulary } from './vocabulary.js';
+
+  // Session settings
+  const SESSION_LENGTH = 5;
+
+  // State
+  let questions = [];
+  let currentQuestion = 0;
+  let score = 0;
+  let results = [];
+
+  // Elements
+  const startScreen = document.getElementById('startScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const resultsScreen = document.getElementById('resultsScreen');
+
+  const startButton = document.getElementById('startButton');
+  const restartButton = document.getElementById('restartButton');
+  const nextButton = document.getElementById('nextButton');
+
+  // Utility: randomly shuffle an array
+  function shuffle(array) {
+    const shuffled = [...array];
+
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled;
+  }
+
+  // Utility: pick random items from an array
+  function pickRandom(array, count) {
+    return shuffle(array).slice(0, count);
+  }
+
+  // Create a session of random questions
+  function createSession() {
+
+    if (vocabulary.length < SESSION_LENGTH) {
+      alert(`You need at least ${SESSION_LENGTH} vocabulary items.`);
+      return false;
+    }
+
+    // Select five unique vocabulary items
+    const selectedWords = pickRandom(vocabulary, SESSION_LENGTH);
+
+    questions = selectedWords.map(word => {
+
+      // Pick two random distractors
+      const distractors = pickRandom(
+        word.multipleChoice || [],
+        2
+      );
+
+      if (distractors.length < 2) {
+        throw new Error(
+          `Vocabulary item "${word.swedish.main}" needs at least two multipleChoice options.`
+        );
+      }
+
+      // Combine correct answer and distractors
+      const options = shuffle([
+        word.english.main,
+        ...distractors
+      ]);
+
+      return {
+        word,
+        options,
+        correctAnswer: word.english.main
+      };
+
+    });
+
+    return true;
+  }
+
+  // Start or restart a session
+  function startSession() {
+
+    try {
+      if (!createSession()) return;
+    } catch (error) {
+      alert(error.message);
+      return;
+    }
+
+    currentQuestion = 0;
+    score = 0;
+    results = [];
+
+    startScreen.classList.add('hidden');
+    resultsScreen.classList.add('hidden');
+    quizScreen.classList.remove('hidden');
+
+    showQuestion();
+  }
+
+  // Display the current question
+  function showQuestion() {
+
+    const question = questions[currentQuestion];
+
+    document.getElementById('questionCounter').textContent =
+      `Question ${currentQuestion + 1} of ${SESSION_LENGTH}`;
+
+    document.getElementById('scoreCounter').textContent =
+      `Score: ${score}`;
+
+    document.getElementById('progressFill').style.width =
+      `${(currentQuestion / SESSION_LENGTH) * 100}%`;
+
+    document.getElementById('questionWord').textContent =
+      question.word.swedish.main;
+
+    const optionsContainer = document.getElementById('options');
+    optionsContainer.innerHTML = '';
+
+    // Reset feedback and next button
+    const feedback = document.getElementById('feedback');
+
+    feedback.className = 'feedback';
+    feedback.textContent = '';
+
+    nextButton.style.display = 'none';
+
+    // Create answer buttons
+    question.options.forEach(option => {
+
+      const button = document.createElement('button');
+
+      button.className = 'option';
+      button.textContent = option;
+
+      button.addEventListener('click', () => {
+        checkAnswer(option);
+      });
+
+      optionsContainer.appendChild(button);
+
+    });
+
+  }
+
+  // Check the student's answer
+  function checkAnswer(selectedAnswer) {
+
+    const question = questions[currentQuestion];
+
+    const isCorrect =
+      selectedAnswer === question.correctAnswer;
+
+    if (isCorrect) {
+      score++;
+    }
+
+    // Save result
+    results.push({
+      swedish: question.word.swedish.main,
+      correctAnswer: question.correctAnswer,
+      selectedAnswer,
+      isCorrect
+    });
+
+    // Disable all answer buttons
+    const buttons = document.querySelectorAll('.option');
+
+    buttons.forEach(button => {
+
+      button.disabled = true;
+
+      if (button.textContent === question.correctAnswer) {
+        button.classList.add('correct');
+      }
+
+      if (
+        button.textContent === selectedAnswer &&
+        !isCorrect
+      ) {
+        button.classList.add('incorrect');
+      }
+
+    });
+
+    // Display feedback
+    const feedback = document.getElementById('feedback');
+
+    if (isCorrect) {
+      feedback.textContent = 'Correct! Well done.';
+      feedback.className = 'feedback correct';
+    } else {
+      feedback.textContent =
+        `Not quite. The correct answer is "${question.correctAnswer}".`;
+
+      feedback.className = 'feedback incorrect';
+    }
+
+    // Update score
+    document.getElementById('scoreCounter').textContent =
+      `Score: ${score}`;
+
+    // Show next button
+    nextButton.textContent =
+      currentQuestion === SESSION_LENGTH - 1
+        ? 'See results'
+        : 'Next question';
+
+    nextButton.style.display = 'block';
+
+  }
+
+  // Move to next question
+  function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < SESSION_LENGTH) {
+      showQuestion();
+    } else {
+      showResults();
+    }
+
+  }
+
+  // Display final results
+  function showResults() {
+
+    quizScreen.classList.add('hidden');
+    resultsScreen.classList.remove('hidden');
+
+    document.getElementById('progressFill').style.width = '100%';
+
+    document.getElementById('finalScore').textContent =
+      `${score}/${SESSION_LENGTH}`;
+
+    const percentage = Math.round(
+      (score / SESSION_LENGTH) * 100
+    );
+
+    document.getElementById('finalScoreLabel').textContent =
+      `${percentage}% correct`;
+
+    // Build answer review
+    const resultList = document.getElementById('resultList');
+
+    resultList.innerHTML = '';
+
+    results.forEach(result => {
+
+      const item = document.createElement('div');
+      item.className = 'result-item';
+
+      const word = document.createElement('strong');
+      word.textContent = result.swedish;
+
+      const answer = document.createElement('div');
+      answer.className = 'answer';
+
+      answer.textContent = result.isCorrect
+        ? result.correctAnswer
+        : `Your answer: ${result.selectedAnswer} · Correct: ${result.correctAnswer}`;
+
+      const status = document.createElement('div');
+      status.className = 'status';
+
+      status.textContent = result.isCorrect
+        ? '✓ Correct'
+        : '✗ Incorrect';
+
+      item.append(word, answer, status);
+      resultList.appendChild(item);
+
+    });
+
+  }
+
+  // Event listeners
+  startButton.addEventListener('click', startSession);
+
+  restartButton.addEventListener('click', startSession);
+
+  nextButton.addEventListener('click', nextQuestion);
+
 </script>
+
 </body>
 </html>
