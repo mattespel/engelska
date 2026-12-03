@@ -11,10 +11,6 @@ export const quotes = [
     author: 'Mark McDaniel'
   },
   {
-    text: 'Our brains are like a forest, and your memory is in there somewhere. The more times you make a path to that memory, the better the path is, so that the next time you need the memory, it’s going to be easier to find it.',
-    author: 'Henry Roediger'
-  },
-  {
     text: 'Memory is the mother of all wisdom.',
     author: 'Aischylos'
   },
