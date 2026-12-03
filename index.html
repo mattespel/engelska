@@ -479,7 +479,7 @@
   const soundEnabled = () => root.dataset.sound !== 'off';
 
   const SOUNDS = Object.fromEntries(
-    ['correct', 'verycorrect', 'wrong'].map(name => [name, new Audio(`assets/sounds/${name}.ogg`)])
+    ['correct', 'verycorrect', 'wrong'].map(name => [name, new Audio(`assets/sounds/${name}.mp3`)])
   );
 
   // Spelar bara upp ljud om ljudet är påslaget. Saknas filen hoppas ljudet över.
@@ -697,7 +697,10 @@
     if (answered) return false;
     answered = true;
     score += points;
-    playSound(points === 1 ? 'correct' : 'wrong');
+
+    // Utan paus (Återkallning) visas resultatet direkt efter sista frågan, där ett eget ljud spelas
+    const showsResultsNow = !wait && index === SESSION_LENGTH - 1;
+    if (!showsResultsNow) playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
       swedish: questions[index].word.swedish.main,
