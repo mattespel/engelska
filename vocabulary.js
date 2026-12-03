@@ -278,5 +278,285 @@ export const vocabulary = [
       }
     ],
     notes: "Often used when responding to criticism, objections, questions, or another person's behaviour."
+  },
+  {
+    id: "att-ifragasatta",
+    swedish: {
+      main: "att ifrågasätta",
+      alternatives: ["att betvivla", "att sätta i fråga"]
+    },
+    english: {
+      main: "to question",
+      alternatives: ["to challenge", "to dispute"]
+    },
+    multipleChoice: [
+      "to confirm",
+      "to encourage",
+      "to establish",
+      "to acknowledge",
+      "to approve"
+    ],
+    wordType: "verb",
+    level: "C1",
+    category: "thinking",
+    examples: [
+      {
+        swedish: "Det är viktigt att ifrågasätta informationens trovärdighet.",
+        english: "It is important to question the credibility of the information."
+      }
+    ],
+    notes: "Used when critically examining an idea, assumption, decision, or claim."
+  },
+  {
+    id: "tillampning",
+    swedish: {
+      main: "tillämpning",
+      alternatives: ["användning", "praktisk användning"]
+    },
+    english: {
+      main: "application",
+      alternatives: ["implementation", "practical use"]
+    },
+    multipleChoice: [
+      "observation",
+      "interpretation",
+      "restriction",
+      "investigation",
+      "evaluation"
+    ],
+    wordType: "noun",
+    level: "C1",
+    category: "education",
+    examples: [
+      {
+        swedish: "Teorin har många praktiska tillämpningar inom medicin.",
+        english: "The theory has many practical applications in medicine."
+      }
+    ],
+    notes: "Often refers to putting a theory, method, or rule into practice."
+  },
+  {
+    id: "att-overtyga",
+    swedish: {
+      main: "att övertyga",
+      alternatives: ["att övertala", "att få någon att inse"]
+    },
+    english: {
+      main: "to convince",
+      alternatives: ["to persuade", "to win someone over"]
+    },
+    multipleChoice: [
+      "to confuse",
+      "to discourage",
+      "to criticize",
+      "to mislead",
+      "to interrupt"
+    ],
+    wordType: "verb",
+    level: "B2",
+    category: "communication",
+    examples: [
+      {
+        swedish: "Han lyckades övertyga sina kollegor om att ändra strategi.",
+        english: "He managed to convince his colleagues to change strategy."
+      }
+    ],
+    notes: "To make someone believe something or accept an argument. Distinguish from 'övertala', which emphasizes persuading someone to take action."
+  },
+  {
+    id: "bristfallig",
+    swedish: {
+      main: "bristfällig",
+      alternatives: ["otillräcklig", "ofullständig"]
+    },
+    english: {
+      main: "inadequate",
+      alternatives: ["deficient", "insufficient"]
+    },
+    multipleChoice: [
+      "exceptional",
+      "comprehensive",
+      "reliable",
+      "accurate",
+      "satisfactory"
+    ],
+    wordType: "adjective",
+    level: "C1",
+    category: "general",
+    examples: [
+      {
+        swedish: "Undersökningen visade att säkerhetsrutinerna var bristfälliga.",
+        english: "The investigation showed that the safety procedures were inadequate."
+      }
+    ],
+    notes: "Describes something that does not meet the required standard or has significant shortcomings."
+  },
+  {
+    id: "att-foranleda",
+    swedish: {
+      main: "att föranleda",
+      alternatives: ["att orsaka", "att ge upphov till"]
+    },
+    english: {
+      main: "to give rise to",
+      alternatives: ["to cause", "to prompt"]
+    },
+    multipleChoice: [
+      "to prevent",
+      "to resolve",
+      "to eliminate",
+      "to postpone",
+      "to withstand"
+    ],
+    wordType: "verb",
+    level: "C1",
+    category: "general",
+    examples: [
+      {
+        swedish: "Beslutet föranledde omfattande diskussioner.",
+        english: "The decision gave rise to extensive discussions."
+      }
+    ],
+    notes: "A relatively formal verb describing something that causes or brings about a consequence."
+  },
+  {
+    id: "medveten",
+    swedish: {
+      main: "medveten",
+      alternatives: ["insiktsfull", "uppmärksam"]
+    },
+    english: {
+      main: "aware",
+      alternatives: ["conscious", "mindful"]
+    },
+    multipleChoice: [
+      "unaware",
+      "indifferent",
+      "hesitant",
+      "confused",
+      "unwilling"
+    ],
+    wordType: "adjective",
+    level: "B2",
+    category: "thinking",
+    examples: [
+      {
+        swedish: "Hon är fullt medveten om konsekvenserna av sitt beslut.",
+        english: "She is fully aware of the consequences of her decision."
+      }
+    ],
+    notes: "Common collocations include 'vara medveten om' (be aware of) and 'ett medvetet val' (a conscious choice)."
+  },
+  {
+    id: "att-avvika",
+    swedish: {
+      main: "att avvika",
+      alternatives: ["att skilja sig", "att frångå"]
+    },
+    english: {
+      main: "to deviate",
+      alternatives: ["to differ", "to diverge"]
+    },
+    multipleChoice: [
+      "to correspond",
+      "to resemble",
+      "to comply",
+      "to agree",
+      "to maintain"
+    ],
+    wordType: "verb",
+    level: "C1",
+    category: "general",
+    examples: [
+      {
+        swedish: "Resultatet avvek kraftigt från våra förväntningar.",
+        english: "The result deviated considerably from our expectations."
+      }
+    ],
+    notes: "Used when something differs from a norm, standard, expectation, or established pattern."
+  },
+  {
+    id: "omfattning",
+    swedish: {
+      main: "omfattning",
+      alternatives: ["utsträckning", "storlek"]
+    },
+    english: {
+      main: "extent",
+      alternatives: ["scope", "magnitude"]
+    },
+    multipleChoice: [
+      "intention",
+      "frequency",
+      "direction",
+      "origin",
+      "duration"
+    ],
+    wordType: "noun",
+    level: "B2",
+    category: "general",
+    examples: [
+      {
+        swedish: "Vi har ännu inte förstått problemets fulla omfattning.",
+        english: "We have not yet understood the full extent of the problem."
+      }
+    ],
+    notes: "Frequently used in expressions such as 'i stor omfattning' (to a large extent) and 'i vilken omfattning' (to what extent)."
+  },
+  {
+    id: "att-efterstrava",
+    swedish: {
+      main: "att eftersträva",
+      alternatives: ["att sträva efter", "att försöka uppnå"]
+    },
+    english: {
+      main: "to strive for",
+      alternatives: ["to pursue", "to aspire to"]
+    },
+    multipleChoice: [
+      "to avoid",
+      "to abandon",
+      "to settle for",
+      "to prevent",
+      "to reject"
+    ],
+    wordType: "verb",
+    level: "C1",
+    category: "personal_development",
+    examples: [
+      {
+        swedish: "Vi bör eftersträva en mer hållbar framtid.",
+        english: "We should strive for a more sustainable future."
+      }
+    ],
+    notes: "Expresses a deliberate effort to achieve an ideal, goal, or desired outcome."
+  },
+  {
+    id: "forutsattning",
+    swedish: {
+      main: "förutsättning",
+      alternatives: ["villkor", "grundläggande krav"]
+    },
+    english: {
+      main: "prerequisite",
+      alternatives: ["precondition", "requirement"]
+    },
+    multipleChoice: [
+      "consequence",
+      "obstacle",
+      "exception",
+      "outcome",
+      "assumption"
+    ],
+    wordType: "noun",
+    level: "C1",
+    category: "education",
+    examples: [
+      {
+        swedish: "God kommunikation är en viktig förutsättning för samarbete.",
+        english: "Good communication is an important prerequisite for cooperation."
+      }
+    ],
+    notes: "Refers to a condition that must be fulfilled for something else to be possible."
   }
 ];
