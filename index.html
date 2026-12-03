@@ -54,12 +54,63 @@
     /* Startmeny */
     .start-screen { text-align: center; }
 
+    .categories {
+      border: none;
+      padding: 0;
+      margin: 25px 0 0;
+    }
+
+    .categories legend {
+      font-weight: 650;
+      padding: 0;
+      margin: 0 auto 10px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .category-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f2f3f6;
+      border-radius: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .category-option:hover { background: #e8ebf2; }
+    .category-option input { accent-color: #315fce; width: 16px; height: 16px; margin: 0; }
+    .category-option .count { color: #777; font-size: 0.85rem; }
+
+    .link-button {
+      background: none;
+      color: #315fce;
+      padding: 4px 8px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .link-button:hover { background: #eef2fc; }
+
+    .start-message {
+      color: #a52e2e;
+      font-weight: 600;
+      min-height: 1.4em;
+      margin: 10px 0 0;
+    }
+
     .scale-hint {
       display: flex;
       justify-content: space-between;
       font-size: 0.85rem;
       color: #777;
-      margin: 25px 4px 8px;
+      margin: 12px 4px 8px;
     }
 
     .mode-list { display: flex; flex-direction: column; gap: 12px; }
@@ -246,7 +297,15 @@
   <section id="startScreen" class="start-screen">
     <h1>Bygg upp ditt engelska ordförråd</h1>
     <p class="subtitle">Träna på engelska och svenska</p>
-    <p>Öva på fem slumpmässigt valda ord. Välj hur du vill öva:</p>
+    <p>Öva på fem slumpmässigt valda ord.</p>
+
+    <fieldset class="categories">
+      <legend>Kategorier</legend>
+      <div class="category-list" id="categoryList"></div>
+      <button class="link-button" id="toggleCategories" type="button">Avmarkera alla</button>
+    </fieldset>
+
+    <p class="start-message" id="startMessage" role="alert"></p>
 
     <div class="scale-hint" aria-hidden="true">
       <span>Lättare</span>
@@ -375,6 +434,9 @@
   // Element
   const $ = id => document.getElementById(id);
 
+  const NO_CATEGORY = 'Övrigt';
+  const categoryOf = word => word.category || NO_CATEGORY;
+
   const startScreen = $('startScreen');
   const quizScreen = $('quizScreen');
   const resultsScreen = $('resultsScreen');
@@ -401,15 +463,96 @@
     return shuffle(array).slice(0, count);
   }
 
+  // ---------- Kategorier ----------
+
+  function setStartMessage(text) {
+    $('startMessage').textContent = text;
+  }
+
+  // Bygg kryssrutorna utifrån de kategorier som finns i vocabulary.js
+  function buildCategoryList() {
+
+    const counts = new Map();
+
+    vocabulary.forEach(word => {
+      const category = categoryOf(word);
+      counts.set(category, (counts.get(category) || 0) + 1);
+    });
+
+    const list = $('categoryList');
+    list.innerHTML = '';
+
+    counts.forEach((count, category) => {
+
+      const label = document.createElement('label');
+      label.className = 'category-option';
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = category;
+      checkbox.checked = true;
+      checkbox.addEventListener('change', () => {
+        setStartMessage('');
+        updateToggleLabel();
+      });
+
+      const name = document.createElement('span');
+      name.textContent = category;
+
+      const amount = document.createElement('span');
+      amount.className = 'count';
+      amount.textContent = `(${count})`;
+
+      label.append(checkbox, name, amount);
+      list.appendChild(label);
+
+    });
+
+    updateToggleLabel();
+  }
+
+  function categoryCheckboxes() {
+    return [...document.querySelectorAll('#categoryList input')];
+  }
+
+  function selectedCategories() {
+    return categoryCheckboxes().filter(c => c.checked).map(c => c.value);
+  }
+
+  function updateToggleLabel() {
+    const allChecked = categoryCheckboxes().every(c => c.checked);
+    $('toggleCategories').textContent = allChecked ? 'Avmarkera alla' : 'Markera alla';
+  }
+
+  function toggleAllCategories() {
+    const allChecked = categoryCheckboxes().every(c => c.checked);
+    categoryCheckboxes().forEach(c => { c.checked = !allChecked; });
+    setStartMessage('');
+    updateToggleLabel();
+  }
+
   // Skapa ett nytt förhör
   function createSession() {
 
-    if (vocabulary.length < SESSION_LENGTH) {
-      alert(`Du behöver minst ${SESSION_LENGTH} glosor.`);
+    const chosen = selectedCategories();
+
+    if (chosen.length === 0) {
+      setStartMessage('Välj minst en kategori.');
       return false;
     }
 
-    const selectedWords = pickRandom(vocabulary, SESSION_LENGTH);
+    const pool = vocabulary.filter(word => chosen.includes(categoryOf(word)));
+
+    if (pool.length < SESSION_LENGTH) {
+      setStartMessage(
+        `Det finns bara ${pool.length} ord i de valda kategorierna. Välj fler kategorier (minst ${SESSION_LENGTH} ord behövs).`
+      );
+      return false;
+    }
+
+    setStartMessage('');
+
+    const selectedWords = pickRandom(pool, SESSION_LENGTH);
 
     questions = selectedWords.map(word => {
 
@@ -641,12 +784,40 @@
     return 2;
   }
 
+  // Alla godkända engelska svar: huvudsvaret plus synonymer/alternativ.
+  // Letar efter fält vars namn innehåller syn, alt, accept, also eller other
+  // (t.ex. synonyms, alternatives, alsoAccept) i english-objektet och i själva
+  // glosobjektet. multipleChoice (felaktiga alternativ) används aldrig.
+  function acceptedForms(word) {
+
+    const forms = [word.english.main];
+
+    [word.english, word].forEach(source => {
+
+      if (!source || typeof source !== 'object') return;
+
+      Object.entries(source).forEach(([key, value]) => {
+
+        if (!/syn|alt|accept|also|other/i.test(key)) return;
+
+        const values = Array.isArray(value) ? value : [value];
+
+        values.forEach(v => {
+          if (typeof v === 'string' && v.trim()) forms.push(v);
+        });
+
+      });
+
+    });
+
+    return [...new Set(forms)];
+  }
+
   // Poäng: 1 = rätt, 0.5 = nästan rätt (stavfel), 0 = fel.
-  // Jämför mot huvudsvaret och eventuella synonymer (english.synonyms).
   function gradeTyped(typed, word) {
 
     const typedNorm = normalize(typed);
-    const candidates = [word.english.main, ...(word.english.synonyms || [])];
+    const candidates = acceptedForms(word);
 
     let best = null;
 
@@ -795,11 +966,14 @@
     }
   });
 
+  buildCategoryList();
+
   // Händelser
   document.querySelectorAll('.mode').forEach(button => {
     button.addEventListener('click', () => startSession(button.dataset.mode));
   });
 
+  $('toggleCategories').addEventListener('click', toggleAllCategories);
   $('menuButton').addEventListener('click', backToMenu);
   $('quitButton').addEventListener('click', backToMenu);
   $('revealButton').addEventListener('click', revealAnswer);
