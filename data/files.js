@@ -7,5 +7,7 @@ export default [
   'vocabulary_chapter_5b.js',
   'vocabulary_chapter_6a.js',
   'vocabulary_chapter_6b.js',
-  'vocabulary_chapter_7a.js'
+  'vocabulary_chapter_7a.js',
+  'vocabulary_chapter_7b.js'
+
 ];
