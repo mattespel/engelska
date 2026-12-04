@@ -31,11 +31,11 @@ export const vocabulary = [
     id: "ha-nagot-pa-gang",
     swedish: {
       main: "ha något på gång",
-      alternatives: ["ha planer", "hålla på med något hemligt"]
+      alternatives: ["ha planer", "hålla på med något"]
     },
     english: {
       main: "to be up to something",
-      alternatives: ["to have something planned", "to be doing something (often secretly)"]
+      alternatives: ["to have something planned", "to be doing something"]
     },
     multipleChoice: [
       "to be afraid of something",
@@ -49,8 +49,8 @@ export const vocabulary = [
     category: "expressions",
     examples: [
       {
-        swedish: "Vad håller du på med? Du verkar ha något på gång.",
-        english: "What are you up to? You seem to be up to something."
+        swedish: "Vad håller du på med?",
+        english: "What are you up to?"
       }
     ],
     notes: "Often suggests that someone is planning or doing something, sometimes secretly or mischievously."
@@ -235,11 +235,11 @@ export const vocabulary = [
     id: "solglasogon",
     swedish: {
       main: "solglasögon",
-      alternatives: ["solbrillor (vardagligt)"]
+      alternatives: ["solbrillor"]
     },
     english: {
       main: "sunglasses",
-      alternatives: ["shades (informal)"]
+      alternatives: ["shades"]
     },
     multipleChoice: [
       "gloves",
@@ -295,7 +295,7 @@ export const vocabulary = [
     },
     english: {
       main: "which",
-      alternatives: ["that (in some relative clauses)"]
+      alternatives: ["that"]
     },
     multipleChoice: [
       "who",
@@ -311,10 +311,6 @@ export const vocabulary = [
       {
         swedish: "Det här är boken som jag läste.",
         english: "This is the book which I read."
-      },
-      {
-        swedish: "Vilken färg tycker du bäst om?",
-        english: "Which colour do you like best?"
       }
     ],
     notes: "“Which” can mean “vilken/vilket” in a question or “som” when it introduces information about a thing. The correct Swedish translation depends on the sentence."
@@ -383,7 +379,7 @@ export const vocabulary = [
     id: "harband",
     swedish: {
       main: "hårband",
-      alternatives: ["diadem (om det är ett stelt band)"]
+      alternatives: ["diadem"]
     },
     english: {
       main: "hairband",
@@ -411,7 +407,7 @@ export const vocabulary = [
     id: "prick",
     swedish: {
       main: "prick",
-      alternatives: ["liten punkt", "fläck (beroende på sammanhang)"]
+      alternatives: ["liten punkt", "fläck"]
     },
     english: {
       main: "dot",
@@ -579,7 +575,7 @@ export const vocabulary = [
     id: "gissa",
     swedish: {
       main: "gissa",
-      alternatives: ["förmoda", "anta (när man drar en slutsats)"]
+      alternatives: ["förmoda", "anta"]
     },
     english: {
       main: "to guess",
@@ -719,7 +715,7 @@ export const vocabulary = [
     id: "dra",
     swedish: {
       main: "dra",
-      alternatives: ["rycka", "släpa (beroende på sammanhang)"]
+      alternatives: ["rycka", "släpa"]
     },
     english: {
       main: "to pull",
@@ -831,7 +827,7 @@ export const vocabulary = [
     id: "larte-mig",
     swedish: {
       main: "lärde mig",
-      alternatives: ["fick lära mig", "hade lärt mig (i perfekt)"]
+      alternatives: ["fick lära mig", "hade lärt mig"]
     },
     english: {
       main: "learnt",
@@ -887,11 +883,11 @@ export const vocabulary = [
     id: "mig-sjalv",
     swedish: {
       main: "mig själv",
-      alternatives: ["själv (i uttryck som jag gjorde det själv)"]
+      alternatives: ["själv"]
     },
     english: {
       main: "myself",
-      alternatives: ["me (in some sentence structures)"]
+      alternatives: ["me"]
     },
     multipleChoice: [
       "yourself",
@@ -923,7 +919,7 @@ export const vocabulary = [
     },
     english: {
       main: "bent",
-      alternatives: ["curved (adjective)"]
+      alternatives: ["curved"]
     },
     multipleChoice: [
       "straightened",
@@ -975,7 +971,7 @@ export const vocabulary = [
     id: "mun-mot-mun-metoden",
     swedish: {
       main: "mun-mot-mun-metoden",
-      alternatives: ["inblåsningar", "konstgjord andning (i vissa sammanhang)"]
+      alternatives: ["inblåsningar", "konstgjord andning"]
     },
     english: {
       main: "the kiss of life",
