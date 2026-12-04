@@ -392,7 +392,7 @@
     <!-- Startsida / meny -->
     <section id="startScreen">
       <h1>Bygg upp ditt engelska ordförråd</h1>
-      <p class="lede">Öva på tio slumpmässigt valda ord.</p>
+      <p class="lede">Öva på ord från de valda ordlistorna.</p>
 
       <p class="note" id="restNote" role="status" hidden>
         Du kan orden i de valda ordlistorna bra just nu. Kom tillbaka en annan dag
@@ -780,7 +780,7 @@
 
       label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
       label.querySelector('.signal').setAttribute('aria-label', text);
-      label.title = `${text}. Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu. De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut över flera dagar. Orden räknas som helt behärskade när minnet beräknas hålla i ${MASTERY_TARGET_DAYS} dagar.`;
+      label.title = 'Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu. De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut över flera dagar eller veckor.';
     });
   }
 
