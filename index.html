@@ -83,6 +83,9 @@
 
     .app { width: 100%; max-width: 560px; }
 
+    /* Resultatsidan ligger högst upp i stället för mitt på skärmen */
+    body[data-screen="resultsScreen"] { align-items: start; }
+
     .topbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 10px; }
 
     .panel {
@@ -455,7 +458,7 @@
 </div>
 
 <script type="module">
-  import { vocabulary } from './vocabulary.js';
+  import files from './data/files.js';
   import { quotes } from './quotes.js';
 
   // ---------- Inställningar ----------
@@ -604,6 +607,63 @@
   };
   const pick = (array, count) => shuffle(array).slice(0, count);
 
+  // ---------- Ordlistor ----------
+  // Varje fil i data/ (listad i data/files.js) är en ordlista. Filen exporterar
+  // `vocabulary` (en lista med glosor) och kan även exportera `title`. Annars görs
+  // namnet av filnamnet: "vocabulary_djur_och_natur.js" blir "Djur och natur".
+  // En fil som saknas eller har fel hoppas över så att resten fortfarande fungerar.
+  const loadErrors = [];
+  const listTitles = new Map(); // filnamn → visningsnamn
+
+  function titleFromFile(file) {
+    const text = file
+      .replace(/\.js$/, '')
+      .replace(/^vocabulary[_-]?/, '')
+      .replace(/[_-]+/g, ' ')
+      .trim() || 'Ordlista';
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  async function loadVocabulary() {
+    const loaded = await Promise.allSettled(files.map(file => import(`./data/${file}`)));
+    const words = [];
+    const seen = new Set();
+
+    loaded.forEach((result, i) => {
+      const file = files[i];
+
+      if (result.status === 'rejected') {
+        loadErrors.push(file);
+        console.error(`Kunde inte läsa data/${file}:`, result.reason);
+        return;
+      }
+
+      const { vocabulary: list, title } = result.value;
+      if (!Array.isArray(list)) {
+        loadErrors.push(file);
+        console.error(`data/${file} exporterar ingen lista som heter "vocabulary".`);
+        return;
+      }
+
+      listTitles.set(file, typeof title === 'string' && title.trim() ? title.trim() : titleFromFile(file));
+
+      for (const word of list) {
+        const entry = { ...word, list: file };
+
+        // Samma id i två filer skulle dela framsteg mellan två olika glosor
+        const id = idOf(entry);
+        if (seen.has(id)) console.warn(`Id "${id}" finns flera gånger (senast i data/${file}).`);
+        seen.add(id);
+
+        words.push(entry);
+      }
+    });
+
+    return words;
+  }
+
+  const vocabulary = await loadVocabulary();
+
   // ---------- Tema ----------
   const root = document.documentElement;
 
@@ -646,7 +706,7 @@
   };
 
   // ---------- Startsida: kategorier och spellägen ----------
-  const categoryOf = word => word.category || 'Övrigt';
+  const listOf = word => word.list;
   const checkboxes = () => [...document.querySelectorAll('#categoryList input')];
   const selectedCategories = () => checkboxes().filter(c => c.checked).map(c => c.value);
 
@@ -658,7 +718,7 @@
   function buildCategories() {
     const counts = new Map();
     vocabulary.forEach(word => {
-      counts.set(categoryOf(word), (counts.get(categoryOf(word)) || 0) + 1);
+      counts.set(listOf(word), (counts.get(listOf(word)) || 0) + 1);
     });
 
     $('categoryList').replaceChildren(...[...counts].map(([category, count]) => {
@@ -668,7 +728,7 @@
         '<input type="checkbox" checked><span class="name"></span><small class="count"></small>' +
         '<span class="meter" aria-hidden="true"><i></i></span><small class="pct"></small>';
       label.querySelector('input').value = category;
-      label.querySelector('.name').textContent = category;
+      label.querySelector('.name').textContent = listTitles.get(category);
       label.querySelector('.count').textContent = `${count} ord`;
       return label;
     }));
@@ -682,7 +742,7 @@
   function updateMastery() {
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const category = label.querySelector('input').value;
-      const words = vocabulary.filter(word => categoryOf(word) === category);
+      const words = vocabulary.filter(word => listOf(word) === category);
       const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
       const pct = Math.round((total / words.length) * 100);
 
@@ -805,7 +865,7 @@
     const chosen = new Set(selectedCategories());
     if (!chosen.size) return setMessage('Välj minst en ordlista.');
 
-    const pool = vocabulary.filter(word => chosen.has(categoryOf(word)));
+    const pool = vocabulary.filter(word => chosen.has(listOf(word)));
     if (pool.length < SESSION_LENGTH) {
       return setMessage(
         `Det finns bara ${pool.length} ord i de valda ordlistorna. Välj fler ordlistor (minst ${SESSION_LENGTH} ord behövs).`
@@ -1058,6 +1118,9 @@
   showQuote();
   updateThemeLabel();
   updateSoundLabel();
+
+  if (!vocabulary.length) setMessage('Inga ordlistor kunde läsas in.');
+  else if (loadErrors.length) setMessage(`Kunde inte läsa: ${loadErrors.join(', ')}`);
 </script>
 
 </body>
