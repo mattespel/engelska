@@ -267,10 +267,12 @@
     .stack { display: grid; }
     .stack > * { grid-area: 1 / 1; }
 
-    .recall-text { align-items: center; margin: -14px 0 46px; }
+    /* Reserverar plats för synonymraden så att layouten inte hoppar mellan frågor */
+    .recall-text { align-items: center; min-height: 4.2rem; margin: -14px 0 16px; }
     .recall-text > * { margin: 0; text-align: center; }
     .recall-prompt { color: var(--muted); }
-    .revealed { font: 600 1.8rem/1.2 var(--serif); color: var(--accent); }
+    .revealed .answer { margin: 0; font: 600 1.8rem/1.2 var(--serif); color: var(--accent); }
+    .revealed .alternatives { margin: 6px 0 0; font-size: 0.95rem; color: var(--muted); overflow-wrap: anywhere; }
 
     #recall .revealed, #recall .grades { visibility: hidden; }
     #recall[data-revealed] :is(.revealed, .grades) { visibility: visible; }
@@ -405,7 +407,10 @@
       <div id="recall" hidden>
         <div class="stack recall-text">
           <p class="recall-prompt">Säg det tyst eller högt på engelska.</p>
-          <p class="revealed" id="revealed"></p>
+          <div class="revealed">
+            <p class="answer" id="revealed"></p>
+            <p class="alternatives" id="alternatives"></p>
+          </div>
         </div>
         <div class="stack">
           <button class="secondary" id="revealButton" type="button">Visa svaret</button>
@@ -896,6 +901,10 @@
 
   function renderRecall(question) {
     $('revealed').textContent = question.correctAnswer;
+
+    // Synonymer och alternativ (allt som godtas utom huvudsvaret)
+    const alternatives = acceptedForms(question.word).filter(form => form !== question.correctAnswer);
+    $('alternatives').textContent = alternatives.length ? `Även: ${alternatives.join(' · ')}` : '';
     setRevealed(false);
     $('revealButton').focus();
   }
