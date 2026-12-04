@@ -304,7 +304,7 @@
       border-radius: 12px;
     }
 
-    .answer-input:disabled { -webkit-text-fill-color: currentColor; opacity: 1; }
+    .answer-input[readonly] { cursor: default; }
 
     .feedback {
       min-height: 1.5em;
@@ -325,19 +325,21 @@
 
     /* ---------- Resultat ---------- */
     #resultsScreen :is(h2, .score, .percent) { text-align: center; }
-    .score { font: 600 3.4rem/1 var(--serif); color: var(--accent); margin: 14px 0 0; }
-    .percent { color: var(--muted); margin: 6px 0 24px; }
+    .score { font: 600 2.6rem/1 var(--serif); color: var(--accent); margin: 10px 0 0; }
+    .percent { color: var(--muted); margin: 4px 0 16px; }
 
-    .result-list { display: grid; gap: 8px; margin-bottom: 24px; }
+    .result-list { display: grid; gap: 4px; margin-bottom: 16px; }
 
     .result-row {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      line-height: 1.3;
       font-weight: 600;
       border: 1.5px solid;
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     @media (max-width: 480px) {
@@ -346,6 +348,15 @@
       .word { font-size: 2.1rem; margin: 30px 0; }
       .wordlist { gap: 8px; padding: 10px; }
       .meter { width: 40px; }
+      .score { font-size: 2.3rem; }
+      .result-row { padding: 5px 10px; font-size: 0.9rem; }
+    }
+
+    /* Produktion på telefon/surfplatta: lägg övningen högre upp så att
+       knappsatsen inte täcker "Svara"-knappen */
+    @media (max-width: 600px), (pointer: coarse) {
+      body[data-screen="quizScreen"][data-mode="production"] { align-items: start; }
+      body[data-screen="quizScreen"][data-mode="production"] .word { margin: 24px 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -451,6 +462,7 @@
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
   const DELAY_RECALL = 500;
+  const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion: tid att läsa det rätta svaret
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'nybörjare' },
@@ -574,7 +586,10 @@
   let mode, questions, index, score, results, answered, timer;
 
   const $ = id => document.getElementById(id);
-  const show = name => SCREENS.forEach(id => { $(id).hidden = id !== name; });
+  const show = name => {
+    SCREENS.forEach(id => { $(id).hidden = id !== name; });
+    document.body.dataset.screen = name;
+  };
   const setMessage = text => { $('startMessage').textContent = text; };
   const formatScore = n => n.toLocaleString('sv-SE');
 
@@ -806,6 +821,7 @@
 
     setMessage('');
     mode = selectedMode;
+    document.body.dataset.mode = mode;
     questions = words.map(word => ({
       word,
       correctAnswer: word.english.main,
@@ -856,7 +872,7 @@
     saveProgress();
 
     // Efter sista frågan i Återkallning visas resultatet nästan direkt, där ett eget ljud spelas
-    const showsResultsSoon = wait !== true && index === SESSION_LENGTH - 1;
+    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1;
     if (!showsResultsSoon) playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
@@ -927,7 +943,7 @@
   function renderProduction() {
     const input = $('answerInput');
     input.value = '';
-    input.disabled = false;
+    input.readOnly = false;
     input.className = 'answer-input';
     $('submitButton').disabled = false;
     $('feedback').className = 'feedback';
@@ -941,10 +957,10 @@
 
     const question = questions[index];
     const { points, match } = gradeTyped(input.value, question.word);
-    submit(points);
+    submit(points, points === 0 ? DELAY_TYPED_WRONG : true);
 
     const status = STATUS[points];
-    input.disabled = true;
+    input.readOnly = true;
     input.classList.add(status);
     $('submitButton').disabled = true;
     $('feedback').className = `feedback ${status}`;
@@ -982,6 +998,10 @@
   $('gradeRight').onclick = () => grade(1);
   $('gradeWrong').onclick = () => grade(0);
   $('submitButton').onclick = checkTyped;
+
+  // Knappen ska inte ta fokus från textrutan, annars stängs knappsatsen på
+  // telefoner och öppnas igen vid nästa fråga (det är det som "flashar")
+  $('submitButton').onmousedown = event => event.preventDefault();
 
   $('answerInput').onkeydown = event => {
     if (event.key === 'Enter') {
