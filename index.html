@@ -794,7 +794,7 @@
   function updateTotalCount() {
     const chosen = new Set(selectedCategories());
     const total = vocabulary.filter(word => chosen.has(listOf(word))).length;
-    $('totalCount').textContent = `(${total})`;
+    $('totalCount').textContent = `(${total} ord totalt)`;
   }
 
   // Visar en lugn notis när alla ord i de valda ordlistorna har setts och
