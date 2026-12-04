@@ -1,3 +1,5 @@
+export const title = 'Chapter 5b: The kiss of life'
+
 export const vocabulary = [
   {
     id: "how-to-give",
