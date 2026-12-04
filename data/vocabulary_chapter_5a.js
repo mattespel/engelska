@@ -1,3 +1,5 @@
+export const title = 'Chapter 5a: Harvey'
+
 export const vocabulary = [
   {
     id: "komma-pa",
