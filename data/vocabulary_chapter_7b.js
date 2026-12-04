@@ -304,16 +304,6 @@ export const vocabulary = [
     examples: [{ swedish: "Tigern är en utrotningshotad art.", english: "The tiger is an endangered species." }]
   },
   {
-    id: "att-skjuta-datid",
-    swedish: { main: "att skjuta", alternatives: ["att avfyra"] },
-    english: { main: "shot", alternatives: [] },
-    multipleChoice: ["fired", "threw", "caught", "missed", "aimed"],
-    wordType: "verb",
-    level: "B1",
-    examples: [{ swedish: "Han sköt mot målet.", english: "He shot at the target." }],
-    notes: "Shot is the past tense of shoot. Infinitive: to shoot."
-  },
-  {
     id: "att-fa-bota",
     swedish: { main: "att få böta", alternatives: ["att bli bötfälld"] },
     english: { main: "to be fined", alternatives: ["to receive a fine"] },
