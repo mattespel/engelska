@@ -57,7 +57,7 @@ export const vocabulary = [
   },
   {
     id: "en-andedrakt",
-    swedish: { main: "en andedräkt", alternatives: [] },
+    swedish: { main: "ett andetag", alternatives: [] },
     english: { main: "a breath", alternatives: [] },
     multipleChoice: ["a heartbeat", "a cough", "a sneeze", "a movement", "a sound"],
     wordType: "noun",
@@ -85,20 +85,11 @@ export const vocabulary = [
   {
     id: "en-brostkorg",
     swedish: { main: "en bröstkorg", alternatives: [] },
-    english: { main: "a chest", alternatives: ["the chest"] },
+    english: { main: "a chest", alternatives: ["a rib cage"] },
     multipleChoice: ["a stomach", "a back", "a shoulder", "a neck", "a waist"],
     wordType: "noun",
     level: "A2",
     examples: [{ swedish: "Titta om bröstkorgen höjer sig.", english: "Look to see if the chest rises." }]
-  },
-  {
-    id: "att-hoja-sig",
-    swedish: { main: "att höja sig", alternatives: ["att stiga"] },
-    english: { main: "to rise", alternatives: ["to lift"] },
-    multipleChoice: ["to fall", "to sink", "to stop", "to turn", "to shake"],
-    wordType: "verb",
-    level: "B1",
-    examples: [{ swedish: "Se om bröstkorgen höjer sig när han andas.", english: "See if the chest rises when he breathes." }]
   },
   {
     id: "att-sjunka-ihop",
@@ -128,10 +119,10 @@ export const vocabulary = [
     examples: [{ swedish: "Vi måste börja om en gång till.", english: "We have to start all over again." }]
   },
   {
-    id: "en-takt",
-    swedish: { main: "en takt", alternatives: ["en hastighet"] },
-    english: { main: "a rate", alternatives: ["a pace", "a speed"] },
-    multipleChoice: ["a distance", "a direction", "a weight", "a temperature", "a size"],
+    id: "takt",
+    swedish: { main: "takt", alternatives: ["hastighet"] },
+    english: { main: "rate", alternatives: ["pace", "speed"] },
+    multipleChoice: ["distance", "direction", "weight", "temperature", "size"],
     wordType: "noun",
     level: "B1",
     examples: [{ swedish: "Kontrollera andningens takt.", english: "Check the rate of breathing." }]
@@ -155,10 +146,10 @@ export const vocabulary = [
     examples: [{ swedish: "Han kunde andas på egen hand.", english: "He could breathe on his own." }]
   },
   {
-    id: "kanske-blockerar",
-    swedish: { main: "kanske blockerar", alternatives: [] },
-    english: { main: "may be blocking", alternatives: ["might be blocking"] },
-    multipleChoice: ["may be opening", "may be clearing", "may be moving", "may be helping", "may be stopping"],
+    id: "att-blockera",
+    swedish: { main: "att blockera", alternatives: [] },
+    english: { main: "to block", alternatives: [] },
+    multipleChoice: ["to open", "to clear", "to move", "to help", "to stop"],
     wordType: "verb",
     level: "B1",
     examples: [{ swedish: "Något kanske blockerar luftvägarna.", english: "Something may be blocking the airways." }]
