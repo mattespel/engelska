@@ -304,7 +304,7 @@
       border-radius: 12px;
     }
 
-    .answer-input[readonly] { cursor: default; }
+    .answer-input:is(.correct, .almost, .incorrect) { caret-color: transparent; }
 
     .feedback {
       min-height: 1.5em;
@@ -941,10 +941,14 @@
   }
 
   // ---------- Produktion ----------
+  // Textrutan stängs aldrig av eller görs skrivskyddad efter svaret: då försvinner
+  // knappsatsen på telefoner, och Chrome tillåter inte att den öppnas igen utan
+  // ett tryck. I stället låses innehållet (se händelserna längst ner).
+  let lockedAnswer = '';
+
   function renderProduction() {
     const input = $('answerInput');
     input.value = '';
-    input.readOnly = false;
     input.className = 'answer-input';
     $('submitButton').disabled = false;
     $('feedback').className = 'feedback';
@@ -961,7 +965,7 @@
     submit(points, points === 0 ? DELAY_TYPED_WRONG : true);
 
     const status = STATUS[points];
-    input.readOnly = true;
+    lockedAnswer = input.value;
     input.classList.add(status);
     $('submitButton').disabled = true;
     $('feedback').className = `feedback ${status}`;
@@ -1003,6 +1007,12 @@
   // Knappen ska inte ta fokus från textrutan, annars stängs knappsatsen på
   // telefoner och öppnas igen vid nästa fråga (det är det som "flashar")
   $('submitButton').onmousedown = event => event.preventDefault();
+
+  // Efter svaret går det inte att ändra texten, men rutan behåller fokus.
+  // Vissa knappsatser (kompositionsinmatning) går inte att stoppa i förväg,
+  // så innehållet återställs också i efterhand.
+  $('answerInput').onbeforeinput = event => { if (answered && event.cancelable) event.preventDefault(); };
+  $('answerInput').oninput = event => { if (answered) event.target.value = lockedAnswer; };
 
   $('answerInput').onkeydown = event => {
     if (event.key === 'Enter') {
