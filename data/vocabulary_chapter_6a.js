@@ -5,160 +5,160 @@ export const vocabulary = [
     id: "colourful",
     swedish: {
       main: "färgglad",
-      alternatives: ["färggrann", "färgstark", "brokig"]
+      alternatives: ["färggrann", "färgstark"]
     },
     english: {
       main: "colourful",
-      alternatives: ["colorful", "vivid", "bright"]
+      alternatives: ["colorful", "vivid"]
     },
-    multipleChoice: ["monoton", "färglös", "blek", "mörk", "enkel"],
+    multipleChoice: ["colourless", "pale", "boring", "plain", "dark"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Marknaden är full av färgglada kläder.",
-        english: "The market is full of colourful clothes."
+        swedish: "Indien är känt för sina färgglada festivaler.",
+        english: "India is known for its colourful festivals."
       }
     ],
-    notes: "Describes something with many bright or interesting colours. British spelling: colourful; American spelling: colorful."
+    notes: "Describes something with many bright or vivid colours."
   },
   {
     id: "huge",
     swedish: {
       main: "enorm",
-      alternatives: ["väldig", "jättestor", "gigantisk"]
+      alternatives: ["väldig", "jättestor"]
     },
     english: {
       main: "huge",
-      alternatives: ["enormous", "massive", "gigantic"]
+      alternatives: ["enormous", "massive"]
     },
-    multipleChoice: ["tiny", "narrow", "shallow", "slight", "ordinary"],
+    multipleChoice: ["tiny", "narrow", "short", "small", "thin"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Det finns en enorm skillnad mellan de två länderna.",
-        english: "There is a huge difference between the two countries."
+        swedish: "Indien har en enorm befolkning.",
+        english: "India has a huge population."
       }
     ],
-    notes: "Describes something extremely large in size, amount or importance."
+    notes: "Means extremely large in size, amount or degree."
   },
   {
     id: "typically",
     swedish: {
-      main: "vanligtvis",
-      alternatives: ["typiskt nog", "oftast", "i regel"]
+      main: "typiskt",
+      alternatives: ["vanligtvis", "oftast"]
     },
     english: {
       main: "typically",
-      alternatives: ["usually", "normally", "generally"]
+      alternatives: ["usually", "normally"]
     },
-    multipleChoice: ["rarely", "suddenly", "occasionally", "never", "immediately"],
+    multipleChoice: ["rarely", "suddenly", "never", "occasionally", "unusually"],
     wordType: "adverb",
     level: "B1",
     examples: [
       {
-        swedish: "Det regnar vanligtvis mycket under monsunperioden.",
-        english: "It typically rains a lot during the monsoon season."
+        swedish: "Det är typiskt varmt i regionen under sommaren.",
+        english: "It is typically warm in the region during summer."
       }
     ],
-    notes: "Describes what usually happens or what is characteristic of something."
+    notes: "Describes what is usual or characteristic of something."
   },
   {
     id: "various",
     swedish: {
       main: "olika",
-      alternatives: ["skilda", "många olika", "varierande"]
+      alternatives: ["diverse", "varierande"]
     },
     english: {
       main: "various",
-      alternatives: ["different", "diverse", "several"]
+      alternatives: ["different", "diverse"]
     },
-    multipleChoice: ["identical", "similar", "single", "same", "uniform"],
+    multipleChoice: ["identical", "similar", "single", "same", "equal"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Människor från olika delar av världen besöker templet.",
-        english: "People from various parts of the world visit the temple."
+        swedish: "Landet har många olika klimatzoner.",
+        english: "The country has various climate zones."
       }
     ],
-    notes: "Refers to several different kinds or types of something."
+    notes: "Refers to several different types or kinds of something."
   },
   {
     id: "climate",
     swedish: {
-      main: "klimat",
-      alternatives: ["klimatförhållanden", "vädermönster"]
+      main: "ett klimat",
+      alternatives: ["klimat"]
     },
     english: {
       main: "climate",
-      alternatives: ["weather conditions", "climatic conditions", "climate pattern"]
+      alternatives: ["weather conditions"]
     },
-    multipleChoice: ["weather forecast", "temperature", "season", "landscape", "environment"],
+    multipleChoice: ["weather", "season", "temperature", "landscape", "environment"],
     wordType: "noun",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Landet har ett varmt och fuktigt klimat.",
-        english: "The country has a warm and humid climate."
+        swedish: "Indien har ett varierande klimat.",
+        english: "India has a varied climate."
       }
     ],
-    notes: "Refers to the typical weather conditions of a region over a long period, not the weather on a particular day."
+    notes: "The usual weather conditions in a place over a long period of time."
   },
   {
     id: "zone",
     swedish: {
-      main: "zon",
-      alternatives: ["område", "region", "del"]
+      main: "en zon",
+      alternatives: ["ett område", "en region"]
     },
     english: {
       main: "zone",
-      alternatives: ["area", "region", "district"]
+      alternatives: ["area", "region"]
     },
-    multipleChoice: ["border", "building", "country", "distance", "direction"],
+    multipleChoice: ["border", "building", "country", "road", "village"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Landet ligger i en tropisk klimatzon.",
-        english: "The country is located in a tropical climate zone."
+        swedish: "Området tillhör en tropisk klimatzon.",
+        english: "The area belongs to a tropical climate zone."
       }
     ],
-    notes: "A particular area with specific characteristics, such as a climate zone, time zone or restricted zone."
+    notes: "An area with particular characteristics or purposes."
   },
   {
     id: "sacred",
     swedish: {
       main: "helig",
-      alternatives: ["andlig", "religiöst betydelsefull", "vördad"]
+      alternatives: ["sakral", "religiöst vördad"]
     },
     english: {
       main: "sacred",
-      alternatives: ["holy", "religious", "revered"]
+      alternatives: ["holy", "religious"]
     },
-    multipleChoice: ["ordinary", "secular", "unimportant", "common", "profane"],
+    multipleChoice: ["ordinary", "common", "modern", "secular", "unimportant"],
     wordType: "adjective",
     level: "B2",
     examples: [
       {
-        swedish: "Många människor betraktar platsen som helig.",
-        english: "Many people consider the place sacred."
+        swedish: "Kon är ett heligt djur inom hinduismen.",
+        english: "The cow is a sacred animal in Hinduism."
       }
     ],
-    notes: "Describes something regarded as holy or deeply important in a religion or spiritual tradition."
+    notes: "Connected with religion or considered worthy of great respect."
   },
   {
     id: "spicy",
     swedish: {
       main: "kryddstark",
-      alternatives: ["stark", "het", "välkryddad"]
+      alternatives: ["stark", "kryddig"]
     },
     english: {
       main: "spicy",
-      alternatives: ["hot", "strongly seasoned", "piquant"]
+      alternatives: ["hot", "strongly flavoured"]
     },
-    multipleChoice: ["mild", "bland", "sweet", "tasteless", "plain"],
+    multipleChoice: ["sweet", "mild", "bland", "sour", "tasteless"],
     wordType: "adjective",
     level: "B1",
     examples: [
@@ -167,40 +167,40 @@ export const vocabulary = [
         english: "Indian food is often spicy."
       }
     ],
-    notes: "Usually describes food with strong spices or chilli heat. Not all spicy food is necessarily hot."
+    notes: "Describes food with strong spices, often giving it a hot taste."
   },
   {
     id: "traditional",
     swedish: {
       main: "traditionell",
-      alternatives: ["traditionsenlig", "sedvanlig", "hävdvunnen"]
+      alternatives: ["traditionsenlig", "sedvanlig"]
     },
     english: {
       main: "traditional",
-      alternatives: ["conventional", "customary", "established"]
+      alternatives: ["customary", "conventional"]
     },
-    multipleChoice: ["modern", "innovative", "unusual", "experimental", "new"],
+    multipleChoice: ["modern", "unusual", "new", "experimental", "recent"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "De serverar traditionell mat under festivalen.",
-        english: "They serve traditional food during the festival."
+        swedish: "De firar en traditionell högtid.",
+        english: "They celebrate a traditional festival."
       }
     ],
-    notes: "Describes customs, beliefs or practices passed down through generations."
+    notes: "Related to customs and beliefs passed down through generations."
   },
   {
     id: "countryside",
     swedish: {
       main: "landsbygd",
-      alternatives: ["landsbygdsområde", "landsort", "landsbygdstrakter"]
+      alternatives: ["landsbygden", "landsbygdsområde"]
     },
     english: {
       main: "countryside",
-      alternatives: ["rural area", "rural region", "country"]
+      alternatives: ["rural area", "rural region"]
     },
-    multipleChoice: ["city centre", "capital", "suburb", "metropolis", "downtown"],
+    multipleChoice: ["city", "capital", "downtown", "metropolis", "suburb"],
     wordType: "noun",
     level: "B1",
     examples: [
@@ -209,19 +209,19 @@ export const vocabulary = [
         english: "Many people live in the countryside."
       }
     ],
-    notes: "Refers to areas outside towns and cities, often characterized by farms, villages and nature. Usually used with 'the'."
+    notes: "Land and areas outside towns and cities."
   },
   {
     id: "third",
     swedish: {
       main: "tredje",
-      alternatives: ["nummer tre", "på tredje plats"]
+      alternatives: []
     },
     english: {
       main: "third",
-      alternatives: ["number three", "third in order", "one-third"]
+      alternatives: []
     },
-    multipleChoice: ["first", "second", "fourth", "last", "final"],
+    multipleChoice: ["first", "second", "fourth", "last", "next"],
     wordType: "adjective",
     level: "A2",
     examples: [
@@ -230,455 +230,451 @@ export const vocabulary = [
         english: "A third of the population lives in the countryside."
       }
     ],
-    notes: "As an ordinal number, it means 'tredje'. As a fraction, 'a third' means 'en tredjedel'."
+    notes: "An ordinal number indicating position number three. A third (one third) means one part out of three."
   },
   {
     id: "earn",
     swedish: {
-      main: "tjäna",
-      alternatives: ["förtjäna", "inkomma med", "dra in"]
+      main: "att tjäna",
+      alternatives: ["att förtjäna", "att få i lön"]
     },
     english: {
-      main: "earn",
-      alternatives: ["make", "receive", "gain"]
+      main: "to earn",
+      alternatives: ["to make", "to receive as payment"]
     },
-    multipleChoice: ["spend", "borrow", "waste", "owe", "lose"],
+    multipleChoice: ["to spend", "to borrow", "to lose", "to waste", "to owe"],
     wordType: "verb",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Hon tjänar tillräckligt med pengar för att försörja sin familj.",
-        english: "She earns enough money to support her family."
+        swedish: "Många människor tjänar sitt levebröd genom jordbruk.",
+        english: "Many people earn their living through farming."
       }
     ],
-    notes: "Usually means receiving money in exchange for work. Can also mean deserving something, as in 'earn respect'."
+    notes: "To receive money in exchange for work or services."
   },
   {
     id: "while",
     swedish: {
       main: "medan",
-      alternatives: ["samtidigt som", "under tiden som", "fastän"]
+      alternatives: ["samtidigt som", "under tiden som"]
     },
     english: {
       main: "while",
-      alternatives: ["whilst", "whereas", "although"]
+      alternatives: ["whilst", "whereas"]
     },
-    multipleChoice: ["before", "after", "because", "therefore", "unless"],
+    multipleChoice: ["because", "although", "unless", "before", "therefore"],
     wordType: "conjunction",
     level: "B1",
     examples: [
       {
-        swedish: "Det regnar medan solen skiner.",
-        english: "It is raining while the sun is shining."
+        swedish: "Det regnar mycket medan monsunen pågår.",
+        english: "It rains a lot while the monsoon is taking place."
       }
     ],
-    notes: "Often means 'medan' when two things happen at the same time. It can also express contrast, similar to 'whereas' or 'although'."
+    notes: "Connects two events happening at the same time. It can also express contrast, depending on context."
   },
   {
     id: "humid",
     swedish: {
       main: "fuktig",
-      alternatives: ["fuktmättad", "kvav", "fuktig i luften"]
+      alternatives: ["fuktig i luften", "kvav"]
     },
     english: {
       main: "humid",
-      alternatives: ["moist", "damp", "muggy"]
+      alternatives: ["moist", "damp"]
     },
-    multipleChoice: ["dry", "arid", "cold", "windy", "dusty"],
+    multipleChoice: ["dry", "cold", "windy", "sunny", "freezing"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
         swedish: "Luften är varm och fuktig under sommaren.",
-        english: "The air is warm and humid during the summer."
+        english: "The air is warm and humid during summer."
       }
     ],
-    notes: "Specifically describes air containing a lot of moisture. 'Muggy' often suggests uncomfortable, warm humidity."
+    notes: "Describes air containing a lot of water vapour."
   },
   {
     id: "heavy",
     swedish: {
       main: "kraftig",
-      alternatives: ["tung", "intensiv", "omfattande"]
+      alternatives: ["intensiv", "tung"]
     },
     english: {
       main: "heavy",
-      alternatives: ["intense", "strong", "substantial"]
+      alternatives: ["intense", "strong"]
     },
-    multipleChoice: ["light", "weak", "slight", "gentle", "minor"],
+    multipleChoice: ["light", "weak", "gentle", "mild", "slight"],
     wordType: "adjective",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Det faller kraftigt regn under monsunperioden.",
-        english: "There is heavy rain during the monsoon season."
+        swedish: "Kraftiga monsunregn kan orsaka översvämningar.",
+        english: "Heavy monsoon rains can cause floods."
       }
     ],
-    notes: "Can mean physically heavy ('tung') or intense/severe depending on context, such as heavy rain, heavy traffic or heavy workload."
+    notes: "Can mean physically heavy or intense, depending on context. Heavy rain means kraftigt regn."
   },
   {
     id: "monsoon",
     swedish: {
-      main: "monsun",
-      alternatives: ["monsunvind", "monsunperiod", "regnperiod"]
+      main: "en monsun",
+      alternatives: ["monsunperiod", "monsunregn"]
     },
     english: {
       main: "monsoon",
-      alternatives: ["monsoon season", "seasonal wind", "rainy season"]
+      alternatives: ["monsoon season"]
     },
-    multipleChoice: ["drought", "breeze", "snowfall", "heatwave", "frost"],
+    multipleChoice: ["drought", "snowstorm", "heatwave", "breeze", "frost"],
     wordType: "noun",
     level: "B2",
     examples: [
       {
-        swedish: "Monsunen orsakar kraftiga regn och översvämningar.",
-        english: "The monsoon causes heavy rain and floods."
+        swedish: "Monsunen för med sig kraftiga regn till Indien.",
+        english: "The monsoon brings heavy rains to India."
       }
     ],
-    notes: "A seasonal wind system that often brings a period of heavy rainfall, especially in South and Southeast Asia."
+    notes: "A seasonal wind pattern that often brings heavy rainfall."
   },
   {
     id: "flood",
     swedish: {
-      main: "översvämning",
-      alternatives: ["flod", "vattenöversvämning", "översvämningskatastrof"]
+      main: "en översvämning",
+      alternatives: ["översvämningskatastrof"]
     },
     english: {
       main: "flood",
-      alternatives: ["inundation", "flooding", "deluge"]
+      alternatives: ["flooding"]
     },
-    multipleChoice: ["drought", "drainage", "rainfall", "stream", "waterfall"],
+    multipleChoice: ["drought", "earthquake", "fire", "storm", "landslide"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
         swedish: "Kraftiga regn kan orsaka översvämningar.",
-        english: "Heavy rain can cause floods."
+        english: "Heavy rains can cause floods."
       }
     ],
-    notes: "As a noun, means 'översvämning'. As a verb, 'to flood' means 'att översvämma'. Do not confuse with 'flod' in Swedish, which means 'river'."
+    notes: "A situation in which water covers normally dry land."
   },
   {
     id: "arrival",
     swedish: {
-      main: "ankomst",
-      alternatives: ["ankommande", "anländande", "framkomst"]
+      main: "en ankomst",
+      alternatives: ["ankomsten", "framkomst"]
     },
     english: {
       main: "arrival",
-      alternatives: ["coming", "appearance", "entry"]
+      alternatives: ["coming", "coming in"]
     },
-    multipleChoice: ["departure", "absence", "exit", "journey", "delay"],
+    multipleChoice: ["departure", "journey", "absence", "exit", "delay"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Vid deras ankomst välkomnades de av lokalbefolkningen.",
-        english: "Upon their arrival, they were welcomed by the local people."
+        swedish: "Vid deras ankomst välkomnades de av familjen.",
+        english: "Upon their arrival, they were welcomed by the family."
       }
     ],
-    notes: "The act of reaching a destination or the moment someone arrives. The opposite is 'departure'."
+    notes: "The act of reaching a destination or arriving somewhere."
   },
   {
     id: "hindus",
     swedish: {
       main: "hinduer",
-      alternatives: ["anhängare av hinduismen", "personer som utövar hinduism"]
+      alternatives: ["anhängare av hinduismen"]
     },
     english: {
       main: "Hindus",
-      alternatives: ["followers of Hinduism", "Hindu people"]
+      alternatives: ["followers of Hinduism"]
     },
-    multipleChoice: ["Buddhists", "Christians", "Muslims", "atheists", "Jews"],
+    multipleChoice: ["Buddhists", "Christians", "Muslims", "Jews", "Sikhs"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Många hinduer betraktar kon som ett heligt djur.",
-        english: "Many Hindus consider the cow a sacred animal."
+        swedish: "Många hinduer betraktar kon som helig.",
+        english: "Many Hindus consider the cow sacred."
       }
     ],
-    notes: "Refers to people who follow Hinduism, a major religion originating in South Asia. The word is capitalized in English."
+    notes: "People who follow Hinduism, a major religion originating in India."
   },
   {
     id: "mustnt",
     swedish: {
       main: "får inte",
-      alternatives: ["är förbjuden att", "måste låta bli"]
+      alternatives: ["måste inte göra", "är förbjuden att"]
     },
     english: {
       main: "mustn't",
-      alternatives: ["must not", "is not allowed to", "is forbidden to"]
+      alternatives: ["must not"]
     },
-    multipleChoice: ["must", "should", "may", "can", "might"],
+    multipleChoice: ["don't have to", "should", "can", "might", "must"],
     wordType: "modal verb",
     level: "B1",
     examples: [
       {
-        swedish: "Besökare får inte gå in i templet med skor.",
-        english: "Visitors mustn't enter the temple wearing shoes."
+        swedish: "Man får inte skada heliga djur.",
+        english: "You mustn't harm sacred animals."
       }
     ],
-    notes: "Expresses prohibition: something is not allowed. Important: 'mustn't' means 'får inte', not 'behöver inte' (which is 'don't have to')."
+    notes: "Expresses prohibition. Mustn't means something is not allowed, not that something is unnecessary."
   },
   {
     id: "harmed",
     swedish: {
       main: "skadad",
-      alternatives: ["tillfogad skada", "illa behandlad", "drabbad"]
+      alternatives: ["illa behandlad", "kommit till skada"]
     },
     english: {
       main: "harmed",
-      alternatives: ["injured", "hurt", "damaged"]
+      alternatives: ["injured", "hurt"]
     },
-    multipleChoice: ["protected", "healed", "helped", "saved", "improved"],
-    wordType: "verb (past participle)",
+    multipleChoice: ["protected", "helped", "healed", "saved", "rewarded"],
+    wordType: "adjective / past participle",
     level: "B1",
     examples: [
       {
-        swedish: "Ingen får komma till skada under ceremonin.",
-        english: "No one must be harmed during the ceremony."
+        swedish: "Djuren får inte skadas.",
+        english: "The animals must not be harmed."
       }
     ],
-    notes: "Past tense and past participle of 'harm'. Can refer to physical injury, emotional suffering or damage."
+    notes: "Means physically or emotionally injured, damaged or negatively affected."
   },
   {
     id: "any",
     swedish: {
-      main: "någon eller något",
-      alternatives: ["vilken som helst", "några", "alls"]
+      main: "någon",
+      alternatives: ["något", "några", "alls"]
     },
     english: {
       main: "any",
-      alternatives: ["some", "whichever", "at all"]
+      alternatives: ["at all", "whatever"]
     },
-    multipleChoice: ["every", "none", "only", "always", "both"],
+    multipleChoice: ["every", "all", "each", "none", "many"],
     wordType: "determiner / pronoun",
     level: "A2",
     examples: [
       {
-        swedish: "Har du några frågor?",
-        english: "Do you have any questions?"
+        swedish: "Har du några frågor över huvud taget?",
+        english: "Do you have any questions at all?"
       },
       {
-        swedish: "Det finns inte någon risk alls.",
-        english: "There isn't any risk."
+        swedish: "Du får inte skada några djur.",
+        english: "You mustn't harm any animals."
       }
     ],
-    notes: "Meaning depends heavily on context. Common in questions and negative sentences ('någon/några'), but can also mean 'vilken som helst' in positive sentences."
+    notes: "Used in questions and negative sentences. Its Swedish translation depends on context: någon, något, några or alls."
   },
   {
     id: "way",
     swedish: {
-      main: "sätt",
-      alternatives: ["väg", "metod", "vis"]
+      main: "ett sätt",
+      alternatives: ["en metod", "en väg"]
     },
     english: {
       main: "way",
-      alternatives: ["method", "manner", "approach"]
+      alternatives: ["method", "manner"]
     },
-    multipleChoice: ["reason", "result", "problem", "purpose", "place"],
+    multipleChoice: ["reason", "result", "problem", "goal", "decision"],
     wordType: "noun",
     level: "A2",
     examples: [
       {
-        swedish: "Det finns många olika sätt att behandla gäster på.",
-        english: "There are many different ways to treat guests."
+        swedish: "Det finns många olika sätt att leva på.",
+        english: "There are many different ways to live."
       }
     ],
-    notes: "Often means 'sätt' or 'metod', but can also mean a physical road or direction. For example, 'the way home' means 'vägen hem'."
+    notes: "Can mean a method, manner or physical route, depending on context."
   },
   {
     id: "temple",
     swedish: {
-      main: "tempel",
-      alternatives: ["helgedom", "religiös byggnad", "helig plats"]
+      main: "ett tempel",
+      alternatives: ["helgedom"]
     },
     english: {
       main: "temple",
-      alternatives: ["shrine", "sanctuary", "place of worship"]
+      alternatives: ["shrine", "place of worship"]
     },
-    multipleChoice: ["palace", "museum", "school", "market", "hospital"],
+    multipleChoice: ["church", "school", "palace", "museum", "market"],
     wordType: "noun",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Många människor besöker templet för att be.",
-        english: "Many people visit the temple to pray."
+        swedish: "Många hinduer besöker templet för att be.",
+        english: "Many Hindus visit the temple to pray."
       }
     ],
-    notes: "A building used for religious worship, particularly in religions such as Hinduism and Buddhism."
+    notes: "A building or place used for religious worship."
   },
   {
     id: "treat",
     swedish: {
-      main: "behandla",
-      alternatives: ["bemöta", "ta hand om", "bjuda på"]
+      main: "att behandla",
+      alternatives: ["att bemöta", "att vårda"]
     },
     english: {
-      main: "treat",
-      alternatives: ["handle", "deal with", "look after"]
+      main: "to treat",
+      alternatives: ["to deal with", "to care for"]
     },
-    multipleChoice: ["ignore", "avoid", "neglect", "reject", "abandon"],
+    multipleChoice: ["to ignore", "to avoid", "to reject", "to forget", "to abandon"],
     wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "Besökare ska behandla templet med respekt.",
-        english: "Visitors should treat the temple with respect."
+        swedish: "Man ska behandla alla människor med respekt.",
+        english: "You should treat everyone with respect."
       }
     ],
-    notes: "Can mean to behave towards someone in a certain way, provide medical care, or offer someone food or a drink. Context determines the meaning."
+    notes: "Describes how someone behaves towards or deals with another person or thing. Can also mean to provide medical care."
   },
   {
     id: "vegetarian",
     swedish: {
       main: "vegetarian",
-      alternatives: []
+      alternatives: ["vegetariskt ätande"]
     },
     english: {
       main: "vegetarian",
-      alternatives: []
+      alternatives: ["person who does not eat meat"]
     },
-    multipleChoice: ["carnivore", "meat-eater", "omnivore", "hunter", "farmer"],
+    multipleChoice: ["vegan", "carnivore", "omnivore", "farmer", "chef"],
     wordType: "noun / adjective",
     level: "A2",
     examples: [
       {
-        swedish: "Hon är vegetarian och äter inte kött.",
-        english: "She is a vegetarian and doesn't eat meat."
+        swedish: "Många människor i Indien är vegetarianer.",
+        english: "Many people in India are vegetarians."
       }
     ],
-    notes: "A person who does not eat meat or fish. The word can also describe food, such as 'vegetarian food'."
+    notes: "A person who does not eat meat or fish. As an adjective, it describes food that contains no meat or fish."
   },
   {
     id: "each",
     swedish: {
       main: "varje",
-      alternatives: ["var och en", "vardera", "per person"]
+      alternatives: ["var och en"]
     },
     english: {
       main: "each",
-      alternatives: ["every", "individually", "per person"]
+      alternatives: ["every"]
     },
-    multipleChoice: ["some", "few", "none", "all together", "several"],
+    multipleChoice: ["some", "none", "few", "many", "several"],
     wordType: "determiner / pronoun",
     level: "A2",
     examples: [
       {
-        swedish: "Varje person måste följa templets regler.",
-        english: "Each person must follow the temple's rules."
+        swedish: "Varje region har sina egna traditioner.",
+        english: "Each region has its own traditions."
       }
     ],
-    notes: "Emphasizes individual members of a group. Often similar to 'every', but focuses more on each individual separately."
+    notes: "Refers to every individual member of a group, considered separately."
   },
   {
     id: "romantic",
     swedish: {
       main: "romantisk",
-      alternatives: ["kärleksfull", "kärleksbetonad", "romantiserad"]
+      alternatives: ["kärleksfull", "romantisk till sin natur"]
     },
     english: {
       main: "romantic",
-      alternatives: ["loving", "sentimental", "idealistic"]
+      alternatives: ["affectionate", "love-related"]
     },
-    multipleChoice: ["practical", "realistic", "unemotional", "logical", "ordinary"],
+    multipleChoice: ["practical", "logical", "ordinary", "serious", "unemotional"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "De besökte en romantisk stad vid havet.",
-        english: "They visited a romantic town by the sea."
+        swedish: "De besökte en romantisk plats vid floden.",
+        english: "They visited a romantic place by the river."
       }
     ],
-    notes: "Can describe love and relationships, but also an idealized or emotional view of something."
+    notes: "Related to love, affection or romantic feelings."
   },
   {
     id: "rule",
     swedish: {
-      main: "regel",
-      alternatives: ["bestämmelse", "föreskrift", "styre"]
+      main: "ett styre",
+      alternatives: ["regering", "maktutövning", "en regel"]
     },
     english: {
       main: "rule",
-      alternatives: ["regulation", "law", "governance"]
+      alternatives: ["government", "governance", "regulation"]
     },
-    multipleChoice: ["exception", "freedom", "choice", "disorder", "permission"],
-    wordType: "noun / verb",
+    multipleChoice: ["freedom", "election", "independence", "opposition", "agreement"],
+    wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Landet har strikta regler för besökare i religiösa byggnader.",
-        english: "The country has strict rules for visitors to religious buildings."
-      },
-      {
-        swedish: "Drottningen styrde landet i många år.",
-        english: "The queen ruled the country for many years."
+        swedish: "Landet var under brittiskt styre i många år.",
+        english: "The country was under British rule for many years."
       }
     ],
-    notes: "As a noun, usually means 'regel'. As a verb, 'to rule' means 'att styra' or 'regera'. 'Rule' can also mean 'styre' as a noun in political contexts."
+    notes: "As a noun, rule can mean political control or a regulation. As a verb, it can mean att styra or att regera."
   },
   {
     id: "independent",
     swedish: {
       main: "självständig",
-      alternatives: ["oberoende", "fristående", "autonom"]
+      alternatives: ["oberoende", "fristående"]
     },
     english: {
       main: "independent",
-      alternatives: ["autonomous", "self-governing", "free"]
+      alternatives: ["autonomous", "self-governing"]
     },
-    multipleChoice: ["dependent", "controlled", "subordinate", "connected", "reliant"],
+    multipleChoice: ["dependent", "controlled", "connected", "subordinate", "restricted"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Landet blev självständigt efter många år under kolonialt styre.",
-        english: "The country became independent after many years under colonial rule."
+        swedish: "Indien blev självständigt från Storbritannien 1947.",
+        english: "India became independent from Britain in 1947."
       }
     ],
-    notes: "Describes a person, organization or country that is not controlled by another. In political contexts, often means 'självständig' or 'oberoende'."
+    notes: "Describes a person or country that is free from control by others."
   },
   {
     id: "official",
     swedish: {
       main: "officiell",
-      alternatives: ["formell", "auktoriserad", "godkänd"]
+      alternatives: ["formell", "auktoriserad"]
     },
     english: {
       main: "official",
-      alternatives: ["formal", "authorized", "recognized"]
+      alternatives: ["formal", "authorized"]
     },
-    multipleChoice: ["unofficial", "informal", "private", "unconfirmed", "personal"],
+    multipleChoice: ["unofficial", "private", "personal", "informal", "unconfirmed"],
     wordType: "adjective / noun",
     level: "B1",
     examples: [
       {
-        swedish: "Landet fick sitt officiella självständighetsdatum.",
-        english: "The country received its official independence date."
+        swedish: "Hindi är ett av Indiens officiella språk.",
+        english: "Hindi is one of India's official languages."
       }
     ],
-    notes: "As an adjective, means formally approved or recognized. As a noun, 'an official' means 'en tjänsteman' or 'en myndighetsperson'."
+    notes: "As an adjective, describes something formally approved or recognized. As a noun, it can mean a person in an official position."
   },
   {
     id: "billion",
     swedish: {
-      main: "miljard",
-      alternatives: ["tusen miljoner", "1 000 000 000"]
+      main: "en miljard",
+      alternatives: ["tusen miljoner"]
     },
     english: {
       main: "billion",
-      alternatives: ["one thousand million", "1,000,000,000"]
+      alternatives: []
     },
-    multipleChoice: ["million", "trillion", "thousand", "hundred", "quadrillion"],
+    multipleChoice: ["million", "thousand", "trillion", "hundred", "dozen"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Landet har en befolkning på över en miljard människor.",
-        english: "The country has a population of over one billion people."
+        swedish: "Indien har över en miljard invånare.",
+        english: "India has over a billion inhabitants."
       }
     ],
-    notes: "In modern English, especially British and American English, one billion equals one thousand million (1,000,000,000), which is 'en miljard' in Swedish. Do not confuse with the Swedish 'biljon'."
+    notes: "In modern English, one billion equals 1,000,000,000 (one thousand million). In Swedish, this is en miljard."
   }
 ];
