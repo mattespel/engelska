@@ -59,7 +59,7 @@ export const vocabulary = [
   {
     id: "att-stalla-upp",
     swedish: { main: "att ställa upp", alternatives: ["att placera ut"] },
-    english: { main: "to set up", alternatives: ["to arrange", "to put up"] },
+    english: { main: "to set up", alternatives: ["to arrange", "to put up", "to volunteer"] },
     multipleChoice: ["to take down", "to throw away", "to hide", "to break", "to remove"],
     wordType: "verb",
     level: "B1",
