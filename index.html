@@ -322,6 +322,15 @@
       color: var(--tone-text, var(--text));
     }
 
+    /* Exempelmening efter fel svar, med knapp för att gå vidare */
+    .example { margin-top: 20px; }
+    .example-text {
+      margin: 0 0 14px;
+      text-align: center;
+      font: italic 1.1rem/1.45 var(--serif);
+      overflow-wrap: anywhere;
+    }
+
     /* Färgad status på svarsalternativ, inmatning och resultatrader */
     :is(.option, .answer-input, .result-row):is(.correct, .almost, .incorrect) {
       background: var(--tone-bg);
@@ -452,6 +461,12 @@
         <button class="primary" id="submitButton" type="button">Svara</button>
         <p class="feedback" id="feedback" aria-live="polite"></p>
       </div>
+
+      <!-- Exempelmening efter fel svar (alla lägen) -->
+      <div class="example" id="example" hidden>
+        <p class="example-text" id="exampleText" lang="en"></p>
+        <button class="primary" id="continueButton" type="button">Fortsätt</button>
+      </div>
     </section>
 
     <!-- Resultat -->
@@ -475,7 +490,7 @@
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
   const DELAY_RECALL = 500;
-  const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion: tid att läsa det rätta svaret
+  const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion utan exempelmening: tid att läsa det rätta svaret
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'nybörjare' },
@@ -954,6 +969,7 @@
 
   function showQuestion() {
     answered = false;
+    $('example').hidden = true;
     const question = questions[index];
 
     $('counter').textContent = `Fråga ${index + 1} av ${SESSION_LENGTH}`;
@@ -962,6 +978,25 @@
 
     Object.entries(PANELS).forEach(([id, panel]) => { $(panel).hidden = id !== mode; });
     ({ recognition: renderRecognition, recall: renderRecall, production: renderProduction })[mode](question);
+  }
+
+  // Exempelmening på engelska för ordet (examples: [{ swedish, english }]).
+  // Är det flera väljs en slumpmässig. Saknas exempel returneras null.
+  function pickExample(word) {
+    const list = word.examples ?? word.english?.examples;
+    const sentences = (Array.isArray(list) ? list : [])
+      .map(item => (typeof item === 'string' ? item : item?.english))
+      .filter(text => typeof text === 'string' && text.trim());
+    return sentences.length ? sentences[Math.floor(Math.random() * sentences.length)] : null;
+  }
+
+  // Visar exempelmeningen och en knapp. Förhöret går inte vidare förrän eleven
+  // trycker på knappen, så det finns tid att läsa.
+  function showExample(sentence) {
+    $('exampleText').textContent = sentence;
+    $('continueButton').textContent = index === SESSION_LENGTH - 1 ? 'Visa resultat' : 'Fortsätt';
+    $('example').hidden = false;
+    $('continueButton').focus();
   }
 
   // Registrerar svaret och går vidare efter en paus. wait = true ger standardpaus
@@ -980,7 +1015,9 @@
     saveProgress();
 
     // Efter sista frågan i Återkallning visas resultatet nästan direkt, där ett eget ljud spelas
-    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1;
+    // Fel svar med exempelmening väntar på knapptryck, så där spelas ljudet som vanligt
+    const example = points === 0 ? pickExample(questions[index].word) : null;
+    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1 && !example;
     if (!showsResultsSoon) playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
@@ -989,7 +1026,8 @@
       points
     });
 
-    timer = setTimeout(next, delay);
+    if (example) showExample(example);
+    else timer = setTimeout(next, delay);
     return true;
   }
 
@@ -1105,6 +1143,7 @@
 
   // ---------- Händelser och start ----------
   $('quitButton').onclick = backToMenu;
+  $('continueButton').onclick = () => { if (answered && !$('example').hidden) next(); };
   $('menuButton').onclick = backToMenu;
   $('revealButton').onclick = () => setRevealed(true);
   $('gradeRight').onclick = () => grade(1);
