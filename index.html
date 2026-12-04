@@ -530,6 +530,10 @@
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
   const RECALL_HIGH = 0.85;
 
+  // Ett ord som senast besvarades fel räknas som "inte kunnat", även precis efter
+  // svaret: tidsberäkningen ensam skulle annars ge nästan 100 % direkt efter svaret.
+  const RECALL_AFTER_LAPSE = 0.5;
+
   const idOf = word => word.id ?? word.swedish.main;
 
   function loadProgress() {
@@ -555,18 +559,26 @@
     return 0.5 ** (days / entry.stability);
   }
 
+  // Sannolikhet att minnas ordet just nu, för urval och notiser. Ett ord som
+  // senast besvarades fel hålls nere tills det besvaras rätt igen.
+  function recallNow(entry, now) {
+    const r = recallProbability(entry, now);
+    return entry.failed ? Math.min(r, RECALL_AFTER_LAPSE) : r;
+  }
+
   // Uppdaterar minnesmodellen efter ett svar. points: 1 = rätt, 0.5 = nästan, 0 = fel.
   function updateEntry(entry, points, mode, now) {
     // Första mötet: fast startstabilitet i stället för relativ ökning
     if (!entry) {
       if (points === 1) return { stability: FIRST_STABILITY[mode], lastSeen: now, reps: 1, lapses: 0 };
       if (points === 0.5) return { stability: FIRST_ALMOST, lastSeen: now, reps: 1, lapses: 0 };
-      return { stability: MIN_STABILITY, lastSeen: now, reps: 0, lapses: 1 };
+      return { stability: MIN_STABILITY, lastSeen: now, reps: 0, lapses: 1, failed: true };
     }
 
     if (points === 0) {
       entry.stability = Math.max(MIN_STABILITY, entry.stability * LAPSE_FACTOR);
       entry.lapses++;
+      entry.failed = true;
     } else {
       // Ökningen skalas efter hur mycket som faktiskt hade glömts. Att öva om
       // samma ord direkt efter ett rätt svar ger därför nästan ingenting.
@@ -574,6 +586,7 @@
       const g = points === 1 ? GAIN[mode] : ALMOST_GAIN;
       entry.stability = Math.min(MAX_STABILITY, entry.stability * (1 + (g - 1) * (1 - r)));
       entry.reps++;
+      delete entry.failed;
     }
     entry.lastSeen = now;
     return entry;
@@ -583,7 +596,7 @@
   function weightOf(word, now) {
     const entry = progress[idOf(word)];
     if (!entry) return NEW_WORD_WEIGHT;
-    return WEIGHT_FLOOR + (1 - recallProbability(entry, now)) ** 2;
+    return WEIGHT_FLOOR + (1 - recallNow(entry, now)) ** 2;
   }
 
   // Viktat slumpurval utan återläggning (Efraimidis–Spirakis)
@@ -767,7 +780,7 @@
 
       label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
       label.querySelector('.signal').setAttribute('aria-label', text);
-      label.title = `${text}. Ett ord räknas som helt behärskat när minnet beräknas hålla i ${MASTERY_TARGET_DAYS} dagar.`;
+      label.title = `${text}. Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu. De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut över flera dagar. Orden räknas som helt behärskade när minnet beräknas hålla i ${MASTERY_TARGET_DAYS} dagar.`;
     });
   }
 
@@ -780,7 +793,7 @@
 
     $('restNote').hidden = !words.length || !words.every(word => {
       const entry = progress[idOf(word)];
-      return entry && recallProbability(entry, now) >= RECALL_HIGH;
+      return entry && recallNow(entry, now) >= RECALL_HIGH;
     });
   }
 
