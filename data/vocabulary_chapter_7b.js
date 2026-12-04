@@ -1,3 +1,5 @@
+export const title = 'Chapter 7b: The domino sparrow'
+
 export const vocabulary = [
   {
     id: "en-domino",
