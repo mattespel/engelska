@@ -387,7 +387,7 @@ export const vocabulary = [
     },
     english: {
       main: "rate",
-      alternatives: ["speed", "frequency"]
+      alternatives: ["pace", "speed", "frequency"]
     },
     multipleChoice: [
       "distance",
