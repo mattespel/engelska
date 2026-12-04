@@ -7,10 +7,6 @@ export const quotes = [
     author: 'Peter C. Brown'
   },
   {
-    text: 'Retrieval practice—recalling facts or concepts or events from memory—is a more effective learning strategy than review by rereading.',
-    author: 'Mark McDaniel'
-  },
-  {
     text: 'Memory is the mother of all wisdom.',
     author: 'Aischylos'
   },
@@ -26,8 +22,4 @@ export const quotes = [
     text: 'If you read a piece of text through twenty times, you will not learn it by heart so easily as if you read it ten times while attempting to recite it from time to time.',
     author: 'Francis Bacon'
   },
-  {
-    text: 'It’s not always the people who start out the smartest who end up the smartest.',
-    author: 'Carol Dweck'
-  }
 ];
