@@ -146,6 +146,7 @@
 
     .categories { border: 0; padding: 0; margin: 20px 0 0; }
     .categories legend { font-weight: 600; font-size: 0.95rem; padding: 0 0 10px; }
+    .categories legend small { font-size: inherit; font-weight: 400; color: var(--muted); }
 
     .wordlists { display: grid; gap: 6px; }
 
@@ -215,10 +216,6 @@
     .mode strong { display: block; font-size: 1.05rem; }
     .mode em { display: block; font-style: normal; color: var(--muted); font-size: 0.9rem; }
     .mode small { flex: none; color: var(--muted); opacity: 0.8; font-size: 0.82rem; }
-
-    .quote { margin: 22px 0 0; text-align: center; }
-    .quote blockquote { margin: 0 auto; max-width: 44ch; font: italic 1.05rem/1.55 var(--serif); }
-    .quote figcaption { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
 
     /* ---------- Övning ---------- */
     .quiz-top {
@@ -334,9 +331,9 @@
     :is(.option):is(.correct, .incorrect) kbd { border-color: currentColor; color: inherit; }
 
     /* ---------- Resultat ---------- */
-    #resultsScreen :is(h2, .score, .percent) { text-align: center; }
-    .score { font: 600 2.6rem/1 var(--serif); color: var(--accent); margin: 10px 0 0; }
-    .percent { color: var(--muted); margin: 4px 0 16px; }
+    #menuButton { display: block; width: auto; margin: 0 auto; padding: 13px 36px; }
+    #resultsScreen :is(h2, .score) { text-align: center; }
+    .score { font: 600 2.6rem/1 var(--serif); color: var(--accent); margin: 10px 0 16px; }
 
     .result-list { display: grid; gap: 4px; margin-bottom: 16px; }
 
@@ -406,7 +403,7 @@
       <p class="message" id="startMessage" role="alert"></p>
 
       <fieldset class="categories">
-        <legend>Ordlistor</legend>
+        <legend>Ordlistor <small id="totalCount"></small></legend>
         <div class="wordlists" id="categoryList"></div>
         <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
@@ -461,14 +458,8 @@
     <section id="resultsScreen" hidden>
       <h2>Resultat</h2>
       <p class="score" id="finalScore"></p>
-      <p class="percent" id="finalPercent"></p>
       <div class="result-list" id="resultList"></div>
       <button class="primary" id="menuButton" type="button">Tillbaka till menyn</button>
-
-      <figure class="quote" id="quote" hidden>
-        <blockquote id="quoteText"></blockquote>
-        <figcaption id="quoteAuthor"></figcaption>
-      </figure>
     </section>
 
   </main>
@@ -476,7 +467,6 @@
 
 <script type="module">
   import files from './data/files.js';
-  import { quotes } from './quotes.js';
 
   // ---------- Inställningar ----------
   const SESSION_LENGTH = 10;
@@ -781,6 +771,7 @@
 
     updateToggleLabel();
     updateMastery();
+    updateTotalCount();
     updateRestNote();
   }
 
@@ -796,8 +787,14 @@
 
       label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
       label.querySelector('.signal').setAttribute('aria-label', text);
-      label.title = 'Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu. De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut över flera dagar eller veckor.';
     });
+  }
+
+  // Antal ord i de markerade ordlistorna, visas efter rubriken "Ordlistor"
+  function updateTotalCount() {
+    const chosen = new Set(selectedCategories());
+    const total = vocabulary.filter(word => chosen.has(listOf(word))).length;
+    $('totalCount').textContent = `(${total})`;
   }
 
   // Visar en lugn notis när alla ord i de valda ordlistorna har setts och
@@ -824,35 +821,16 @@
     }));
   }
 
-  $('categoryList').onchange = () => { setMessage(''); updateToggleLabel(); updateRestNote(); };
+  $('categoryList').onchange = () => { setMessage(''); updateToggleLabel(); updateTotalCount(); updateRestNote(); };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
     checkboxes().forEach(c => { c.checked = check; });
     setMessage('');
     updateToggleLabel();
+    updateTotalCount();
     updateRestNote();
   };
-
-  // Visar ett nytt citat som belöning när resultatsidan visas med alla rätt.
-  // Alla citat visas en gång i slumpmässig ordning innan något upprepas.
-  let quoteQueue = [];
-  let lastQuote = null;
-
-  function showQuote() {
-    $('quote').hidden = !quotes.length;
-    if (!quotes.length) return;
-
-    if (!quoteQueue.length) {
-      quoteQueue = shuffle(quotes);
-      if (quoteQueue.length > 1 && quoteQueue.at(-1) === lastQuote) quoteQueue.unshift(quoteQueue.pop());
-    }
-
-    lastQuote = quoteQueue.pop();
-    $('quoteText').textContent = `“${lastQuote.text}”`;
-    $('quoteAuthor').textContent = lastQuote.author ? `– ${lastQuote.author}` : '';
-    $('quoteAuthor').hidden = !lastQuote.author;
-  }
 
   // ---------- Bedömning av skrivna svar ----------
   const LEADING_WORDS = new Set(['to', 'a', 'an', 'the']);
@@ -1101,12 +1079,7 @@
     show('resultsScreen');
     playSound('verycorrect');
 
-    // Belöning: ett citat om alla svar var helt rätt
-    if (score === SESSION_LENGTH) showQuote();
-    else $('quote').hidden = true;
-
     $('finalScore').textContent = `${formatScore(score)}/${SESSION_LENGTH}`;
-    $('finalPercent').textContent = `${Math.round((score / SESSION_LENGTH) * 100)}% rätt`;
 
     $('resultList').replaceChildren(...results.map(({ swedish, correctAnswer, points }) => {
       const status = STATUS[points];
