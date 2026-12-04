@@ -2,543 +2,183 @@ export const title = 'Chapter 5b: The kiss of life'
 
 export const vocabulary = [
   {
-    id: "how-to-give",
-    swedish: {
-      main: "hur man ger",
-      alternatives: []
-    },
-    english: {
-      main: "how to give",
-      alternatives: []
-    },
-    multipleChoice: [
-      "how to take",
-      "how to receive",
-      "how to explain",
-      "how to ask",
-      "how to use"
-    ],
+    id: "hur-man-ger",
+    swedish: { main: "hur man ger", alternatives: [] },
+    english: { main: "how to give", alternatives: [] },
+    multipleChoice: ["how to take", "how to receive", "how to ask", "how to help", "how to find"],
     wordType: "phrase",
     level: "A2",
-    examples: [
-      {
-        swedish: "Här får du lära dig hur man ger första hjälpen.",
-        english: "Here you will learn how to give first aid."
-      }
-    ],
-    notes: "Used when explaining how to perform an action."
+    examples: [{ swedish: "Jag ska visa hur man ger första hjälpen.", english: "I'll show you how to give first aid." }]
   },
   {
-    id: "dial",
-    swedish: {
-      main: "slå (telefonnummer)",
-      alternatives: ["ringa"]
-    },
-    english: {
-      main: "to dial",
-      alternatives: ["to call"]
-    },
-    multipleChoice: [
-      "to answer",
-      "to send",
-      "to write",
-      "to speak",
-      "to listen"
-    ],
+    id: "att-sla-ett-telefonnummer",
+    swedish: { main: "att slå ett telefonnummer", alternatives: ["att ringa"] },
+    english: { main: "to dial", alternatives: ["to call"] },
+    multipleChoice: ["to answer", "to hang up", "to text", "to listen", "to speak"],
     wordType: "verb",
     level: "A2",
-    examples: [
-      {
-        swedish: "Slå nödnumret och be om en ambulans.",
-        english: "Dial the emergency number and ask for an ambulance."
-      }
-    ],
-    notes: "Refers to entering a phone number to make a call."
+    examples: [{ swedish: "Hon slog ambulansens telefonnummer.", english: "She dialled the ambulance number." }]
   },
   {
-    id: "ambulance",
-    swedish: {
-      main: "ambulans",
-      alternatives: []
-    },
-    english: {
-      main: "ambulance",
-      alternatives: []
-    },
-    multipleChoice: [
-      "fire truck",
-      "police car",
-      "hospital",
-      "helicopter",
-      "taxi"
-    ],
+    id: "en-ambulans",
+    swedish: { main: "en ambulans", alternatives: [] },
+    english: { main: "an ambulance", alternatives: [] },
+    multipleChoice: ["a fire engine", "a police car", "a taxi", "a bus", "a helicopter"],
     wordType: "noun",
     level: "A2",
-    examples: [
-      {
-        swedish: "Ring en ambulans om personen är allvarligt skadad.",
-        english: "Call an ambulance if the person is seriously injured."
-      }
-    ],
-    notes: "A vehicle used to transport sick or injured people to hospital."
+    examples: [{ swedish: "Ring efter en ambulans!", english: "Call an ambulance!" }]
   },
   {
-    id: "slightly",
-    swedish: {
-      main: "lite",
-      alternatives: ["något", "en aning"]
-    },
-    english: {
-      main: "slightly",
-      alternatives: ["a little", "somewhat"]
-    },
-    multipleChoice: [
-      "completely",
-      "extremely",
-      "quickly",
-      "carefully",
-      "suddenly"
-    ],
+    id: "lite",
+    swedish: { main: "lite", alternatives: ["något"] },
+    english: { main: "slightly", alternatives: ["a little"] },
+    multipleChoice: ["completely", "heavily", "quickly", "suddenly", "carefully"],
     wordType: "adverb",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Lyft personens huvud något.",
-        english: "Raise the person's head slightly."
-      }
-    ],
-    notes: "Means to a small degree or by a small amount."
+    level: "A2",
+    examples: [{ swedish: "Han andades lite lättare.", english: "He was breathing slightly more easily." }]
   },
   {
-    id: "unconscious",
-    swedish: {
-      main: "medvetslös",
-      alternatives: []
-    },
-    english: {
-      main: "unconscious",
-      alternatives: []
-    },
-    multipleChoice: [
-      "awake",
-      "asleep",
-      "confused",
-      "injured",
-      "tired"
-    ],
+    id: "medvetslos",
+    swedish: { main: "medvetslös", alternatives: [] },
+    english: { main: "unconscious", alternatives: [] },
+    multipleChoice: ["awake", "asleep", "confused", "frightened", "exhausted"],
     wordType: "adjective",
     level: "B1",
-    examples: [
-      {
-        swedish: "Personen är medvetslös men andas.",
-        english: "The person is unconscious but breathing."
-      }
-    ],
-    notes: "Describes someone who is not awake and cannot respond."
+    examples: [{ swedish: "Mannen var medvetslös.", english: "The man was unconscious." }]
   },
   {
-    id: "feel",
-    swedish: {
-      main: "känna",
-      alternatives: ["känna efter"]
-    },
-    english: {
-      main: "to feel",
-      alternatives: ["to sense"]
-    },
-    multipleChoice: [
-      "to see",
-      "to hear",
-      "to smell",
-      "to taste",
-      "to watch"
-    ],
+    id: "att-kanna",
+    swedish: { main: "att känna", alternatives: ["att uppleva"] },
+    english: { main: "to feel", alternatives: ["to sense"] },
+    multipleChoice: ["to see", "to hear", "to smell", "to taste", "to touch"],
     wordType: "verb",
     level: "A2",
-    examples: [
-      {
-        swedish: "Försök känna om personen andas.",
-        english: "Try to feel if the person is breathing."
-      }
-    ],
-    notes: "Can refer to sensing something physically or emotionally."
+    examples: [{ swedish: "Försök att känna om han andas.", english: "Try to feel if he is breathing." }]
   },
   {
-    id: "breath",
-    swedish: {
-      main: "andetag",
-      alternatives: ["andhämtning"]
-    },
-    english: {
-      main: "breath",
-      alternatives: []
-    },
-    multipleChoice: [
-      "heartbeat",
-      "cough",
-      "voice",
-      "movement",
-      "pulse"
-    ],
+    id: "en-andedrakt",
+    swedish: { main: "en andedräkt", alternatives: [] },
+    english: { main: "a breath", alternatives: [] },
+    multipleChoice: ["a heartbeat", "a cough", "a sneeze", "a movement", "a sound"],
     wordType: "noun",
     level: "B1",
-    examples: [
-      {
-        swedish: "Kontrollera om personen tar några andetag.",
-        english: "Check if the person is taking any breaths."
-      }
-    ],
-    notes: "Air taken into or released from the lungs. Not to be confused with 'breathe' (verb)."
+    examples: [{ swedish: "Jag kunde känna hans andedräkt.", english: "I could feel his breath." }]
   },
   {
-    id: "nostril",
-    swedish: {
-      main: "näsborre",
-      alternatives: []
-    },
-    english: {
-      main: "nostril",
-      alternatives: []
-    },
-    multipleChoice: [
-      "eyelid",
-      "eyebrow",
-      "earlobe",
-      "throat",
-      "cheek"
-    ],
+    id: "en-nasborre",
+    swedish: { main: "en näsborre", alternatives: [] },
+    english: { main: "a nostril", alternatives: [] },
+    multipleChoice: ["an eyelid", "an eyebrow", "a cheek", "a lip", "a chin"],
     wordType: "noun",
     level: "B1",
-    examples: [
-      {
-        swedish: "Håll för personens ena näsborre.",
-        english: "Close one of the person's nostrils."
-      }
-    ],
-    notes: "One of the two openings of the nose."
+    examples: [{ swedish: "Kontrollera om luft kommer ut ur näsborrarna.", english: "Check whether air is coming out of the nostrils." }]
   },
   {
-    id: "until",
-    swedish: {
-      main: "tills",
-      alternatives: ["ända tills"]
-    },
-    english: {
-      main: "until",
-      alternatives: ["till"]
-    },
-    multipleChoice: [
-      "before",
-      "after",
-      "during",
-      "since",
-      "between"
-    ],
-    wordType: "preposition",
+    id: "tills",
+    swedish: { main: "tills", alternatives: ["ända tills"] },
+    english: { main: "until", alternatives: ["till"] },
+    multipleChoice: ["before", "after", "during", "since", "while"],
+    wordType: "conjunction",
     level: "A2",
-    examples: [
-      {
-        swedish: "Fortsätt tills ambulansen kommer.",
-        english: "Continue until the ambulance arrives."
-      }
-    ],
-    notes: "Indicates the point in time when something stops or changes."
+    examples: [{ swedish: "Fortsätt tills ambulansen kommer.", english: "Continue until the ambulance arrives." }]
   },
   {
-    id: "chest",
-    swedish: {
-      main: "bröstkorg",
-      alternatives: ["bröst"]
-    },
-    english: {
-      main: "chest",
-      alternatives: []
-    },
-    multipleChoice: [
-      "stomach",
-      "back",
-      "shoulder",
-      "neck",
-      "waist"
-    ],
+    id: "en-brostkorg",
+    swedish: { main: "en bröstkorg", alternatives: [] },
+    english: { main: "a chest", alternatives: ["the chest"] },
+    multipleChoice: ["a stomach", "a back", "a shoulder", "a neck", "a waist"],
     wordType: "noun",
     level: "A2",
-    examples: [
-      {
-        swedish: "Titta om personens bröstkorg rör sig.",
-        english: "Look to see if the person's chest is moving."
-      }
-    ],
-    notes: "The upper front part of the body, where the heart and lungs are located."
+    examples: [{ swedish: "Titta om bröstkorgen höjer sig.", english: "Look to see if the chest rises." }]
   },
   {
-    id: "rise",
-    swedish: {
-      main: "höja sig",
-      alternatives: ["stiga"]
-    },
-    english: {
-      main: "to rise",
-      alternatives: ["to go up"]
-    },
-    multipleChoice: [
-      "to fall",
-      "to stop",
-      "to turn",
-      "to disappear",
-      "to remain"
-    ],
+    id: "att-hoja-sig",
+    swedish: { main: "att höja sig", alternatives: ["att stiga"] },
+    english: { main: "to rise", alternatives: ["to lift"] },
+    multipleChoice: ["to fall", "to sink", "to stop", "to turn", "to shake"],
     wordType: "verb",
     level: "B1",
-    examples: [
-      {
-        swedish: "Se om bröstkorgen höjer sig när personen andas.",
-        english: "See if the chest rises when the person breathes."
-      }
-    ],
-    notes: "Describes something moving upwards."
+    examples: [{ swedish: "Se om bröstkorgen höjer sig när han andas.", english: "See if the chest rises when he breathes." }]
   },
   {
-    id: "fall",
-    swedish: {
-      main: "sjunka",
-      alternatives: ["falla"]
-    },
-    english: {
-      main: "to fall",
-      alternatives: ["to drop"]
-    },
-    multipleChoice: [
-      "to rise",
-      "to lift",
-      "to grow",
-      "to stretch",
-      "to expand"
-    ],
+    id: "att-sjunka-ihop",
+    swedish: { main: "att sjunka ihop", alternatives: ["att falla ihop"] },
+    english: { main: "to collapse", alternatives: ["to slump"] },
+    multipleChoice: ["to stand up", "to stretch", "to recover", "to wake up", "to straighten up"],
     wordType: "verb",
     level: "B1",
-    examples: [
-      {
-        swedish: "Bröstkorgen sjunker när personen andas ut.",
-        english: "The chest falls when the person breathes out."
-      }
-    ],
-    notes: "Describes something moving downwards. In this context, it refers to the chest moving down."
+    examples: [{ swedish: "Han sjönk ihop på marken.", english: "He collapsed onto the ground." }]
   },
   {
-    id: "by-himself",
-    swedish: {
-      main: "själv",
-      alternatives: ["på egen hand"]
-    },
-    english: {
-      main: "by himself",
-      alternatives: ["on his own"]
-    },
-    multipleChoice: [
-      "with someone",
-      "by accident",
-      "with difficulty",
-      "at once",
-      "for someone"
-    ],
+    id: "av-sig-sjalv",
+    swedish: { main: "av sig själv", alternatives: ["på egen hand"] },
+    english: { main: "by himself", alternatives: ["on his own"] },
+    multipleChoice: ["with someone else", "by accident", "with difficulty", "in public", "at home"],
     wordType: "phrase",
     level: "A2",
-    examples: [
-      {
-        swedish: "Han kan inte andas ordentligt själv.",
-        english: "He cannot breathe properly by himself."
-      }
-    ],
-    notes: "Means without help from another person. Refers to a male person."
+    examples: [{ swedish: "Han började andas av sig själv.", english: "He started breathing by himself." }]
   },
   {
-    id: "all-over-again",
-    swedish: {
-      main: "en gång till",
-      alternatives: ["på nytt", "igen"]
-    },
-    english: {
-      main: "all over again",
-      alternatives: ["again", "once more"]
-    },
-    multipleChoice: [
-      "for the first time",
-      "right away",
-      "at the same time",
-      "for a while",
-      "in the end"
-    ],
+    id: "en-gang-till",
+    swedish: { main: "en gång till", alternatives: ["igen"] },
+    english: { main: "all over again", alternatives: ["again"] },
+    multipleChoice: ["for the first time", "once and for all", "right away", "at the same time", "in the end"],
     wordType: "phrase",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Börja om en gång till.",
-        english: "Start all over again."
-      }
-    ],
-    notes: "Means repeating something from the beginning."
+    level: "A2",
+    examples: [{ swedish: "Vi måste börja om en gång till.", english: "We have to start all over again." }]
   },
   {
-    id: "rate",
-    swedish: {
-      main: "takt",
-      alternatives: ["hastighet", "frekvens"]
-    },
-    english: {
-      main: "rate",
-      alternatives: ["pace", "speed", "frequency"]
-    },
-    multipleChoice: [
-      "distance",
-      "weight",
-      "direction",
-      "height",
-      "temperature"
-    ],
+    id: "en-takt",
+    swedish: { main: "en takt", alternatives: ["en hastighet"] },
+    english: { main: "a rate", alternatives: ["a pace", "a speed"] },
+    multipleChoice: ["a distance", "a direction", "a weight", "a temperature", "a size"],
     wordType: "noun",
     level: "B1",
-    examples: [
-      {
-        swedish: "Håll en jämn takt när du ger bröstkompressioner.",
-        english: "Maintain a steady rate when giving chest compressions."
-      }
-    ],
-    notes: "Refers to how fast or how often something happens."
+    examples: [{ swedish: "Kontrollera andningens takt.", english: "Check the rate of breathing." }]
   },
   {
-    id: "keep-on",
-    swedish: {
-      main: "fortsätta",
-      alternatives: ["hålla på med"]
-    },
-    english: {
-      main: "to keep on",
-      alternatives: ["to continue", "to carry on"]
-    },
-    multipleChoice: [
-      "to give up",
-      "to stop",
-      "to finish",
-      "to avoid",
-      "to interrupt"
-    ],
-    wordType: "phrasal verb",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Fortsätt tills hjälpen kommer.",
-        english: "Keep on until help arrives."
-      }
-    ],
-    notes: "Means to continue doing something without stopping."
-  },
-  {
-    id: "on-his-own",
-    swedish: {
-      main: "på egen hand",
-      alternatives: ["själv"]
-    },
-    english: {
-      main: "on his own",
-      alternatives: ["by himself"]
-    },
-    multipleChoice: [
-      "with his family",
-      "with difficulty",
-      "by accident",
-      "at work",
-      "for himself"
-    ],
-    wordType: "phrase",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Han kan inte klara sig på egen hand.",
-        english: "He cannot manage on his own."
-      }
-    ],
-    notes: "Means independently, without help from others. Refers to a male person."
-  },
-  {
-    id: "may-be-blocking",
-    swedish: {
-      main: "kanske blockerar",
-      alternatives: ["kan täppa till"]
-    },
-    english: {
-      main: "may be blocking",
-      alternatives: ["might be blocking"]
-    },
-    multipleChoice: [
-      "is opening",
-      "has removed",
-      "will improve",
-      "is moving",
-      "has cleared"
-    ],
-    wordType: "verb phrase",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Något kanske blockerar personens luftvägar.",
-        english: "Something may be blocking the person's airways."
-      }
-    ],
-    notes: "Describes something that might be preventing air or another substance from passing through."
-  },
-  {
-    id: "clear",
-    swedish: {
-      main: "rensa",
-      alternatives: ["göra fri", "frigöra"]
-    },
-    english: {
-      main: "to clear",
-      alternatives: ["to unblock"]
-    },
-    multipleChoice: [
-      "to block",
-      "to cover",
-      "to close",
-      "to fill",
-      "to hide"
-    ],
+    id: "att-fortsatta",
+    swedish: { main: "att fortsätta", alternatives: ["att hålla på"] },
+    english: { main: "to keep on", alternatives: ["to continue", "to carry on"] },
+    multipleChoice: ["to give up", "to stop", "to finish", "to interrupt", "to avoid"],
     wordType: "verb",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Försök rensa personens luftvägar.",
-        english: "Try to clear the person's airways."
-      }
-    ],
-    notes: "In this context, means to remove something that is blocking the airways."
+    level: "A2",
+    examples: [{ swedish: "Fortsätt att ge första hjälpen.", english: "Keep on giving first aid." }]
   },
   {
-    id: "what-to-do",
-    swedish: {
-      main: "vad du ska göra",
-      alternatives: ["vad man ska göra"]
-    },
-    english: {
-      main: "what to do",
-      alternatives: []
-    },
-    multipleChoice: [
-      "where to go",
-      "when to leave",
-      "how to feel",
-      "who to call",
-      "why it happened"
-    ],
+    id: "pa-egen-hand",
+    swedish: { main: "på egen hand", alternatives: ["av sig själv"] },
+    english: { main: "on his own", alternatives: ["by himself"] },
+    multipleChoice: ["with a friend", "with help", "in a group", "by mistake", "for someone else"],
     wordType: "phrase",
     level: "A2",
-    examples: [
-      {
-        swedish: "Det är viktigt att veta vad du ska göra i en nödsituation.",
-        english: "It is important to know what to do in an emergency."
-      }
-    ],
-    notes: "Used when asking or explaining which action should be taken."
+    examples: [{ swedish: "Han kunde andas på egen hand.", english: "He could breathe on his own." }]
+  },
+  {
+    id: "kanske-blockerar",
+    swedish: { main: "kanske blockerar", alternatives: [] },
+    english: { main: "may be blocking", alternatives: ["might be blocking"] },
+    multipleChoice: ["may be opening", "may be clearing", "may be moving", "may be helping", "may be stopping"],
+    wordType: "verb",
+    level: "B1",
+    examples: [{ swedish: "Något kanske blockerar luftvägarna.", english: "Something may be blocking the airways." }]
+  },
+  {
+    id: "att-rensa-luftvagarna",
+    swedish: { main: "att rensa luftvägarna", alternatives: [] },
+    english: { main: "to clear the airways", alternatives: ["to unblock the airways"] },
+    multipleChoice: ["to block the airways", "to close the airways", "to cover the airways", "to fill the airways", "to damage the airways"],
+    wordType: "verb",
+    level: "B1",
+    examples: [{ swedish: "Försök att rensa luftvägarna.", english: "Try to clear the airways." }]
+  },
+  {
+    id: "vad-du-ska-gora",
+    swedish: { main: "vad du ska göra", alternatives: ["vad man ska göra"] },
+    english: { main: "what to do", alternatives: ["what you should do"] },
+    multipleChoice: ["where to go", "when to leave", "who to call", "how to feel", "what to say"],
+    wordType: "phrase",
+    level: "A2",
+    examples: [{ swedish: "Det är viktigt att veta vad du ska göra.", english: "It is important to know what to do." }]
   }
-];
+]
