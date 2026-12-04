@@ -1,3 +1,4 @@
+export const title = 'Chapter 5a: Colourful India'
 
 export const vocabulary = [
   {
