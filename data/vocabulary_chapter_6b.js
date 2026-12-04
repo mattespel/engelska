@@ -4,35 +4,35 @@ export const vocabulary = [
   {
     id: "lord",
     swedish: {
-      main: "herre",
-      alternatives: ["adelsman", "furste", "lord"]
+      main: "en herre",
+      alternatives: ["en lord", "en adelsman"]
     },
     english: {
-      main: "lord",
-      alternatives: ["nobleman", "master", "ruler"]
+      main: "a lord",
+      alternatives: ["a nobleman"]
     },
-    multipleChoice: ["servant", "soldier", "priest", "merchant", "guard"],
+    multipleChoice: ["a servant", "a soldier", "a guard", "a creature", "a king"],
     wordType: "noun",
-    level: "B2",
+    level: "B1",
     examples: [
       {
-        swedish: "Herren ägde ett stort gods på landsbygden.",
-        english: "The lord owned a large estate in the countryside."
+        swedish: "Herren bodde i ett stort slott.",
+        english: "The lord lived in a large castle."
       }
     ],
-    notes: "A title of nobility or a respectful title for a man. Can also refer to God in religious contexts."
+    notes: "A nobleman or man of high social rank. 'Lord' can also be a title."
   },
   {
     id: "god",
     swedish: {
-      main: "gud",
-      alternatives: ["gudom", "högre makt"]
+      main: "en gud",
+      alternatives: []
     },
     english: {
-      main: "god",
-      alternatives: ["deity", "divinity", "supreme being"]
+      main: "a god",
+      alternatives: []
     },
-    multipleChoice: ["king", "angel", "priest", "spirit", "devil"],
+    multipleChoice: ["a goddess", "a creature", "a soldier", "a lord", "an elephant"],
     wordType: "noun",
     level: "A2",
     examples: [
@@ -41,277 +41,277 @@ export const vocabulary = [
         english: "They believed in a powerful god."
       }
     ],
-    notes: "Refers to a supernatural being worshipped in a religion."
+    notes: "A male deity."
   },
   {
     id: "elephant",
     swedish: {
-      main: "elefant",
-      alternatives: ["tjockhudat djur", "snabeldjur"]
+      main: "en elefant",
+      alternatives: []
     },
     english: {
-      main: "elephant",
-      alternatives: ["pachyderm", "large mammal"]
+      main: "an elephant",
+      alternatives: []
     },
-    multipleChoice: ["giraffe", "rhinoceros", "hippopotamus", "camel", "buffalo"],
+    multipleChoice: ["a creature", "a soldier", "a goddess", "a guard", "a lord"],
     wordType: "noun",
     level: "A2",
     examples: [
       {
-        swedish: "Elefanten använde sin snabel för att dricka vatten.",
-        english: "The elephant used its trunk to drink water."
+        swedish: "Elefanten stänkte vatten på sig.",
+        english: "The elephant sprinkled water on itself."
       }
     ],
-    notes: "A very large mammal with a trunk and tusks."
+    notes: "A very large animal with a long trunk."
   },
   {
     id: "goddess",
     swedish: {
-      main: "gudinna",
-      alternatives: ["kvinnlig gudom", "gudaväsen"]
+      main: "en gudinna",
+      alternatives: []
     },
     english: {
-      main: "goddess",
-      alternatives: ["female deity", "divine being"]
+      main: "a goddess",
+      alternatives: []
     },
-    multipleChoice: ["priestess", "queen", "angel", "witch", "prophet"],
+    multipleChoice: ["a god", "a lord", "a soldier", "a creature", "a guard"],
     wordType: "noun",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Hon dyrkades som vishetens gudinna.",
-        english: "She was worshipped as the goddess of wisdom."
+        swedish: "Gudinnan hade stor vishet.",
+        english: "The goddess had great wisdom."
       }
     ],
-    notes: "A female god or supernatural being."
+    notes: "A female deity."
   },
   {
     id: "was-going-to",
     swedish: {
       main: "skulle",
-      alternatives: ["hade tänkt", "var på väg att"]
+      alternatives: ["hade tänkt att"]
     },
     english: {
       main: "was going to",
-      alternatives: ["intended to", "was about to", "planned to"]
+      alternatives: ["was about to", "intended to"]
     },
-    multipleChoice: ["used to", "must have", "could have", "has to", "might be"],
-    wordType: "verb phrase",
-    level: "A2",
+    multipleChoice: ["did", "had", "could", "must", "wanted"],
+    wordType: "verb",
+    level: "B1",
     examples: [
       {
-        swedish: "Hon skulle besöka sin vän dagen därpå.",
-        english: "She was going to visit her friend the following day."
+        swedish: "Hon skulle resa hem.",
+        english: "She was going to travel home."
       }
     ],
-    notes: "Describes a future intention or plan viewed from a past point in time."
+    notes: "Describes an intention or planned action in the past. The Swedish translation depends on context."
   },
   {
     id: "bath",
     swedish: {
-      main: "bad",
-      alternatives: ["badkar", "badstund"]
+      main: "ett bad",
+      alternatives: []
     },
     english: {
-      main: "bath",
-      alternatives: ["bathtub", "bathing", "soak"]
+      main: "a bath",
+      alternatives: ["a bathing"]
     },
-    multipleChoice: ["shower", "sink", "toilet", "towel", "pool"],
+    multipleChoice: ["a journey", "a creature", "a reply", "a block", "a guard"],
     wordType: "noun",
     level: "A2",
     examples: [
       {
-        swedish: "Hon tog ett varmt bad efter resan.",
-        english: "She took a warm bath after the journey."
+        swedish: "Elefanten tog ett bad.",
+        english: "The elephant had a bath."
       }
     ],
-    notes: "Can mean bathing in water or the bathtub itself, depending on context."
+    notes: "A bath or the act of bathing."
   },
   {
     id: "someone",
     swedish: {
       main: "någon",
-      alternatives: ["en person", "någon individ"]
+      alternatives: ["en person"]
     },
     english: {
       main: "someone",
-      alternatives: ["somebody", "a person", "an individual"]
+      alternatives: ["somebody"]
     },
-    multipleChoice: ["everyone", "no one", "anywhere", "something", "nobody"],
+    multipleChoice: ["everyone", "no one", "anything", "somewhere", "nothing"],
     wordType: "pronoun",
     level: "A2",
     examples: [
       {
-        swedish: "Någon knackade på dörren.",
-        english: "Someone knocked on the door."
+        swedish: "Någon stod vid dörren.",
+        english: "Someone was standing by the door."
       }
     ],
-    notes: "Refers to an unspecified person."
+    notes: "An unspecified person."
   },
   {
     id: "guard",
     swedish: {
-      main: "vakt",
-      alternatives: ["väktare", "vaktpost"]
+      main: "en vakt",
+      alternatives: ["en väktare"]
     },
     english: {
-      main: "guard",
-      alternatives: ["watchman", "security officer", "sentinel"]
+      main: "a guard",
+      alternatives: ["a sentry", "a watchman"]
     },
-    multipleChoice: ["soldier", "prisoner", "servant", "visitor", "merchant"],
-    wordType: "noun / verb",
-    level: "B1",
+    multipleChoice: ["a soldier", "a lord", "a creature", "a goddess", "an elephant"],
+    wordType: "noun",
+    level: "A2",
     examples: [
       {
-        swedish: "En vakt stod framför slottets port.",
-        english: "A guard stood in front of the castle gate."
+        swedish: "Vakten stod utanför slottet.",
+        english: "The guard stood outside the castle."
       }
     ],
-    notes: "As a noun, someone who protects a place or person. As a verb, to protect or watch over something."
+    notes: "A person whose job is to protect a place or person."
   },
   {
     id: "create",
     swedish: {
-      main: "skapa",
-      alternatives: ["framställa", "tillverka", "forma"]
+      main: "att skapa",
+      alternatives: ["att framställa", "att skapa till"]
     },
     english: {
-      main: "create",
-      alternatives: ["make", "produce", "generate"]
+      main: "to create",
+      alternatives: ["to make", "to produce"]
     },
-    multipleChoice: ["destroy", "remove", "hide", "borrow", "lose"],
+    multipleChoice: ["to destroy", "to obey", "to return", "to block", "to sprinkle"],
     wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "De ville skapa en bättre värld.",
-        english: "They wanted to create a better world."
+        swedish: "Gud skapade världen.",
+        english: "God created the world."
       }
     ],
-    notes: "To bring something new into existence."
+    notes: "To make something new."
   },
   {
     id: "from",
     swedish: {
       main: "från",
-      alternatives: ["ur", "av", "med ursprung i"]
+      alternatives: ["av"]
     },
     english: {
       main: "from",
-      alternatives: ["out of", "originating in", "since"]
+      alternatives: []
     },
-    multipleChoice: ["towards", "beside", "through", "under", "against"],
+    multipleChoice: ["onto", "with", "under", "through", "between"],
     wordType: "preposition",
-    level: "A1",
+    level: "A2",
     examples: [
       {
-        swedish: "Han kom från en liten by.",
-        english: "He came from a small village."
+        swedish: "Han kom från ett annat land.",
+        english: "He came from another country."
       }
     ],
-    notes: "Usually means 'från'. 'Av' can be correct in certain contexts, but is not the standard translation."
+    notes: "Indicates origin or starting point. 'Av' can also be correct in certain contexts."
   },
   {
     id: "dirt",
     swedish: {
       main: "smuts",
-      alternatives: ["jord", "orenhet", "smutsavlagringar"]
+      alternatives: ["jord"]
     },
     english: {
       main: "dirt",
-      alternatives: ["soil", "filth", "grime"]
+      alternatives: ["filth", "soil"]
     },
-    multipleChoice: ["dust", "water", "stone", "grass", "mud"],
+    multipleChoice: ["dust", "wisdom", "sorrow", "anger", "fur"],
     wordType: "noun",
-    level: "A2",
+    level: "B1",
     examples: [
       {
-        swedish: "Hans kläder var täckta av smuts.",
+        swedish: "Hans kläder var fulla av smuts.",
         english: "His clothes were covered in dirt."
       }
     ],
-    notes: "Can mean unwanted filth or soil/earth, depending on context."
+    notes: "Can mean soil or something unclean, depending on context."
   },
   {
     id: "dust",
     swedish: {
-      main: "damm",
-      alternatives: ["dammpartiklar", "stoft"]
+      main: "ett damm",
+      alternatives: ["damm"]
     },
     english: {
       main: "dust",
-      alternatives: ["powder", "fine particles", "debris"]
+      alternatives: []
     },
-    multipleChoice: ["dirt", "mud", "smoke", "sand", "water"],
+    multipleChoice: ["dirt", "fur", "sorrow", "anger", "wisdom"],
     wordType: "noun",
     level: "A2",
     examples: [
       {
-        swedish: "Ett tjockt lager damm täckte möblerna.",
-        english: "A thick layer of dust covered the furniture."
+        swedish: "Ett lager damm täckte bordet.",
+        english: "A layer of dust covered the table."
       }
     ],
-    notes: "Tiny dry particles that settle on surfaces or float in the air."
+    notes: "Tiny dry particles that collect on surfaces. In Swedish, 'damm' is an uncountable noun and does not normally take an article."
   },
   {
     id: "sprinkle",
     swedish: {
-      main: "strö",
-      alternatives: ["strö över", "stänka", "smeta ut"]
+      main: "att stänka",
+      alternatives: ["att strö"]
     },
     english: {
-      main: "sprinkle",
-      alternatives: ["scatter", "spray", "dust"]
+      main: "to sprinkle",
+      alternatives: ["to scatter", "to splash"]
     },
-    multipleChoice: ["pour", "drown", "squeeze", "remove", "collect"],
+    multipleChoice: ["to create", "to obey", "to return", "to cut off", "to block"],
     wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "Hon strödde lite socker över kakan.",
-        english: "She sprinkled some sugar over the cake."
+        swedish: "Elefanten stänkte vatten över sig.",
+        english: "The elephant sprinkled water over itself."
       }
     ],
-    notes: "Usually means to scatter small drops or particles over something. 'Strö' is more appropriate than 'stänka' for dry particles."
+    notes: "To scatter small drops or particles over something. 'Strö' is used for dry particles."
   },
   {
     id: "journey",
     swedish: {
-      main: "resa",
-      alternatives: ["färd", "utflykt", "äventyr"]
+      main: "en resa",
+      alternatives: ["en färd"]
     },
     english: {
-      main: "journey",
-      alternatives: ["trip", "voyage", "expedition"]
+      main: "a journey",
+      alternatives: ["a trip", "a voyage"]
     },
-    multipleChoice: ["destination", "arrival", "departure", "station", "vehicle"],
+    multipleChoice: ["a bath", "a reply", "a creature", "a guard", "a block"],
     wordType: "noun",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Deras resa genom öknen var lång och farlig.",
-        english: "Their journey through the desert was long and dangerous."
+        swedish: "Deras resa var lång och farlig.",
+        english: "Their journey was long and dangerous."
       }
     ],
-    notes: "A journey usually emphasizes the experience or process of travelling from one place to another."
+    notes: "Travel from one place to another."
   },
   {
     id: "was-surprised",
     swedish: {
       main: "blev överraskad",
-      alternatives: ["förvånades", "häpnade", "blev förbluffad"]
+      alternatives: ["blev förvånad"]
     },
     english: {
       main: "was surprised",
-      alternatives: ["was astonished", "was amazed", "was taken aback"]
+      alternatives: []
     },
-    multipleChoice: ["was disappointed", "was furious", "was confused", "was frightened", "was pleased"],
-    wordType: "verb phrase",
+    multipleChoice: ["was confused", "was furious", "was pleased", "was frightened", "was sorrowful"],
+    wordType: "expression",
     level: "B1",
     examples: [
       {
-        swedish: "Han blev överraskad av hennes svar.",
-        english: "He was surprised by her answer."
+        swedish: "Hon blev överraskad av svaret.",
+        english: "She was surprised by the answer."
       }
     ],
     notes: "Describes someone's reaction to something unexpected."
@@ -319,296 +319,296 @@ export const vocabulary = [
   {
     id: "block",
     swedish: {
-      main: "blockera",
-      alternatives: ["hindra", "spärra", "stoppa"]
+      main: "att hindra",
+      alternatives: ["att blockera", "att stoppa"]
     },
     english: {
-      main: "block",
-      alternatives: ["obstruct", "prevent", "stop"]
+      main: "to block",
+      alternatives: ["to prevent", "to obstruct"]
     },
-    multipleChoice: ["allow", "encourage", "release", "support", "open"],
-    wordType: "verb / noun",
+    multipleChoice: ["to create", "to obey", "to return", "to reply", "to sprinkle"],
+    wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "En stor sten blockerade vägen.",
-        english: "A large stone blocked the road."
+        swedish: "Vakten hindrade honom från att komma in.",
+        english: "The guard blocked him from entering."
       }
     ],
-    notes: "As a verb, to obstruct or prevent movement or progress. As a noun, a solid piece or a group of buildings."
+    notes: "To prevent movement, access, or progress."
   },
   {
     id: "reply",
     swedish: {
-      main: "svara",
-      alternatives: ["besvara", "ge ett svar", "replikera"]
+      main: "att svara",
+      alternatives: ["att besvara"]
     },
     english: {
-      main: "reply",
-      alternatives: ["respond", "answer", "retort"]
+      main: "to reply",
+      alternatives: ["to respond", "to answer"]
     },
-    multipleChoice: ["ask", "question", "ignore", "shout", "listen"],
-    wordType: "verb / noun",
+    multipleChoice: ["to obey", "to create", "to block", "to return", "to sprinkle"],
+    wordType: "verb",
     level: "A2",
     examples: [
       {
-        swedish: "Hon svarade inte på hans fråga.",
-        english: "She did not reply to his question."
+        swedish: "Hon svarade inte på frågan.",
+        english: "She did not reply to the question."
       }
     ],
-    notes: "Can be used as both a verb and a noun. 'Respond' is a common synonym."
+    notes: "To answer someone or respond to something."
   },
   {
     id: "confused",
     swedish: {
-      main: "förvirrad",
-      alternatives: ["brydd", "rådvill", "förbryllad"]
+      main: "förbryllad",
+      alternatives: ["förvirrad", "villrådig"]
     },
     english: {
       main: "confused",
-      alternatives: ["puzzled", "bewildered", "perplexed"]
+      alternatives: ["puzzled", "bewildered"]
     },
-    multipleChoice: ["certain", "furious", "pleased", "relaxed", "confident"],
+    multipleChoice: ["furious", "pleased", "surprised", "lying", "sorrowful"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Han såg förvirrad ut när han läste brevet.",
-        english: "He looked confused when he read the letter."
+        swedish: "Han såg förbryllad ut.",
+        english: "He looked confused."
       }
     ],
-    notes: "Describes someone who does not understand something or feels uncertain. 'Förbryllad' often suggests puzzlement."
+    notes: "Unable to understand something clearly."
   },
   {
     id: "furious",
     swedish: {
       main: "rasande",
-      alternatives: ["ursinnig", "vansinnig av ilska", "förbannad"]
+      alternatives: ["vansinnig", "ursinnig"]
     },
     english: {
       main: "furious",
-      alternatives: ["enraged", "infuriated", "livid"]
+      alternatives: ["enraged", "infuriated"]
     },
-    multipleChoice: ["pleased", "confused", "calm", "surprised", "disappointed"],
+    multipleChoice: ["confused", "pleased", "surprised", "lying", "sorrowful"],
     wordType: "adjective",
-    level: "B2",
+    level: "B1",
     examples: [
       {
-        swedish: "Hon blev rasande när hon fick reda på sanningen.",
-        english: "She was furious when she found out the truth."
+        swedish: "Herren blev rasande.",
+        english: "The lord became furious."
       }
     ],
-    notes: "Describes an extremely angry person."
+    notes: "Extremely angry."
   },
   {
     id: "obey",
     swedish: {
-      main: "lyda",
-      alternatives: ["följa", "rätta sig efter", "åtlyda"]
+      main: "att lyda",
+      alternatives: ["att åtlyda"]
     },
     english: {
-      main: "obey",
-      alternatives: ["comply with", "follow", "heed"]
+      main: "to obey",
+      alternatives: ["to follow orders"]
     },
-    multipleChoice: ["disobey", "challenge", "refuse", "ignore", "oppose"],
+    multipleChoice: ["to disobey", "to create", "to return", "to block", "to reply"],
     wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "Soldaterna var tvungna att lyda order.",
-        english: "The soldiers had to obey orders."
+        swedish: "Soldaten lydde sin herre.",
+        english: "The soldier obeyed his lord."
       }
     ],
-    notes: "To do what someone in authority tells you to do, or follow a rule."
+    notes: "To do what someone in authority tells you to do."
   },
   {
     id: "cut-off",
     swedish: {
-      main: "skära av",
-      alternatives: ["hugga av", "klippa av", "kapa"]
+      main: "att skära av",
+      alternatives: ["att kapa", "att avlägsna"]
     },
     english: {
-      main: "cut off",
-      alternatives: ["sever", "chop off", "disconnect"]
+      main: "to cut off",
+      alternatives: ["to sever", "to chop off"]
     },
-    multipleChoice: ["attach", "connect", "repair", "join", "restore"],
-    wordType: "phrasal verb",
+    multipleChoice: ["to attach", "to create", "to sprinkle", "to return", "to obey"],
+    wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "Han skar av repet med en kniv.",
-        english: "He cut off the rope with a knife."
+        swedish: "Han skar av repet.",
+        english: "He cut off the rope."
       }
     ],
-    notes: "Can mean physically separating something by cutting, interrupting a connection, or isolating someone. Context determines the translation."
+    notes: "To separate something by cutting it."
   },
   {
     id: "return",
     swedish: {
-      main: "återvända",
-      alternatives: ["komma tillbaka", "återkomma", "återlämna"]
+      main: "att återvända",
+      alternatives: ["att komma tillbaka"]
     },
     english: {
-      main: "return",
-      alternatives: ["come back", "go back", "give back"]
+      main: "to return",
+      alternatives: ["to come back"]
     },
-    multipleChoice: ["leave", "depart", "escape", "continue", "remain"],
-    wordType: "verb / noun",
+    multipleChoice: ["to leave", "to obey", "to create", "to block", "to sprinkle"],
+    wordType: "verb",
     level: "A2",
     examples: [
       {
-        swedish: "Soldaten återvände hem efter kriget.",
-        english: "The soldier returned home after the war."
+        swedish: "Han återvände till slottet.",
+        english: "He returned to the castle."
       }
     ],
-    notes: "Usually means to come or go back. Can also mean to give something back. 'Återvända' is more precise than 'återkomma' when referring to returning to a place."
+    notes: "To go or come back to a place."
   },
   {
     id: "lying",
     swedish: {
       main: "liggande",
-      alternatives: ["ligga", "utsträckt", "vilande"]
+      alternatives: ["som ligger"]
     },
     english: {
       main: "lying",
-      alternatives: ["reclining", "resting", "positioned"]
+      alternatives: ["reclining"]
     },
     multipleChoice: ["standing", "sitting", "walking", "running", "kneeling"],
-    wordType: "verb form / adjective",
+    wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Han låg på marken och tittade upp mot himlen.",
-        english: "He was lying on the ground, looking up at the sky."
+        swedish: "Han hittade en liggande soldat på marken.",
+        english: "He found a soldier lying on the ground."
       }
     ],
-    notes: "Here, 'lying' means being in a horizontal position. It can also mean telling an untruth, as in 'He was lying'."
+    notes: "Describes someone or something in a horizontal position. Not to be confused with 'lying' meaning telling lies."
   },
   {
     id: "sorrow",
     swedish: {
-      main: "sorg",
-      alternatives: ["bedrövelse", "vemod", "ledsenhet"]
+      main: "en sorg",
+      alternatives: ["en bedrövelse"]
     },
     english: {
       main: "sorrow",
-      alternatives: ["grief", "sadness", "heartache"]
+      alternatives: ["grief", "sadness"]
     },
-    multipleChoice: ["happiness", "anger", "excitement", "relief", "pride"],
-    wordType: "noun",
-    level: "B2",
-    examples: [
-      {
-        swedish: "Hon kände en djup sorg efter förlusten.",
-        english: "She felt deep sorrow after the loss."
-      }
-    ],
-    notes: "A deep feeling of sadness, often caused by loss or disappointment."
-  },
-  {
-    id: "anger",
-    swedish: {
-      main: "ilska",
-      alternatives: ["vrede", "raseri", "förbittring"]
-    },
-    english: {
-      main: "anger",
-      alternatives: ["rage", "fury", "wrath"]
-    },
-    multipleChoice: ["joy", "sorrow", "fear", "relief", "surprise"],
+    multipleChoice: ["anger", "wisdom", "dust", "fur", "dirt"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Han hade svårt att kontrollera sin ilska.",
-        english: "He struggled to control his anger."
+        swedish: "Hon kände stor sorg.",
+        english: "She felt great sorrow."
       }
     ],
-    notes: "A strong feeling of displeasure or hostility. 'Rage' and 'fury' suggest more intense anger."
+    notes: "A deep feeling of sadness."
+  },
+  {
+    id: "anger",
+    swedish: {
+      main: "en ilska",
+      alternatives: ["ett raseri", "vrede"]
+    },
+    english: {
+      main: "anger",
+      alternatives: ["rage", "fury"]
+    },
+    multipleChoice: ["sorrow", "wisdom", "dust", "fur", "dirt"],
+    wordType: "noun",
+    level: "B1",
+    examples: [
+      {
+        swedish: "Han kunde inte dölja sin ilska.",
+        english: "He could not hide his anger."
+      }
+    ],
+    notes: "A strong feeling of displeasure or hostility. 'Ilska' is usually used without an article."
   },
   {
     id: "sent",
     swedish: {
       main: "skickade",
-      alternatives: ["sände", "överlämnade", "postade"]
+      alternatives: ["sände"]
     },
     english: {
       main: "sent",
-      alternatives: ["dispatched", "delivered", "mailed"]
+      alternatives: []
     },
-    multipleChoice: ["received", "kept", "bought", "found", "lost"],
-    wordType: "verb (past tense)",
-    level: "A2",
-    examples: [
-      {
-        swedish: "Hon skickade ett brev till sin vän.",
-        english: "She sent a letter to her friend."
-      }
-    ],
-    notes: "Past tense and past participle of 'send'. Can refer to sending a message, person, or object."
-  },
-  {
-    id: "soldier",
-    swedish: {
-      main: "soldat",
-      alternatives: ["krigare", "militär", "menig"]
-    },
-    english: {
-      main: "soldier",
-      alternatives: ["trooper", "serviceman", "warrior"]
-    },
-    multipleChoice: ["guard", "general", "prisoner", "merchant", "farmer"],
-    wordType: "noun",
-    level: "A2",
-    examples: [
-      {
-        swedish: "Soldaten vaktade ingången till slottet.",
-        english: "The soldier guarded the entrance to the castle."
-      }
-    ],
-    notes: "A member of an army. 'Warrior' is broader and can also refer to fighters in historical or fictional settings."
-  },
-  {
-    id: "bring",
-    swedish: {
-      main: "ta med",
-      alternatives: ["föra med sig", "hämta", "ta med sig hem"]
-    },
-    english: {
-      main: "bring",
-      alternatives: ["carry", "take along", "fetch"]
-    },
-    multipleChoice: ["leave", "abandon", "remove", "send away", "discard"],
+    multipleChoice: ["received", "brought", "created", "returned", "obeyed"],
     wordType: "verb",
     level: "A2",
     examples: [
       {
-        swedish: "Han tog med sig en gåva hem.",
-        english: "He brought a gift home."
+        swedish: "Herren skickade en soldat.",
+        english: "The lord sent a soldier."
       }
     ],
-    notes: "To carry or take something or someone to a place, usually towards the speaker or a destination. 'Bring home' specifically means to take something home."
+    notes: "Past tense of 'to send'."
+  },
+  {
+    id: "soldier",
+    swedish: {
+      main: "en soldat",
+      alternatives: []
+    },
+    english: {
+      main: "a soldier",
+      alternatives: []
+    },
+    multipleChoice: ["a guard", "a lord", "a creature", "a goddess", "an elephant"],
+    wordType: "noun",
+    level: "A2",
+    examples: [
+      {
+        swedish: "Soldaten lydde ordern.",
+        english: "The soldier obeyed the order."
+      }
+    ],
+    notes: "A member of an army."
+  },
+  {
+    id: "bring",
+    swedish: {
+      main: "att ta med sig",
+      alternatives: ["att föra med sig", "att hämta"]
+    },
+    english: {
+      main: "to bring",
+      alternatives: ["to carry", "to fetch"]
+    },
+    multipleChoice: ["to take away", "to send", "to cut off", "to block", "to obey"],
+    wordType: "verb",
+    level: "A2",
+    examples: [
+      {
+        swedish: "Soldaten tog med sig elefanten hem.",
+        english: "The soldier brought the elephant home."
+      }
+    ],
+    notes: "To carry or take something or someone to a place, often towards the speaker or destination. 'To bring home' means 'att ta med sig hem'."
   },
   {
     id: "creature",
     swedish: {
-      main: "varelse",
-      alternatives: ["kreatur", "levande väsen", "djur"]
+      main: "en varelse",
+      alternatives: ["en skapelse"]
     },
     english: {
-      main: "creature",
-      alternatives: ["being", "organism", "animal"]
+      main: "a creature",
+      alternatives: ["a being"]
     },
-    multipleChoice: ["object", "machine", "building", "weapon", "tool"],
+    multipleChoice: ["a soldier", "a goddess", "a lord", "a guard", "an elephant"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "En märklig varelse dök upp ur skogen.",
-        english: "A strange creature emerged from the forest."
+        swedish: "En märklig varelse dök upp.",
+        english: "A strange creature appeared."
       }
     ],
-    notes: "A living being, often an animal or an imaginary being. Can refer to humans, animals, or fictional monsters."
+    notes: "A living being, especially an animal or imaginary being."
   },
   {
     id: "its",
@@ -618,80 +618,80 @@ export const vocabulary = [
     },
     english: {
       main: "its",
-      alternatives: ["belonging to it", "of it"]
+      alternatives: []
     },
-    multipleChoice: ["it's", "their", "his", "her", "theirs"],
-    wordType: "possessive determiner",
-    level: "A2",
+    multipleChoice: ["his", "her", "their", "our", "your"],
+    wordType: "pronoun",
+    level: "B1",
     examples: [
       {
-        swedish: "Elefanten lyfte sin snabel.",
+        swedish: "Elefanten lyfte på sin snabel.",
         english: "The elephant raised its trunk."
       }
     ],
-    notes: "The possessive form of 'it'. Swedish often uses 'sin', 'sitt' or 'sina' when the owner is the subject. 'Dess' is used when referring to something belonging to another subject. Do not confuse 'its' with 'it's' (it is / it has)."
+    notes: "Possessive form of 'it'. Swedish uses 'sin', 'sitt' or 'sina' when the possession belongs to the subject, and 'dess' otherwise."
   },
   {
     id: "fix-onto",
     swedish: {
-      main: "fästa på",
-      alternatives: ["montera på", "sätta fast på", "fästa vid"]
+      main: "att fästa på",
+      alternatives: ["att sätta fast på", "att montera på"]
     },
     english: {
-      main: "fix onto",
-      alternatives: ["attach to", "fasten onto", "secure to"]
+      main: "to fix onto",
+      alternatives: ["to attach to", "to fasten onto"]
     },
-    multipleChoice: ["remove from", "detach from", "cut off", "break apart", "pull away"],
-    wordType: "verb phrase",
+    multipleChoice: ["to cut off", "to remove", "to block", "to sprinkle", "to return"],
+    wordType: "verb",
     level: "B1",
     examples: [
       {
-        swedish: "Han fäste en lampa på väggen.",
-        english: "He fixed a lamp onto the wall."
+        swedish: "Han fäste en lapp på dörren.",
+        english: "He fixed a note onto the door."
       }
     ],
-    notes: "To attach or secure something to another object or surface. 'Attach to' and 'fasten onto' are often more natural alternatives in English."
+    notes: "To attach something securely to another object. 'Fästa på' is more natural than 'sätta på' when something is being attached."
   },
   {
     id: "pleased",
     swedish: {
       main: "nöjd",
-      alternatives: ["belåten", "glad", "tillfreds"]
+      alternatives: ["belåten", "glad"]
     },
     english: {
       main: "pleased",
-      alternatives: ["satisfied", "delighted", "content"]
+      alternatives: ["satisfied", "content"]
     },
-    multipleChoice: ["furious", "disappointed", "confused", "worried", "upset"],
+    multipleChoice: ["furious", "confused", "surprised", "sorrowful", "angry"],
     wordType: "adjective",
     level: "B1",
     examples: [
       {
-        swedish: "Hon var mycket nöjd med resultatet.",
-        english: "She was very pleased with the result."
+        swedish: "Herren var nöjd med soldaten.",
+        english: "The lord was pleased with the soldier."
       }
     ],
-    notes: "Describes someone who feels happy or satisfied about something. 'Pleased with' is a common construction."
+    notes: "Feeling happy or satisfied about something."
   },
   {
     id: "wisdom",
     swedish: {
-      main: "vishet",
-      alternatives: ["visdom", "klokhet", "livserfarenhet"]
+      main: "en vishet",
+      alternatives: ["klokhet"]
     },
     english: {
       main: "wisdom",
-      alternatives: ["good judgment", "insight", "sagacity"]
+      alternatives: []
     },
-    multipleChoice: ["ignorance", "foolishness", "confusion", "anger", "weakness"],
+    multipleChoice: ["sorrow", "anger", "dust", "dirt", "fur"],
     wordType: "noun",
-    level: "B2",
+    level: "B1",
     examples: [
       {
-        swedish: "Med åren hade hon samlat på sig mycket vishet.",
-        english: "Over the years, she had gained a great deal of wisdom."
+        swedish: "Hon visade stor vishet.",
+        english: "She showed great wisdom."
       }
     ],
-    notes: "The ability to make good decisions and judgments based on knowledge and experience."
+    notes: "The ability to make good decisions based on knowledge and experience. Usually used without an article in Swedish."
   }
 ];
