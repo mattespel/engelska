@@ -359,7 +359,8 @@
       body[data-screen="quizScreen"][data-mode="production"] .word { margin: 24px 0; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
+    /* Inga övergångar på pekskärmar: färre omritningar och ingen hovereffekt som behövs där */
+    @media (prefers-reduced-motion: reduce), (pointer: coarse) {
       * { transition: none !important; }
     }
   </style>
