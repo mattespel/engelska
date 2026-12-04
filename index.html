@@ -746,6 +746,21 @@
   const checkboxes = () => [...document.querySelectorAll('#categoryList input')];
   const selectedCategories = () => checkboxes().filter(c => c.checked).map(c => c.value);
 
+  // Elevens val av ordlistor sparas. Första gången (eller om inget sparat val
+  // längre finns) är bara den översta ordlistan markerad.
+  const SELECTION_KEY = 'selectedLists';
+
+  function loadSelection() {
+    try {
+      const data = JSON.parse(localStorage.getItem(SELECTION_KEY));
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+
+  function saveSelection() {
+    try { localStorage.setItem(SELECTION_KEY, JSON.stringify(selectedCategories())); } catch {}
+  }
+
   function updateToggleLabel() {
     $('toggleCategories').textContent =
       checkboxes().every(c => c.checked) ? 'Avmarkera alla' : 'Markera alla';
@@ -757,13 +772,18 @@
       counts.set(listOf(word), (counts.get(listOf(word)) || 0) + 1);
     });
 
+    const saved = new Set(loadSelection());
+    const keys = [...counts.keys()];
+    const chosen = keys.some(key => saved.has(key)) ? saved : new Set(keys.slice(0, 1));
+
     $('categoryList').replaceChildren(...[...counts].map(([category, count]) => {
       const label = document.createElement('label');
       label.className = 'wordlist';
       label.innerHTML =
-        '<input type="checkbox" checked><span class="name"><span></span> <small></small></span>' +
+        '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
         '<span class="signal" role="img"><i></i><i></i><i></i></span>';
       label.querySelector('input').value = category;
+      label.querySelector('input').checked = chosen.has(category);
       label.querySelector('.name span').textContent = listTitles.get(category);
       label.querySelector('.name small').textContent = `(${count})`;
       return label;
@@ -794,7 +814,7 @@
   function updateTotalCount() {
     const chosen = new Set(selectedCategories());
     const total = vocabulary.filter(word => chosen.has(listOf(word))).length;
-    $('totalCount').textContent = `(${total} ord totalt)`;
+    $('totalCount').textContent = `(${total})`;
   }
 
   // Visar en lugn notis när alla ord i de valda ordlistorna har setts och
@@ -821,11 +841,12 @@
     }));
   }
 
-  $('categoryList').onchange = () => { setMessage(''); updateToggleLabel(); updateTotalCount(); updateRestNote(); };
+  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateTotalCount(); updateRestNote(); };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
     checkboxes().forEach(c => { c.checked = check; });
+    saveSelection();
     setMessage('');
     updateToggleLabel();
     updateTotalCount();
@@ -933,6 +954,10 @@
     index = 0;
     score = 0;
     results = [];
+
+    // En historikpost för förhöret gör att webbläsarens bakåtknapp och svepgest
+    // tar eleven tillbaka till startsidan i stället för ut ur appen
+    try { history.pushState({ session: true }, ''); } catch {}
 
     show('quizScreen');
     showQuestion();
@@ -1096,8 +1121,17 @@
   }
 
   // ---------- Händelser och start ----------
-  $('quitButton').onclick = backToMenu;
-  $('menuButton').onclick = backToMenu;
+  // Knapparna går bakåt i historiken (och tar bort förhörets historikpost), så att
+  // bakåtknappen inte senare hamnar på en post utan innehåll
+  const leaveSession = () => (history.state?.session ? history.back() : backToMenu());
+
+  $('quitButton').onclick = leaveSession;
+  $('menuButton').onclick = leaveSession;
+
+  // Bakåtknapp eller svep under ett förhör eller på resultatsidan: till startsidan
+  addEventListener('popstate', () => {
+    if ($('startScreen').hidden) backToMenu();
+  });
   $('revealButton').onclick = () => setRevealed(true);
   $('gradeRight').onclick = () => grade(1);
   $('gradeWrong').onclick = () => grade(0);
@@ -1120,8 +1154,8 @@
     }
   };
 
-  // Tangentbord: 1–3 väljer alternativ i Igenkänning, mellanslag betyder
-  // "Jag hade rätt" i Återkallning och "Tillbaka till menyn" på resultatsidan.
+  // Tangentbord: 1–3 väljer alternativ i Igenkänning, 1 och 2 betyder "Jag hade fel"
+  // och "Jag hade rätt" i Återkallning (mellanslag = rätt) och "Tillbaka till menyn" på resultatsidan.
   let spaceHandled = false;
 
   document.onkeydown = event => {
@@ -1132,6 +1166,9 @@
 
     if (inQuiz && mode === 'recognition' && !answered) {
       button = document.querySelectorAll('.option')['123'.indexOf(event.key)];
+    } else if (inQuiz && mode === 'recall' && !answered && $('recall').hasAttribute('data-revealed') && ['1', '2'].includes(event.key)) {
+      // 1 = "Jag hade fel" (vänster knapp), 2 = "Jag hade rätt" (höger knapp)
+      button = event.key === '1' ? $('gradeWrong') : $('gradeRight');
     } else if (event.key === ' ' && inQuiz && mode === 'recall' && !answered && $('recall').hasAttribute('data-revealed')) {
       button = $('gradeRight');
     } else if (event.key === ' ' && !$('resultsScreen').hidden) {
