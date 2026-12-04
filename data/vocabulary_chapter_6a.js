@@ -534,11 +534,11 @@ export const vocabulary = [
     id: "vegetarian",
     swedish: {
       main: "vegetarian",
-      alternatives: ["person som inte äter kött", "vegetarianätare"]
+      alternatives:
     },
     english: {
       main: "vegetarian",
-      alternatives: ["meat-free eater", "non-meat eater", "vegetarian person"]
+      alternatives:
     },
     multipleChoice: ["carnivore", "meat-eater", "omnivore", "hunter", "farmer"],
     wordType: "noun / adjective",
