@@ -1,3 +1,4 @@
+export const title = 'Chapter 7a: Can I help you?'
 
 export const vocabulary = [
   {
