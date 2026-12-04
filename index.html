@@ -164,22 +164,27 @@
     .wordlist:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
     .wordlist:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
     .wordlist input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
-    .wordlist small { color: var(--muted); font-size: 0.82rem; }
     .wordlist .name { min-width: 0; overflow-wrap: anywhere; }
-    .wordlist .count { margin-left: auto; white-space: nowrap; }
+    .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
-    /* Mätare för hur väl en ordlista behärskas */
-    .meter {
-      flex: none;
-      width: 56px;
-      height: 6px;
-      background: var(--sunken);
-      border-radius: 3px;
-      overflow: hidden;
+    /* Signalstaplar: tre nivåer av behärskning */
+    .signal { display: flex; align-items: flex-end; gap: 2px; flex: none; height: 18px; margin-left: auto; }
+    .signal i { width: 5px; border-radius: 1px; background: var(--faint); }
+    .signal i:nth-child(1) { height: 7px; }
+    .signal i:nth-child(2) { height: 12px; }
+    .signal i:nth-child(3) { height: 18px; }
+    .wordlist:has(input:checked) .signal i { background: var(--surface); }
+    .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
+
+    .note {
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: var(--correct-text);
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-line);
+      border-radius: 10px;
     }
-    .wordlist:has(input:checked) .meter { background: var(--surface); }
-    .meter i { display: block; width: 0; height: 100%; background: var(--correct-line); transition: width 0.3s; }
-    .wordlist .pct { flex: none; width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
 
     .message {
       min-height: 1.4em;
@@ -350,7 +355,6 @@
       h1 { font-size: 1.7rem; }
       .word { font-size: 2.1rem; margin: 30px 0; }
       .wordlist { gap: 8px; padding: 10px; }
-      .meter { width: 40px; }
       .score { font-size: 2.3rem; }
       .result-row { padding: 5px 10px; font-size: 0.9rem; }
     }
@@ -389,6 +393,11 @@
     <section id="startScreen">
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Öva på tio slumpmässigt valda ord.</p>
+
+      <p class="note" id="restNote" role="status" hidden>
+        Du kan orden i de valda ordlistorna bra just nu. Kom tillbaka en annan dag
+        för att befästa dem, eller fortsätt öva om du vill.
+      </p>
 
       <div class="modes" id="modeList"></div>
 
@@ -512,6 +521,14 @@
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
   // stabiliteten når så här många dagar (skala: logaritmisk).
   const MASTERY_TARGET_DAYS = 30;
+
+  // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
+  // (medelvärdet av ordens behärskning, 0–1)
+  const MASTERY_LEVELS = [0.1, 0.4, 0.75];
+  const LEVEL_LABELS = ['Ej påbörjad', 'Låg behärskning', 'Medelhög behärskning', 'Hög behärskning'];
+
+  // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
+  const RECALL_HIGH = 0.85;
 
   const idOf = word => word.id ?? word.swedish.main;
 
@@ -725,30 +742,45 @@
       const label = document.createElement('label');
       label.className = 'wordlist';
       label.innerHTML =
-        '<input type="checkbox" checked><span class="name"></span><small class="count"></small>' +
-        '<span class="meter" aria-hidden="true"><i></i></span><small class="pct"></small>';
+        '<input type="checkbox" checked><span class="name"><span></span> <small></small></span>' +
+        '<span class="signal" role="img"><i></i><i></i><i></i></span>';
       label.querySelector('input').value = category;
-      label.querySelector('.name').textContent = listTitles.get(category);
-      label.querySelector('.count').textContent = `${count} ord`;
+      label.querySelector('.name span').textContent = listTitles.get(category);
+      label.querySelector('.name small').textContent = `(${count})`;
       return label;
     }));
 
     updateToggleLabel();
     updateMastery();
+    updateRestNote();
   }
 
-  // Räknar om hur väl varje ordlista behärskas: medelvärdet av ordens
-  // behärskning, där osedda ord räknas som 0
+  // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
+  // behärskning, där osedda ord räknas som 0) och tänder 0–3 signalstaplar
   function updateMastery() {
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
-      const category = label.querySelector('input').value;
-      const words = vocabulary.filter(word => listOf(word) === category);
+      const list = label.querySelector('input').value;
+      const words = vocabulary.filter(word => listOf(word) === list);
       const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
-      const pct = Math.round((total / words.length) * 100);
+      const level = MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
+      const text = LEVEL_LABELS[level];
 
-      label.querySelector('.meter i').style.width = `${pct}%`;
-      label.querySelector('.pct').textContent = `${pct} %`;
-      label.title = `Behärskning: ${pct} %. Ett ord räknas som helt behärskat när minnet beräknas hålla i ${MASTERY_TARGET_DAYS} dagar.`;
+      label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
+      label.querySelector('.signal').setAttribute('aria-label', text);
+      label.title = `${text}. Ett ord räknas som helt behärskat när minnet beräknas hålla i ${MASTERY_TARGET_DAYS} dagar.`;
+    });
+  }
+
+  // Visar en lugn notis när alla ord i de valda ordlistorna har setts och
+  // just nu har hög sannolikhet att kommas ihåg
+  function updateRestNote() {
+    const chosen = new Set(selectedCategories());
+    const words = vocabulary.filter(word => chosen.has(listOf(word)));
+    const now = Date.now();
+
+    $('restNote').hidden = !words.length || !words.every(word => {
+      const entry = progress[idOf(word)];
+      return entry && recallProbability(entry, now) >= RECALL_HIGH;
     });
   }
 
@@ -763,13 +795,14 @@
     }));
   }
 
-  $('categoryList').onchange = () => { setMessage(''); updateToggleLabel(); };
+  $('categoryList').onchange = () => { setMessage(''); updateToggleLabel(); updateRestNote(); };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
     checkboxes().forEach(c => { c.checked = check; });
     setMessage('');
     updateToggleLabel();
+    updateRestNote();
   };
 
   // Visar ett nytt citat varje gång startsidan visas. Alla citat visas en gång
@@ -901,6 +934,7 @@
   function backToMenu() {
     clearTimeout(timer);
     updateMastery();
+    updateRestNote();
     show('startScreen');
     showQuote();
   }
