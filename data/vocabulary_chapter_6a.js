@@ -1,4 +1,4 @@
-export const title = 'Chapter 5a: Colourful India'
+export const title = 'Chapter 6a: Colourful India'
 
 export const vocabulary = [
   {
