@@ -2,28 +2,28 @@ export const title = 'Chapter 7a: Can I help you?'
 
 export const vocabulary = [
   {
-    id: "job",
+    id: "ett-jobb",
     swedish: {
-      main: "arbete",
-      alternatives: ["jobb", "anställning"]
+      main: "ett jobb",
+      alternatives: ["ett arbete"]
     },
     english: {
-      main: "job",
-      alternatives: ["work", "employment"]
+      main: "a job",
+      alternatives: ["work"]
     },
-    multipleChoice: ["holiday", "hobby", "salary", "career", "business"],
+    multipleChoice: ["a phone", "an application", "a message", "a person", "a place"],
     wordType: "noun",
-    level: "A2",
+    level: "A1",
     examples: [
       {
-        swedish: "Jag har fått ett nytt jobb.",
-        english: "I have got a new job."
+        swedish: "Hon har ett nytt jobb.",
+        english: "She has a new job."
       }
     ],
-    notes: "Can refer to a specific job, occupation or work in general."
+    notes: "Job refers to a specific position or occupation. Work is more general."
   },
   {
-    id: "phone",
+    id: "att-ringa",
     swedish: {
       main: "att ringa",
       alternatives: ["att telefonera"]
@@ -32,49 +32,49 @@ export const vocabulary = [
       main: "to phone",
       alternatives: ["to call", "to telephone"]
     },
-    multipleChoice: ["to text", "to answer", "to listen", "to speak", "to send"],
+    multipleChoice: ["to send", "to switch", "to apply", "to work", "to speak"],
     wordType: "verb",
-    level: "A2",
+    level: "A1",
     examples: [
       {
-        swedish: "Jag ska ringa henne senare.",
-        english: "I'll phone her later."
+        swedish: "Jag ska ringa henne imorgon.",
+        english: "I'll phone her tomorrow."
       }
     ],
-    notes: "Used when making a telephone call."
+    notes: "Phone can be used as both a verb and a noun."
   },
   {
-    id: "local",
+    id: "lokal",
     swedish: {
       main: "lokal",
-      alternatives: ["på orten", "i närområdet"]
+      alternatives: ["på orten"]
     },
     english: {
       main: "local",
-      alternatives: ["nearby", "from the area"]
+      alternatives: ["nearby"]
     },
-    multipleChoice: ["international", "foreign", "distant", "national", "remote"],
+    multipleChoice: ["foreign", "national", "distant", "international", "personal"],
     wordType: "adjective",
     level: "A2",
     examples: [
       {
-        swedish: "Hon arbetar på den lokala skolan.",
-        english: "She works at the local school."
+        swedish: "Hon arbetar på det lokala kontoret.",
+        english: "She works at the local office."
       }
     ],
     notes: "Refers to something belonging to or located in a particular area."
   },
   {
-    id: "switchboard",
+    id: "en-telefonvaxel",
     swedish: {
-      main: "telefonväxel",
-      alternatives: ["växel"]
+      main: "en telefonväxel",
+      alternatives: ["en växel"]
     },
     english: {
-      main: "switchboard",
-      alternatives: ["telephone exchange"]
+      main: "a switchboard",
+      alternatives: ["a telephone exchange"]
     },
-    multipleChoice: ["mobile phone", "voicemail", "headphones", "telephone line", "answering machine"],
+    multipleChoice: ["a telephone", "a message", "an office", "an application", "a workplace"],
     wordType: "noun",
     level: "B1",
     examples: [
@@ -83,128 +83,128 @@ export const vocabulary = [
         english: "She works at the company's switchboard."
       }
     ],
-    notes: "A system or department that connects incoming telephone calls to the right people."
+    notes: "A system or department that connects incoming telephone calls."
   },
   {
-    id: "personnel-manager",
+    id: "en-personalchef",
     swedish: {
-      main: "personalchef",
-      alternatives: ["personalansvarig", "HR-chef"]
+      main: "en personalchef",
+      alternatives: ["en personalansvarig", "en HR-chef"]
     },
     english: {
-      main: "personnel manager",
-      alternatives: ["HR manager", "human resources manager"]
+      main: "a personnel manager",
+      alternatives: ["an HR manager", "a human resources manager"]
     },
-    multipleChoice: ["sales manager", "office assistant", "accountant", "marketing manager", "customer service manager"],
+    multipleChoice: ["a sales manager", "an office assistant", "a receptionist", "a director", "a colleague"],
     wordType: "noun",
-    level: "B2",
+    level: "B1",
     examples: [
       {
         swedish: "Jag behöver prata med personalchefen.",
         english: "I need to speak to the personnel manager."
       }
     ],
-    notes: "A person responsible for managing staff and personnel matters."
+    notes: "Responsible for personnel matters, such as recruitment and employee relations."
   },
   {
-    id: "whos-calling",
+    id: "vem-ringer",
     swedish: {
       main: "Vem är det som ringer?",
-      alternatives: ["Vem ringer?", "Vem kan jag säga ringer?"]
+      alternatives: ["Vem ringer?"]
     },
     english: {
       main: "Who's calling?",
-      alternatives: ["Who is calling?", "May I ask who's calling?"]
+      alternatives: ["Who is speaking?"]
     },
     multipleChoice: [
-      "Where are you calling from?",
-      "Can I help you?",
-      "Who are you looking for?",
-      "Can you call back?",
-      "What is your number?"
+      "Can I take a message?",
+      "How can I help you?",
+      "I'll let her know.",
+      "Are you available?",
+      "Can you call back?"
     ],
     wordType: "phrase",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Vem är det som ringer? Jag ska se om hon är ledig.",
-        english: "Who's calling? I'll see if she's available."
+        swedish: "Vem är det som ringer, tack?",
+        english: "Who's calling, please?"
       }
     ],
-    notes: "A polite question used when answering a telephone call, especially in a professional setting."
+    notes: "A polite question used when answering a telephone call."
   },
   {
-    id: "can-i-take-a-message",
+    id: "ta-ett-meddelande",
     swedish: {
-      main: "Vill du att jag tar ett meddelande?",
-      alternatives: ["Kan jag ta ett meddelande?", "Ska jag be henne ringa tillbaka?"]
+      main: "Kan jag ta ett meddelande?",
+      alternatives: ["Vill du lämna ett meddelande?"]
     },
     english: {
       main: "Can I take a message?",
       alternatives: ["Would you like to leave a message?"]
     },
     multipleChoice: [
-      "Can I make a phone call?",
-      "Can I transfer your call?",
-      "Can I speak to her?",
-      "Can you repeat that?",
-      "Can I have your number?"
+      "Who's calling?",
+      "Can you call back?",
+      "I'll let her know.",
+      "Are you available?",
+      "Can I help you?"
     ],
     wordType: "phrase",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Hon är inte här just nu. Vill du att jag tar ett meddelande?",
+        swedish: "Hon är inte här just nu. Kan jag ta ett meddelande?",
         english: "She's not here right now. Can I take a message?"
       }
     ],
-    notes: "Used when someone wants to speak to a person who is unavailable. The person answering offers to write down a message."
+    notes: "Take a message means to write down information for someone who is unavailable."
   },
   {
-    id: "ill-let-her-know",
+    id: "meddela-henne",
     swedish: {
-      main: "Jag ska meddela henne",
-      alternatives: ["Jag ska låta henne veta", "Jag ska tala om det för henne"]
+      main: "Jag ska meddela henne.",
+      alternatives: ["Jag ska tala om det för henne."]
     },
     english: {
-      main: "I'll let her know",
-      alternatives: ["I will inform her", "I'll tell her"]
+      main: "I'll let her know.",
+      alternatives: ["I'll inform her."]
     },
     multipleChoice: [
-      "I'll call her",
-      "I'll ask her",
-      "I'll meet her",
-      "I'll remind her",
-      "I'll tell him"
+      "I'll call her.",
+      "I'll send her a message.",
+      "I'll ask her.",
+      "I'll speak to her.",
+      "I'll wait for her."
     ],
     wordType: "phrase",
-    level: "B1",
+    level: "A2",
     examples: [
       {
         swedish: "Jag ska meddela henne att du har ringt.",
         english: "I'll let her know that you called."
       }
     ],
-    notes: "Used when promising to pass information on to someone."
+    notes: "A common expression meaning that you will pass information on to someone."
   },
   {
-    id: "be-fond-of",
+    id: "att-tycka-om",
     swedish: {
       main: "att tycka om",
-      alternatives: ["att vara förtjust i", "att gilla"]
+      alternatives: ["att gilla", "att vara förtjust i"]
     },
     english: {
       main: "to be fond of",
       alternatives: ["to like", "to be keen on"]
     },
     multipleChoice: [
-      "to be afraid of",
-      "to be tired of",
-      "to be worried about",
-      "to be interested in",
-      "to be angry with"
+      "to be scared of",
+      "to be allergic to",
+      "to look forward to",
+      "to keep in touch",
+      "to be worried about"
     ],
-    wordType: "verb phrase",
+    wordType: "verb",
     level: "B1",
     examples: [
       {
@@ -212,94 +212,82 @@ export const vocabulary = [
         english: "She is very fond of birds."
       }
     ],
-    notes: "Expresses affection or liking for someone or something."
+    notes: "Be fond of expresses liking or affection for someone or something."
   },
   {
-    id: "house-sparrow",
+    id: "en-grasparv",
     swedish: {
-      main: "gråsparv",
-      alternatives: ["husparv"]
+      main: "en gråsparv",
+      alternatives: []
     },
     english: {
-      main: "house sparrow",
-      alternatives: ["sparrow"]
+      main: "a house sparrow",
+      alternatives: ["a sparrow"]
     },
-    multipleChoice: [
-      "robin",
-      "blackbird",
-      "pigeon",
-      "seagull",
-      "woodpecker"
-    ],
+    multipleChoice: ["a pigeon", "a crow", "a seagull", "a robin", "a blackbird"],
     wordType: "noun",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "En gråsparv satt på fönsterbrädan.",
-        english: "A house sparrow was sitting on the windowsill."
+        swedish: "En gråsparv sitter i trädet.",
+        english: "A house sparrow is sitting in the tree."
       }
     ],
-    notes: "A small, common bird often found near houses and in towns."
+    notes: "A small, common bird often found near houses and towns."
   },
   {
-    id: "injured",
+    id: "skadad",
     swedish: {
       main: "skadad",
-      alternatives: ["skadad till följd av en olycka"]
+      alternatives: ["sårad"]
     },
     english: {
       main: "injured",
       alternatives: ["hurt", "wounded"]
     },
-    multipleChoice: [
-      "healthy",
-      "frightened",
-      "exhausted",
-      "sick",
-      "lost"
-    ],
+    multipleChoice: ["healthy", "scared", "allergic", "frightened", "sick"],
     wordType: "adjective",
-    level: "B1",
+    level: "A2",
     examples: [
       {
-        swedish: "Den skadade fågeln kunde inte flyga.",
-        english: "The injured bird couldn't fly."
+        swedish: "Den skadade fågeln behöver hjälp.",
+        english: "The injured bird needs help."
       }
     ],
     notes: "Describes someone or something that has suffered physical harm."
   },
   {
-    id: "allergic-to",
+    id: "allergisk-mot",
     swedish: {
       main: "allergisk mot",
-      alternatives: ["ha allergi mot"]
+      alternatives: []
     },
     english: {
       main: "allergic to",
-      alternatives: ["to have an allergy to"]
+      alternatives: []
     },
     multipleChoice: [
-      "afraid of",
-      "interested in",
+      "scared of",
       "fond of",
+      "interested in",
       "worried about",
-      "sensitive to"
+      "responsible for"
     ],
-    wordType: "adjective phrase",
-    level: "B1",
+    wordType: "adjective",
+    level: "A2",
     examples: [
       {
         swedish: "Jag är allergisk mot katter.",
         english: "I'm allergic to cats."
       }
     ],
-    notes: "Remember to use 'to' after 'allergic'."
+    notes: "Used to describe a negative physical reaction to something."
   },
   {
-    id: "scared-of",
+    id: "radd-for",
     swedish: {
       main: "rädd för",
-      alternatives: ["vara rädd för"]
+      alternatives: ["skrämda av"]
     },
     english: {
       main: "scared of",
@@ -307,174 +295,150 @@ export const vocabulary = [
     },
     multipleChoice: [
       "fond of",
-      "proud of",
-      "tired of",
+      "allergic to",
       "interested in",
-      "allergic to"
+      "look forward to",
+      "in touch with"
     ],
-    wordType: "adjective phrase",
+    wordType: "adjective",
     level: "A2",
     examples: [
       {
-        swedish: "Han är rädd för spindlar.",
-        english: "He is scared of spiders."
+        swedish: "Hon är rädd för småkryp.",
+        english: "She is scared of creepy-crawlies."
       }
     ],
     notes: "Describes being afraid of someone or something."
   },
   {
-    id: "creepy-crawly",
+    id: "ett-smakryp",
     swedish: {
-      main: "småkryp",
-      alternatives: ["kryp", "små insekter"]
+      main: "ett småkryp",
+      alternatives: ["en liten insekt"]
     },
     english: {
-      main: "creepy-crawly",
-      alternatives: ["creepy-crawlies", "bug"]
+      main: "a creepy-crawly",
+      alternatives: ["a bug"]
     },
-    multipleChoice: [
-      "birds",
-      "mammals",
-      "reptiles",
-      "pets",
-      "flowers"
-    ],
+    multipleChoice: ["a house sparrow", "a bird", "a telephone", "a person", "an animal"],
     wordType: "noun",
     level: "B1",
     examples: [
       {
-        swedish: "Hon tycker inte om småkryp.",
-        english: "She doesn't like creepy-crawlies."
+        swedish: "Det finns många småkryp i trädgården.",
+        english: "There are lots of creepy-crawlies in the garden."
       }
     ],
-    notes: "An informal expression for small crawling creatures, especially insects and spiders. 'Creepy-crawlies' is the usual plural form."
+    notes: "An informal expression for a small insect or similar little creature. Creepy-crawlies is the plural form."
   },
   {
-    id: "send",
+    id: "att-skicka",
     swedish: {
       main: "att skicka",
       alternatives: ["att sända"]
     },
     english: {
       main: "to send",
-      alternatives: ["to dispatch", "to forward"]
+      alternatives: ["to dispatch"]
     },
-    multipleChoice: [
-      "to receive",
-      "to borrow",
-      "to collect",
-      "to keep",
-      "to return"
-    ],
+    multipleChoice: ["to receive", "to take", "to call", "to switch", "to apply"],
     wordType: "verb",
+    level: "A1",
+    examples: [
+      {
+        swedish: "Jag ska skicka ett mejl till henne.",
+        english: "I'll send her an email."
+      }
+    ],
+    notes: "Used when making something go to another person or place."
+  },
+  {
+    id: "en-ansokan",
+    swedish: {
+      main: "en ansökan",
+      alternatives: ["en förfrågan"]
+    },
+    english: {
+      main: "an application",
+      alternatives: ["a request"]
+    },
+    multipleChoice: ["a message", "a job", "a switchboard", "a phone", "a workplace"],
+    wordType: "noun",
     level: "A2",
     examples: [
       {
-        swedish: "Jag ska skicka in min ansökan idag.",
-        english: "I'm going to send in my application today."
+        swedish: "Hon skickade in en ansökan om jobbet.",
+        english: "She sent in an application for the job."
       }
     ],
-    notes: "Used when transferring or delivering something to another person or place."
+    notes: "A formal request, often for a job, course or permission."
   },
   {
-    id: "application",
+    id: "jag-hoppas-det",
     swedish: {
-      main: "ansökan",
-      alternatives: ["ansökningshandling"]
+      main: "Jag hoppas det.",
+      alternatives: []
     },
     english: {
-      main: "application",
-      alternatives: ["job application", "application form"]
+      main: "I hope so.",
+      alternatives: []
     },
     multipleChoice: [
-      "invitation",
-      "agreement",
-      "advertisement",
-      "recommendation",
-      "appointment"
-    ],
-    wordType: "noun",
-    level: "B1",
-    examples: [
-      {
-        swedish: "Jag har skickat in min jobbansökan.",
-        english: "I have sent in my job application."
-      }
-    ],
-    notes: "A formal request for something, such as a job, a place at a school or permission. Can also mean an app in computing."
-  },
-  {
-    id: "i-hope-so",
-    swedish: {
-      main: "Jag hoppas det",
-      alternatives: ["Det hoppas jag"]
-    },
-    english: {
-      main: "I hope so",
-      alternatives: ["Let's hope so"]
-    },
-    multipleChoice: [
-      "I think so",
-      "I'm afraid not",
-      "I don't know",
-      "I hope not",
-      "I'm sure"
+      "I think so.",
+      "I'm afraid not.",
+      "I don't know.",
+      "I hope not.",
+      "I'm sure."
     ],
     wordType: "phrase",
     level: "A2",
     examples: [
       {
-        swedish: "Kommer det att bli fint väder imorgon? Jag hoppas det.",
-        english: "Will the weather be nice tomorrow? I hope so."
+        swedish: "Kommer hon att ringa tillbaka? Jag hoppas det.",
+        english: "Will she call back? I hope so."
       }
     ],
-    notes: "Used to express that you want something to happen or be true."
+    notes: "Used to express that you want something to happen."
   },
   {
-    id: "flown",
+    id: "att-flyga",
     swedish: {
-      main: "flugit",
-      alternatives: ["har flugit"]
+      main: "att flyga",
+      alternatives: []
     },
     english: {
-      main: "flown",
-      alternatives: ["have flown", "has flown"]
+      main: "to fly",
+      alternatives: []
     },
-    multipleChoice: [
-      "flew",
-      "flying",
-      "fallen",
-      "flowed",
-      "followed"
-    ],
-    wordType: "verb (past participle)",
-    level: "B1",
+    multipleChoice: ["to send", "to fall", "to run", "to swim", "to jump"],
+    wordType: "verb",
+    level: "A2",
     examples: [
       {
-        swedish: "Jag har aldrig flugit till London.",
-        english: "I have never flown to London."
+        swedish: "Fågeln har flugit iväg.",
+        english: "The bird has flown away."
       }
     ],
-    notes: "The past participle of 'to fly'. The three forms are fly – flew – flown. Usually used with have, has or had."
+    notes: "Flown is the past participle of fly. The Swedish form is flugit."
   },
   {
-    id: "look-forward-to",
+    id: "att-se-fram-emot",
     swedish: {
       main: "att se fram emot",
-      alternatives: ["längta efter"]
+      alternatives: ["att längta efter"]
     },
     english: {
       main: "to look forward to",
-      alternatives: ["to be excited about"]
+      alternatives: ["to anticipate"]
     },
     multipleChoice: [
-      "to look after",
-      "to look for",
-      "to look into",
-      "to look up",
-      "to look down on"
+      "to be scared of",
+      "to be fond of",
+      "to keep in touch",
+      "to be allergic to",
+      "to let someone know"
     ],
-    wordType: "verb phrase",
+    wordType: "verb",
     level: "B1",
     examples: [
       {
@@ -482,33 +446,33 @@ export const vocabulary = [
         english: "I'm looking forward to meeting you."
       }
     ],
-    notes: "Always followed by a noun or a verb ending in -ing, not the infinitive. Example: 'looking forward to seeing you'."
+    notes: "Look forward to is followed by a noun or a verb ending in -ing in English."
   },
   {
-    id: "keep-in-touch",
+    id: "att-halla-kontakten",
     swedish: {
       main: "att hålla kontakten",
-      alternatives: ["att fortsätta ha kontakt"]
+      alternatives: ["att ha kontakt"]
     },
     english: {
       main: "to keep in touch",
       alternatives: ["to stay in touch"]
     },
     multipleChoice: [
-      "to lose contact",
-      "to get in touch",
+      "to look forward to",
+      "to send a message",
+      "to take a message",
       "to make a phone call",
-      "to keep a secret",
-      "to get along"
+      "to be fond of"
     ],
-    wordType: "verb phrase",
-    level: "B1",
+    wordType: "verb",
+    level: "A2",
     examples: [
       {
-        swedish: "Vi måste hålla kontakten efter att du har flyttat.",
+        swedish: "Vi måste hålla kontakten efter att du flyttar.",
         english: "We must keep in touch after you move."
       }
     ],
-    notes: "Means to continue communicating with someone regularly."
+    notes: "Means to continue communicating with someone over time."
   }
 ];
