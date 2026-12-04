@@ -3,7 +3,7 @@
 // med glosor). Namnet i menyn görs av filnamnet ("vocabulary_djur.js" blir
 // "Djur"), eller av `export const title = '...'` i filen om du vill ha ett eget.
 export default [
-  'vocabulary.js',
+  'vocabulary_test.js',
   // 'vocabulary_djur.js',
   // 'vocabulary_mat.js',
 ];
