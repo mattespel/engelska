@@ -1,3 +1,5 @@
+export const title = 'Chapter 6b: The story of Lord Ganesh'
+
 export const vocabulary = [
   {
     id: "lord",
