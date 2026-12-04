@@ -4,6 +4,6 @@
 // "Djur"), eller av `export const title = '...'` i filen om du vill ha ett eget.
 export default [
   'vocabulary_test.js',
-  'vocabulary_chapter_5a.js',
+  'vocabulary_chapter_5a.js'
   // 'vocabulary_mat.js',
 ];
