@@ -268,7 +268,7 @@
     .stack > * { grid-area: 1 / 1; }
 
     /* Reserverar plats för synonymraden så att layouten inte hoppar mellan frågor */
-    .recall-text { align-items: center; min-height: 4.2rem; margin: -30px 0 32px; }
+    .recall-text { align-items: center; min-height: 4.2rem; margin: -22px 0 24px; }
     .recall-text > * { margin: 0; text-align: center; }
     .recall-prompt { color: var(--muted); }
     .revealed .answer { margin: 0; font: 600 1.8rem/1.2 var(--serif); color: var(--accent); }
@@ -288,7 +288,8 @@
       border: 1.5px solid var(--tone-line);
     }
 
-    .grade:hover { box-shadow: inset 0 0 0 1px var(--tone-line); }
+    .grade:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--tone-line); }
+    .grade:disabled:not(.chosen) { opacity: 0.4; }
 
     .answer-input {
       display: block;
@@ -449,6 +450,7 @@
   const SESSION_LENGTH = 10;
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
+  const DELAY_RECALL = 500;
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'nybörjare' },
@@ -838,12 +840,14 @@
     ({ recognition: renderRecognition, recall: renderRecall, production: renderProduction })[mode](question);
   }
 
-  // Registrerar svaret och går vidare (direkt eller efter en paus). Returnerar
-  // false om frågan redan var besvarad.
+  // Registrerar svaret och går vidare efter en paus. wait = true ger standardpaus
+  // (kort vid rätt, längre annars), ett tal ger en egen paus i millisekunder.
+  // Returnerar false om frågan redan var besvarad.
   function submit(points, wait = true) {
     if (answered) return false;
     answered = true;
     score += points;
+    const delay = wait === true ? (points === 1 ? DELAY_CORRECT : DELAY_OTHER) : wait;
 
     // Uppdatera minnesmodellen och spara direkt, så inget går förlorat om
     // eleven stänger fliken mitt i ett förhör
@@ -851,9 +855,9 @@
     progress[id] = updateEntry(progress[id], points, mode, Date.now());
     saveProgress();
 
-    // Utan paus (Återkallning) visas resultatet direkt efter sista frågan, där ett eget ljud spelas
-    const showsResultsNow = !wait && index === SESSION_LENGTH - 1;
-    if (!showsResultsNow) playSound(points === 1 ? 'correct' : 'wrong');
+    // Efter sista frågan i Återkallning visas resultatet nästan direkt, där ett eget ljud spelas
+    const showsResultsSoon = wait !== true && index === SESSION_LENGTH - 1;
+    if (!showsResultsSoon) playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
       swedish: questions[index].word.swedish.main,
@@ -861,8 +865,7 @@
       points
     });
 
-    if (wait) timer = setTimeout(next, points === 1 ? DELAY_CORRECT : DELAY_OTHER);
-    else next();
+    timer = setTimeout(next, delay);
     return true;
   }
 
@@ -906,7 +909,18 @@
     const alternatives = acceptedForms(question.word).filter(form => form !== question.correctAnswer);
     $('alternatives').textContent = alternatives.length ? alternatives.join(' · ') : '';
     setRevealed(false);
+    for (const id of ['gradeRight', 'gradeWrong']) {
+      $(id).disabled = false;
+      $(id).classList.remove('chosen');
+    }
     $('revealButton').focus();
+  }
+
+  // Självbedömning: markerar valet och väntar en kort stund innan nästa fråga
+  function grade(points) {
+    if (!submit(points, DELAY_RECALL)) return;
+    $('gradeRight').disabled = $('gradeWrong').disabled = true;
+    $(points === 1 ? 'gradeRight' : 'gradeWrong').classList.add('chosen');
   }
 
   // ---------- Produktion ----------
@@ -965,8 +979,8 @@
   $('quitButton').onclick = backToMenu;
   $('menuButton').onclick = backToMenu;
   $('revealButton').onclick = () => setRevealed(true);
-  $('gradeRight').onclick = () => submit(1, false);
-  $('gradeWrong').onclick = () => submit(0, false);
+  $('gradeRight').onclick = () => grade(1);
+  $('gradeWrong').onclick = () => grade(0);
   $('submitButton').onclick = checkTyped;
 
   $('answerInput').onkeydown = event => {
