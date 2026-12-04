@@ -268,7 +268,7 @@
     .stack > * { grid-area: 1 / 1; }
 
     /* Reserverar plats för synonymraden så att layouten inte hoppar mellan frågor */
-    .recall-text { align-items: center; min-height: 4.2rem; margin: -14px 0 16px; }
+    .recall-text { align-items: center; min-height: 4.2rem; margin: -30px 0 32px; }
     .recall-text > * { margin: 0; text-align: center; }
     .recall-prompt { color: var(--muted); }
     .revealed .answer { margin: 0; font: 600 1.8rem/1.2 var(--serif); color: var(--accent); }
@@ -372,7 +372,7 @@
     <!-- Startsida / meny -->
     <section id="startScreen">
       <h1>Bygg upp ditt engelska ordförråd</h1>
-      <p class="lede">Öva på fem slumpmässigt valda ord.</p>
+      <p class="lede">Öva på tio slumpmässigt valda ord.</p>
 
       <div class="modes" id="modeList"></div>
 
@@ -446,7 +446,7 @@
   import { quotes } from './quotes.js';
 
   // ---------- Inställningar ----------
-  const SESSION_LENGTH = 5;
+  const SESSION_LENGTH = 10;
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
 
@@ -904,7 +904,7 @@
 
     // Synonymer och alternativ (allt som godtas utom huvudsvaret)
     const alternatives = acceptedForms(question.word).filter(form => form !== question.correctAnswer);
-    $('alternatives').textContent = alternatives.length ? `Även: ${alternatives.join(' · ')}` : '';
+    $('alternatives').textContent = alternatives.length ? alternatives.join(' · ') : '';
     setRevealed(false);
     $('revealButton').focus();
   }
