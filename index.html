@@ -176,6 +176,8 @@
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
     .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
 
+    .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+
     .note {
       margin: 0 0 20px;
       padding: 10px 14px;
@@ -214,7 +216,7 @@
     .mode em { display: block; font-style: normal; color: var(--muted); font-size: 0.9rem; }
     .mode small { flex: none; color: var(--muted); opacity: 0.8; font-size: 0.82rem; }
 
-    .quote { margin: 34px 0 0; text-align: center; }
+    .quote { margin: 22px 0 0; text-align: center; }
     .quote blockquote { margin: 0 auto; max-width: 44ch; font: italic 1.05rem/1.55 var(--serif); }
     .quote figcaption { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
 
@@ -322,15 +324,6 @@
       color: var(--tone-text, var(--text));
     }
 
-    /* Exempelmening efter fel svar, med knapp för att gå vidare */
-    .example { margin-top: 20px; }
-    .example-text {
-      margin: 0 0 14px;
-      text-align: center;
-      font: italic 1.1rem/1.45 var(--serif);
-      overflow-wrap: anywhere;
-    }
-
     /* Färgad status på svarsalternativ, inmatning och resultatrader */
     :is(.option, .answer-input, .result-row):is(.correct, .almost, .incorrect) {
       background: var(--tone-bg);
@@ -418,10 +411,11 @@
         <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
 
-      <figure class="quote" id="quote" hidden>
-        <blockquote id="quoteText"></blockquote>
-        <figcaption id="quoteAuthor"></figcaption>
-      </figure>
+      <p class="hint">
+        Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu.
+        De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut
+        över flera dagar eller veckor.
+      </p>
     </section>
 
     <!-- Övning -->
@@ -461,12 +455,6 @@
         <button class="primary" id="submitButton" type="button">Svara</button>
         <p class="feedback" id="feedback" aria-live="polite"></p>
       </div>
-
-      <!-- Exempelmening efter fel svar (alla lägen) -->
-      <div class="example" id="example" hidden>
-        <p class="example-text" id="exampleText" lang="en"></p>
-        <button class="primary" id="continueButton" type="button">Fortsätt</button>
-      </div>
     </section>
 
     <!-- Resultat -->
@@ -476,6 +464,11 @@
       <p class="percent" id="finalPercent"></p>
       <div class="result-list" id="resultList"></div>
       <button class="primary" id="menuButton" type="button">Tillbaka till menyn</button>
+
+      <figure class="quote" id="quote" hidden>
+        <blockquote id="quoteText"></blockquote>
+        <figcaption id="quoteAuthor"></figcaption>
+      </figure>
     </section>
 
   </main>
@@ -489,8 +482,8 @@
   const SESSION_LENGTH = 10;
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
-  const DELAY_RECALL = 500;
-  const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion utan exempelmening: tid att läsa det rätta svaret
+  const DELAY_RECALL = 1000;
+  const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion: tid att läsa det rätta svaret
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'nybörjare' },
@@ -528,10 +521,13 @@
   const FIRST_STABILITY = { recognition: 1.5, recall: 2, production: 3 };
   const FIRST_ALMOST = 1.2;
 
-  // Urval: osedda ord väger som måttligt glömda ord, och glada kunniga ord
-  // får ändå en liten chans att dyka upp.
-  const NEW_WORD_WEIGHT = 0.5;
-  const WEIGHT_FLOOR = 0.05;
+  // Urval: nya ord och ord som senast besvarades fel får högst vikt. Övriga ord
+  // väger mer ju mer som beräknas vara glömt, och ord som redan besvarats rätt
+  // idag väger mycket lite (men kan fortfarande dyka upp om det inte finns fler).
+  const NEW_WORD_WEIGHT = 1;
+  const FAILED_WORD_WEIGHT = 1.5;
+  const WEIGHT_FLOOR = 0.02;
+  const SEEN_TODAY_FACTOR = 0.1;
 
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
   // stabiliteten når så här många dagar (skala: logaritmisk).
@@ -607,11 +603,16 @@
     return entry;
   }
 
-  // Vikt i urvalet: ju lägre sannolikhet att minnas, desto högre vikt
+  const seenToday = (entry, now) => new Date(entry.lastSeen).toDateString() === new Date(now).toDateString();
+
+  // Vikt i urvalet
   function weightOf(word, now) {
     const entry = progress[idOf(word)];
     if (!entry) return NEW_WORD_WEIGHT;
-    return WEIGHT_FLOOR + (1 - recallNow(entry, now)) ** 2;
+    if (entry.failed) return FAILED_WORD_WEIGHT;
+
+    const weight = WEIGHT_FLOOR + (1 - recallProbability(entry, now)) ** 2;
+    return seenToday(entry, now) ? weight * SEEN_TODAY_FACTOR : weight;
   }
 
   // Viktat slumpurval utan återläggning (Efraimidis–Spirakis)
@@ -833,8 +834,8 @@
     updateRestNote();
   };
 
-  // Visar ett nytt citat varje gång startsidan visas. Alla citat visas en gång
-  // i slumpmässig ordning innan något upprepas.
+  // Visar ett nytt citat som belöning när resultatsidan visas med alla rätt.
+  // Alla citat visas en gång i slumpmässig ordning innan något upprepas.
   let quoteQueue = [];
   let lastQuote = null;
 
@@ -964,12 +965,10 @@
     updateMastery();
     updateRestNote();
     show('startScreen');
-    showQuote();
   }
 
   function showQuestion() {
     answered = false;
-    $('example').hidden = true;
     const question = questions[index];
 
     $('counter').textContent = `Fråga ${index + 1} av ${SESSION_LENGTH}`;
@@ -978,25 +977,6 @@
 
     Object.entries(PANELS).forEach(([id, panel]) => { $(panel).hidden = id !== mode; });
     ({ recognition: renderRecognition, recall: renderRecall, production: renderProduction })[mode](question);
-  }
-
-  // Exempelmening på engelska för ordet (examples: [{ swedish, english }]).
-  // Är det flera väljs en slumpmässig. Saknas exempel returneras null.
-  function pickExample(word) {
-    const list = word.examples ?? word.english?.examples;
-    const sentences = (Array.isArray(list) ? list : [])
-      .map(item => (typeof item === 'string' ? item : item?.english))
-      .filter(text => typeof text === 'string' && text.trim());
-    return sentences.length ? sentences[Math.floor(Math.random() * sentences.length)] : null;
-  }
-
-  // Visar exempelmeningen och en knapp. Förhöret går inte vidare förrän eleven
-  // trycker på knappen, så det finns tid att läsa.
-  function showExample(sentence) {
-    $('exampleText').textContent = sentence;
-    $('continueButton').textContent = index === SESSION_LENGTH - 1 ? 'Visa resultat' : 'Fortsätt';
-    $('example').hidden = false;
-    $('continueButton').focus();
   }
 
   // Registrerar svaret och går vidare efter en paus. wait = true ger standardpaus
@@ -1015,9 +995,7 @@
     saveProgress();
 
     // Efter sista frågan i Återkallning visas resultatet nästan direkt, där ett eget ljud spelas
-    // Fel svar med exempelmening väntar på knapptryck, så där spelas ljudet som vanligt
-    const example = points === 0 ? pickExample(questions[index].word) : null;
-    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1 && !example;
+    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1;
     if (!showsResultsSoon) playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
@@ -1026,8 +1004,7 @@
       points
     });
 
-    if (example) showExample(example);
-    else timer = setTimeout(next, delay);
+    timer = setTimeout(next, delay);
     return true;
   }
 
@@ -1124,6 +1101,10 @@
     show('resultsScreen');
     playSound('verycorrect');
 
+    // Belöning: ett citat om alla svar var helt rätt
+    if (score === SESSION_LENGTH) showQuote();
+    else $('quote').hidden = true;
+
     $('finalScore').textContent = `${formatScore(score)}/${SESSION_LENGTH}`;
     $('finalPercent').textContent = `${Math.round((score / SESSION_LENGTH) * 100)}% rätt`;
 
@@ -1143,7 +1124,6 @@
 
   // ---------- Händelser och start ----------
   $('quitButton').onclick = backToMenu;
-  $('continueButton').onclick = () => { if (answered && !$('example').hidden) next(); };
   $('menuButton').onclick = backToMenu;
   $('revealButton').onclick = () => setRevealed(true);
   $('gradeRight').onclick = () => grade(1);
@@ -1201,7 +1181,6 @@
 
   buildCategories();
   buildModes();
-  showQuote();
   updateThemeLabel();
   updateSoundLabel();
 
