@@ -32,7 +32,7 @@ export const vocabulary = [
   {
     id: "att-forstora",
     swedish: { main: "att förstöra", alternatives: ["att sabba"] },
-    english: { main: "to spoil", alternatives: ["to ruin", "to damage"] },
+    english: { main: "to spoil", alternatives: ["to ruin", "to damage", "to destroy"] },
     multipleChoice: ["to improve", "to protect", "to create", "to repair", "to discover"],
     wordType: "verb",
     level: "B1",
@@ -94,7 +94,7 @@ export const vocabulary = [
   },
   {
     id: "ett-arbete",
-    swedish: { main: "ett arbete", alternatives: ["ett jobb", "en syssla"] },
+    swedish: { main: "arbete", alternatives: ["ett jobb", "en syssla"] },
     english: { main: "work", alternatives: ["a job", "employment"] },
     multipleChoice: ["a holiday", "a hobby", "a break", "a journey", "a game"],
     wordType: "noun",
@@ -142,7 +142,7 @@ export const vocabulary = [
   {
     id: "att-flaxa",
     swedish: { main: "att flaxa", alternatives: ["att slå med vingarna"] },
-    english: { main: "to flap", alternatives: ["to beat one's wings"] },
+    english: { main: "to flap", alternatives: ["to flutter"] },
     multipleChoice: ["to glide", "to dive", "to land", "to float", "to hover"],
     wordType: "verb",
     level: "B1",
