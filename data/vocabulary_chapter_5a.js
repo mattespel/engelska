@@ -228,7 +228,7 @@ export const vocabulary = [
   {
     id: "bakat",
     swedish: { main: "bakåt", alternatives: [] },
-    english: { main: "backwards", alternatives: [backward] },
+    english: { main: "backwards", alternatives: ["backward"] },
     multipleChoice: ["forwards", "sideways", "upwards", "downwards", "inwards"],
     examples: [{ swedish: "Han tog ett steg bakåt.", english: "He took a step backwards." }]
   },
