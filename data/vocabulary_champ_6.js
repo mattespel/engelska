@@ -424,6 +424,263 @@ export const vocabulary = [
     english: { main: "to do", alternatives: [] },
     multipleChoice: ["to say", "to go", "to leave", "to call", "to begin"],
     examples: [{ swedish: "Hon visste inte vad hon skulle göra.", english: "She didn't know what to do." }]
+  },
+  // Chapter 6a: Colourful India
+  {
+    id: "farggrann",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "färggrann", alternatives: ["färgglad"] },
+    english: { main: "colourful", alternatives: ["colorful", "vibrant"] },
+    multipleChoice: ["colourless", "dark", "ordinary", "boring", "pale"],
+    examples: [{ swedish: "Indien är ett färggrant land.", english: "India is a colourful country." }]
+  },
+  {
+    id: "valdigt",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "väldig", alternatives: ["enorm", "jättestor"] },
+    english: { main: "huge", alternatives: ["enormous", "immense", "massive"] },
+    multipleChoice: ["tiny", "narrow", "ordinary", "shallow", "weak"],
+    examples: [{ swedish: "Indien är ett väldigt stort land.", english: "India is a huge country." }]
+  },
+  {
+    id: "typiskt",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "typiskt", alternatives: ["vanligtvis"] },
+    english: { main: "typically", alternatives: ["usually", "generally"] },
+    multipleChoice: ["rarely", "suddenly", "never", "accidentally", "quietly"],
+    examples: [{ swedish: "Det är typiskt varmt här på sommaren.", english: "It is typically warm here in summer." }]
+  },
+  {
+    id: "olika",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "olika", alternatives: ["skilda", "varierande"] },
+    english: { main: "various", alternatives: ["different", "several", "diverse"] },
+    multipleChoice: ["identical", "same", "single", "similar", "equal"],
+    examples: [{ swedish: "Indien har många olika språk.", english: "India has various languages." }]
+  },
+  {
+    id: "ett-klimat",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "ett klimat", alternatives: [] },
+    english: { main: "a climate", alternatives: [] },
+    multipleChoice: ["a landscape", "a season", "a temperature", "a country", "a weather forecast"],
+    examples: [{ swedish: "Indien har ett varmt klimat.", english: "India has a warm climate." }]
+  },
+  {
+    id: "en-zon",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en zon", alternatives: ["ett område"] },
+    english: { main: "a zone", alternatives: ["an area", "a region"] },
+    multipleChoice: ["a border", "a road", "a building", "a village", "a mountain"],
+    examples: [{ swedish: "Landet har flera klimatzoner.", english: "The country has several climate zones." }]
+  },
+  {
+    id: "helig",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "helig", alternatives: ["sakral"] },
+    english: { main: "sacred", alternatives: ["holy"] },
+    multipleChoice: ["ordinary", "dangerous", "dirty", "modern", "empty"],
+    examples: [{ swedish: "Kon är ett heligt djur för många hinduer.", english: "The cow is a sacred animal to many Hindus." }]
+  },
+  {
+    id: "kryddad",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "kryddad", alternatives: ["smaksatt"] },
+    english: { main: "spicy", alternatives: ["seasoned"] },
+    multipleChoice: ["sweet", "bland", "cold", "fresh", "sour"],
+    examples: [{ swedish: "Indisk mat är ofta kryddad.", english: "Indian food is often spicy." }]
+  },
+  {
+    id: "traditionell",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "traditionell", alternatives: ["traditionsenlig"] },
+    english: { main: "traditional", alternatives: ["conventional", "customary"] },
+    multipleChoice: ["modern", "unusual", "recent", "temporary", "foreign"],
+    examples: [{ swedish: "De firade med traditionell musik.", english: "They celebrated with traditional music." }]
+  },
+  {
+    id: "en-landsbygd",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en landsbygd", alternatives: ["landsbygden"] },
+    english: { main: "the countryside", alternatives: ["rural areas"] },
+    multipleChoice: ["the city", "the capital", "the coast", "the desert", "the centre"],
+    examples: [{ swedish: "Många människor bor på landsbygden.", english: "Many people live in the countryside." }]
+  },
+  {
+    id: "en-tredjedel",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en tredjedel", alternatives: [] },
+    english: { main: "a third", alternatives: ["one third"] },
+    multipleChoice: ["a quarter", "a half", "a fifth", "a tenth", "a whole"],
+    examples: [{ swedish: "En tredjedel av landet består av berg.", english: "A third of the country consists of mountains." }]
+  },
+  {
+    id: "att-tjana",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "att tjäna", alternatives: ["att förtjäna"] },
+    english: { main: "to earn", alternatives: ["to make money"] },
+    multipleChoice: ["to spend", "to borrow", "to lose", "to waste", "to lend"],
+    examples: [{ swedish: "Hon arbetar för att tjäna pengar.", english: "She works to earn money." }]
+  },
+  {
+    id: "medan",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "medan", alternatives: ["samtidigt som"] },
+    english: { main: "while", alternatives: ["whilst"] },
+    multipleChoice: ["because", "although", "before", "after", "unless"],
+    examples: [{ swedish: "Jag läste medan hon lagade mat.", english: "I read while she cooked." }]
+  },
+  {
+    id: "fuktig",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "fuktig", alternatives: ["fuktig och varm"] },
+    english: { main: "humid", alternatives: ["moist"] },
+    multipleChoice: ["dry", "cold", "windy", "sunny", "freezing"],
+    examples: [{ swedish: "Luften är varm och fuktig.", english: "The air is warm and humid." }]
+  },
+  {
+    id: "kraftig",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "kraftig", alternatives: ["intensiv", "häftig"] },
+    english: { main: "heavy", alternatives: ["intense", "strong"] },
+    multipleChoice: ["light", "weak", "gentle", "mild", "slight"],
+    examples: [{ swedish: "Det faller kraftigt regn under monsunen.", english: "There is heavy rain during the monsoon." }]
+  },
+  {
+    id: "en-monsun",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en monsun", alternatives: [] },
+    english: { main: "a monsoon", alternatives: [] },
+    multipleChoice: ["a drought", "a storm", "a snowstorm", "a breeze", "a heatwave"],
+    examples: [{ swedish: "Monsunen för med sig mycket regn.", english: "The monsoon brings a lot of rain." }]
+  },
+  {
+    id: "en-oversvamning",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en översvämning", alternatives: ["en flodvåg"] },
+    english: { main: "a flood", alternatives: ["flooding"] },
+    multipleChoice: ["a drought", "a fire", "an earthquake", "a landslide", "a storm"],
+    examples: [{ swedish: "Kraftigt regn kan orsaka en översvämning.", english: "Heavy rain can cause a flood." }]
+  },
+  {
+    id: "en-ankomst",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en ankomst", alternatives: [] },
+    english: { main: "an arrival", alternatives: [] },
+    multipleChoice: ["a departure", "a journey", "a delay", "a visit", "a return"],
+    examples: [{ swedish: "Alla väntade på hennes ankomst.", english: "Everyone waited for her arrival." }]
+  },
+  {
+    id: "hinduer",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "hinduer", alternatives: ["anhängare av hinduismen"] },
+    english: { main: "Hindus", alternatives: [] },
+    multipleChoice: ["Buddhists", "Christians", "Muslims", "Jews", "Sikhs"],
+    examples: [{ swedish: "Många hinduer betraktar kon som helig.", english: "Many Hindus consider the cow sacred." }]
+  },
+  {
+    id: "att-inte-fa",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "att inte få", alternatives: ["att inte ha tillåtelse att"] },
+    english: { main: "mustn't", alternatives: ["must not"] },
+    multipleChoice: ["must", "should", "can", "may", "might"],
+    examples: [{ swedish: "Du får inte gå in här.", english: "You mustn't enter here." }]
+  },
+  {
+    id: "att-skada",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "att skada", alternatives: ["att göra illa"] },
+    english: { main: "to harm", alternatives: ["to hurt", "to injure"] },
+    multipleChoice: ["to protect", "to help", "to heal", "to save", "to support"],
+    examples: [{ swedish: "Vi får inte skada djuren.", english: "We mustn't harm the animals." }]
+  },
+  {
+    id: "nagot-over-huvud-taget",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "något över huvud taget", alternatives: ["någon alls"] },
+    english: { main: "anything at all", alternatives: ["anything whatsoever"] },
+    multipleChoice: ["everything", "nothing", "something else", "everyone", "somewhere"],
+    examples: [{ swedish: "Har du något över huvud taget att äta?", english: "Do you have anything at all to eat?" }]
+  },
+  {
+    id: "ett-satt",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "ett sätt", alternatives: ["en metod"] },
+    english: { main: "a way", alternatives: ["a method", "a manner"] },
+    multipleChoice: ["a reason", "a place", "a result", "a problem", "a rule"],
+    examples: [{ swedish: "Det finns många sätt att laga maten på.", english: "There are many ways to cook the food." }]
+  },
+  {
+    id: "ett-tempel",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "ett tempel", alternatives: ["en helgedom"] },
+    english: { main: "a temple", alternatives: ["a shrine"] },
+    multipleChoice: ["a palace", "a church", "a school", "a market", "a museum"],
+    examples: [{ swedish: "De besökte ett gammalt tempel.", english: "They visited an old temple." }]
+  },
+  {
+    id: "att-behandla",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "att behandla", alternatives: ["att bemöta"] },
+    english: { main: "to treat", alternatives: ["to deal with"] },
+    multipleChoice: ["to ignore", "to avoid", "to refuse", "to forget", "to leave"],
+    examples: [{ swedish: "Vi ska behandla alla med respekt.", english: "We should treat everyone with respect." }]
+  },
+  {
+    id: "en-vegetarian",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en vegetarian", alternatives: [] },
+    english: { main: "a vegetarian", alternatives: [] },
+    multipleChoice: ["a tourist", "a farmer", "a chef", "a doctor", "a traveller"],
+    examples: [{ swedish: "Min syster är vegetarian.", english: "My sister is a vegetarian." }]
+  },
+  {
+    id: "varje",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "varje", alternatives: ["var och en"] },
+    english: { main: "each", alternatives: ["every"] },
+    multipleChoice: ["some", "many", "few", "none", "several"],
+    examples: [{ swedish: "Varje elev fick en bok.", english: "Each student received a book." }]
+  },
+  {
+    id: "romantisk",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "romantisk", alternatives: ["kärleksfull"] },
+    english: { main: "romantic", alternatives: ["love-filled"] },
+    multipleChoice: ["practical", "boring", "serious", "ordinary", "unfriendly"],
+    examples: [{ swedish: "De hade en romantisk kväll.", english: "They had a romantic evening." }]
+  },
+  {
+    id: "ett-styre",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "ett styre", alternatives: ["en regering"] },
+    english: { main: "a rule", alternatives: ["a regime", "a government"] },
+    multipleChoice: ["a holiday", "a tradition", "a journey", "a festival", "a temple"],
+    examples: [{ swedish: "Landet levde länge under brittiskt styre.", english: "The country lived under British rule for a long time." }]
+  },
+  {
+    id: "sjalvstandig",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "självständig", alternatives: ["oberoende"] },
+    english: { main: "independent", alternatives: ["autonomous", "free"] },
+    multipleChoice: ["dependent", "controlled", "ruled", "connected", "similar"],
+    examples: [{ swedish: "Indien blev självständigt 1947.", english: "India became independent in 1947." }]
+  },
+  {
+    id: "officiell",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "officiell", alternatives: ["formell"] },
+    english: { main: "official", alternatives: ["formal", "authorised"] },
+    multipleChoice: ["unofficial", "private", "secret", "personal", "informal"],
+    examples: [{ swedish: "Hindi är ett av Indiens officiella språk.", english: "Hindi is one of India's official languages." }]
+  },
+  {
+    id: "en-miljard",
+    category: "Chapter 6a: Colourful India",
+    swedish: { main: "en miljard", alternatives: [] },
+    english: { main: "a billion", alternatives: [] },
+    multipleChoice: ["a million", "a thousand", "a hundred", "a trillion", "a dozen"],
+    examples: [{ swedish: "Landet har över en miljard invånare.", english: "The country has over a billion inhabitants." }]
   }
 
 ];
