@@ -520,12 +520,12 @@
   const FIRST_STABILITY = { recognition: 1.5, recall: 2, production: 3 };
   const FIRST_ALMOST = 1.2;
 
-  // Urval: nya ord och ord som senast besvarades fel får högst vikt. Övriga ord
-  // väger mer ju mer som beräknas vara glömt, och ord som redan besvarats rätt
-  // idag väger mycket lite (men kan fortfarande dyka upp om det inte finns fler).
+  // Urval av ord till en övningsomgång: ett viktat slumpurval där ord som bör
+  // repeteras (se RECALL_HIGH) väger mycket tungt, nya ord lite och ord som kan
+  // bra mycket lite (särskilt om de redan besvarats rätt idag).
+  const DUE_WEIGHT = 10;          // bör repeteras, gånger 1–2 efter hur glömt ordet är
   const NEW_WORD_WEIGHT = 1;
-  const FAILED_WORD_WEIGHT = 1.5;
-  const WEIGHT_FLOOR = 0.02;
+  const WEIGHT_FLOOR = 0.02;      // ord som kan bra
   const SEEN_TODAY_FACTOR = 0.1;
 
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
@@ -604,24 +604,41 @@
 
   const seenToday = (entry, now) => new Date(entry.lastSeen).toDateString() === new Date(now).toDateString();
 
+  // 'new'   = aldrig övat
+  // 'due'   = bör repeteras: sannolikheten att minnas är under gränsen, eller
+  //           ordet besvarades fel senast
+  // 'known' = kan just nu
+  // Indelningen används för notiserna på startsidan. Urvalet (weightOf nedan)
+  // använder samma gräns, så att det som räknas som "bör repeteras" också är
+  // det som väger tyngst.
+  function statusOf(word, now) {
+    const entry = progress[idOf(word)];
+    if (!entry) return 'new';
+    return recallNow(entry, now) < RECALL_HIGH ? 'due' : 'known';
+  }
+
   // Vikt i urvalet
   function weightOf(word, now) {
     const entry = progress[idOf(word)];
     if (!entry) return NEW_WORD_WEIGHT;
-    if (entry.failed) return FAILED_WORD_WEIGHT;
 
-    const weight = WEIGHT_FLOOR + (1 - recallProbability(entry, now)) ** 2;
+    const r = recallNow(entry, now);
+    if (r < RECALL_HIGH) return DUE_WEIGHT * (2 - r); // ju sämre minne, desto högre vikt
+
+    const weight = WEIGHT_FLOOR + (1 - r) ** 2;
     return seenToday(entry, now) ? weight * SEEN_TODAY_FACTOR : weight;
   }
 
-  // Viktat slumpurval utan återläggning (Efraimidis–Spirakis)
-  function pickWeighted(words, count) {
+  // Viktat slumpurval utan återläggning (Efraimidis–Spirakis), i blandad ordning
+  function pickForSession(words, count) {
     const now = Date.now();
-    return words
-      .map(word => ({ word, key: Math.random() ** (1 / weightOf(word, now)) }))
-      .sort((a, b) => b.key - a.key)
-      .slice(0, count)
-      .map(item => item.word);
+    return shuffle(
+      words
+        .map(word => ({ word, key: Math.random() ** (1 / weightOf(word, now)) }))
+        .sort((a, b) => b.key - a.key)
+        .slice(0, count)
+        .map(item => item.word)
+    );
   }
 
   // 0 (osett eller stabilitet 1 dag) till 1 (stabilitet minst MASTERY_TARGET_DAYS)
@@ -832,10 +849,9 @@
     let known = 0;
     let due = 0;
     for (const word of words) {
-      const entry = progress[idOf(word)];
-      if (!entry) continue;
-      if (recallNow(entry, now) >= RECALL_HIGH) known++;
-      else due++;
+      const status = statusOf(word, now);
+      if (status === 'known') known++;
+      else if (status === 'due') due++;
     }
 
     $('restNote').hidden = !words.length || known !== words.length;
@@ -949,8 +965,8 @@
       );
     }
 
-    // Slumpmässigt urval där ord med låg sannolikhet att minnas väger tyngre
-    const words = pickWeighted(pool, SESSION_LENGTH);
+    // Viktat slumpurval: ord som bör repeteras väger mest
+    const words = pickForSession(pool, SESSION_LENGTH);
     const incomplete = selectedMode === 'recognition' &&
       words.find(word => (word.multipleChoice || []).length < 2);
     if (incomplete) {
