@@ -1,3 +1,1 @@
-# engelska
-to-do:
-- test long term use and mastery
+Öva på engelska ord med flervalsfrågor, återkallning eller genom att skriva. Inbyggd tidsfördelad repetition.
