@@ -461,9 +461,9 @@ export const vocabulary = [
   {
     id: "ett-klimat",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "ett klimat", alternatives: [] },
-    english: { main: "a climate", alternatives: [] },
-    multipleChoice: ["a landscape", "a season", "a temperature", "a country", "a weather forecast"],
+    swedish: { main: "klimat", alternatives: [] },
+    english: { main: "climate", alternatives: [] },
+    multipleChoice: ["landscape", "season", "temperature", "country", "weather"],
     examples: [{ swedish: "Indien har ett varmt klimat.", english: "India has a warm climate." }]
   },
   {
@@ -486,7 +486,7 @@ export const vocabulary = [
     id: "kryddad",
     category: "Chapter 6a: Colourful India",
     swedish: { main: "kryddad", alternatives: ["smaksatt"] },
-    english: { main: "spicy", alternatives: ["seasoned"] },
+    english: { main: "spicy", alternatives: ["seasoned", "hot"] },
     multipleChoice: ["sweet", "bland", "cold", "fresh", "sour"],
     examples: [{ swedish: "Indisk mat är ofta kryddad.", english: "Indian food is often spicy." }]
   },
@@ -563,11 +563,11 @@ export const vocabulary = [
     examples: [{ swedish: "Kraftigt regn kan orsaka en översvämning.", english: "Heavy rain can cause a flood." }]
   },
   {
-    id: "en-ankomst",
+    id: "ankomst",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "en ankomst", alternatives: [] },
-    english: { main: "an arrival", alternatives: [] },
-    multipleChoice: ["a departure", "a journey", "a delay", "a visit", "a return"],
+    swedish: { main: "ankomst", alternatives: [] },
+    english: { main: "arrival", alternatives: [] },
+    multipleChoice: ["departure", "journey", "delay", "visit", "return"],
     examples: [{ swedish: "Alla väntade på hennes ankomst.", english: "Everyone waited for her arrival." }]
   },
   {
@@ -581,7 +581,7 @@ export const vocabulary = [
   {
     id: "att-inte-fa",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "att inte få", alternatives: ["att inte ha tillåtelse att"] },
+    swedish: { main: "får inte", alternatives: [] },
     english: { main: "mustn't", alternatives: ["must not"] },
     multipleChoice: ["must", "should", "can", "may", "might"],
     examples: [{ swedish: "Du får inte gå in här.", english: "You mustn't enter here." }]
@@ -627,11 +627,11 @@ export const vocabulary = [
     examples: [{ swedish: "Vi ska behandla alla med respekt.", english: "We should treat everyone with respect." }]
   },
   {
-    id: "en-vegetarian",
+    id: "vegetarian",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "en vegetarian", alternatives: [] },
-    english: { main: "a vegetarian", alternatives: [] },
-    multipleChoice: ["a tourist", "a farmer", "a chef", "a doctor", "a traveller"],
+    swedish: { main: "vegetarian", alternatives: [] },
+    english: { main: "vegetarian", alternatives: [] },
+    multipleChoice: ["vegan", "farmer", "chef", "planter", "carnivore"],
     examples: [{ swedish: "Min syster är vegetarian.", english: "My sister is a vegetarian." }]
   },
   {
@@ -646,16 +646,16 @@ export const vocabulary = [
     id: "romantisk",
     category: "Chapter 6a: Colourful India",
     swedish: { main: "romantisk", alternatives: ["kärleksfull"] },
-    english: { main: "romantic", alternatives: ["love-filled"] },
+    english: { main: "romantic", alternatives: [] },
     multipleChoice: ["practical", "boring", "serious", "ordinary", "unfriendly"],
     examples: [{ swedish: "De hade en romantisk kväll.", english: "They had a romantic evening." }]
   },
   {
-    id: "ett-styre",
+    id: "brittiskt-styre",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "ett styre", alternatives: ["en regering"] },
-    english: { main: "a rule", alternatives: ["a regime", "a government"] },
-    multipleChoice: ["a holiday", "a tradition", "a journey", "a festival", "a temple"],
+    swedish: { main: "brittiskt styre", alternatives: [] },
+    english: { main: "British rule", alternatives: [] },
+    multipleChoice: ["British holiday", "British tradition", "British journey", "British festival", "British temple"],
     examples: [{ swedish: "Landet levde länge under brittiskt styre.", english: "The country lived under British rule for a long time." }]
   },
   {
