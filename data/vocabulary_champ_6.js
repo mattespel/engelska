@@ -358,7 +358,7 @@ export const vocabulary = [
     category: "Chapter 5b: The kiss of life",
     swedish: { main: "bröstkorg", alternatives: [] },
     english: { main: "chest", alternatives: ["rib cage"] },
-    multipleChoice: ["a stomach", "a shoulder", "a back", "a neck", "a waist"],
+    multipleChoice: ["chunk", "shoulder", "back", "neck", "chin"],
     examples: [{ swedish: "Hans bröstkorg började höja sig.", english: "His chest began to rise." }]
   },
   {
@@ -390,7 +390,7 @@ export const vocabulary = [
     category: "Chapter 5b: The kiss of life",
     swedish: { main: "takt", alternatives: ["frekvens", "hastighet"] },
     english: { main: "rate", alternatives: ["frequency", "speed", "pace"] },
-    multipleChoice: ["a distance", "a direction", "a weight", "a temperature", "a level"],
+    multipleChoice: ["distance", "direction", "weight", "temperature", "level"],
     examples: [{ swedish: "Han kontrollerade andningsfrekvensen.", english: "He checked the breathing rate." }]
   },
   {
