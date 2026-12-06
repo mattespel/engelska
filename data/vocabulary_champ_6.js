@@ -44,7 +44,7 @@ export const vocabulary = [
     id: "en-liten-sten",
     category: "Chapter 5a: Harvey",
     swedish: { main: "en liten sten", alternatives: ["en småsten"] },
-    english: { main: "a pebble", alternatives: [] },
+    english: { main: "a pebble", alternatives: ["a small stone"] },
     multipleChoice: ["a boulder", "a feather", "a shell", "a coin", "a stick"],
     examples: [{ swedish: "Hon kastade en liten sten i vattnet.", english: "She threw a pebble into the water." }]
   },
@@ -84,7 +84,7 @@ export const vocabulary = [
     id: "som",
     category: "Chapter 5a: Harvey",
     swedish: { main: "som", alternatives: ["vilken", "vilket"] },
-    english: { main: "which", alternatives: [] },
+    english: { main: "which", alternatives: ["that"] },
     multipleChoice: ["whose", "where", "while", "whether", "whom"],
     examples: [{ swedish: "Han hittade en sten, som var helt rund.", english: "He found a stone, which was perfectly round." }]
   },
@@ -100,7 +100,7 @@ export const vocabulary = [
     id: "en-sak",
     category: "Chapter 5a: Harvey",
     swedish: { main: "en sak", alternatives: ["ett föremål"] },
-    english: { main: "an object", alternatives: ["an item"] },
+    english: { main: "an object", alternatives: ["an item", "a thing"] },
     multipleChoice: ["an animal", "a person", "a feeling", "an idea", "a place"],
     examples: [{ swedish: "Han hittade en konstig sak på marken.", english: "He found a strange object on the ground." }]
   },
@@ -124,7 +124,7 @@ export const vocabulary = [
     id: "se-sa-sot-jag-ar",
     category: "Chapter 5a: Harvey",
     swedish: { main: "Se så söt jag är!", alternatives: ["Titta på söta mig!"] },
-    english: { main: "Look at pretty me!", alternatives: [] },
+    english: { main: "Look at pretty me!", alternatives: ["Look how cute I am!"] },
     multipleChoice: ["Look at brave me!", "Listen to clever me!", "Help poor me!", "Wait for tired me!", "Follow quick me!"],
     examples: [{ swedish: "Hon snurrade runt och ropade: Se så söt jag är!", english: "She spun around and shouted: Look at pretty me!" }]
   },
@@ -188,15 +188,15 @@ export const vocabulary = [
     id: "att-ga-fram-till",
     category: "Chapter 5a: Harvey",
     swedish: { main: "att gå fram till", alternatives: [] },
-    english: { main: "to walk up to", alternatives: ["to approach"] },
+    english: { main: "to walk up to", alternatives: ["to approach", "to go up to"] },
     multipleChoice: ["to walk away from", "to run out of", "to climb over", "to wait for", "to follow behind"],
     examples: [{ swedish: "Han gick fram till dörren.", english: "He walked up to the door." }]
   },
   {
     id: "i-armen",
     category: "Chapter 5a: Harvey",
-    swedish: { main: "i armen", alternatives: [] },
-    english: { main: "by the arm", alternatives: [] },
+    swedish: { main: "tog honom i armen", alternatives: [] },
+    english: { main: "took him by the arm", alternatives: [] },
     multipleChoice: ["with the arm", "on the arm", "for the arm", "from the arm", "through the arm"],
     examples: [{ swedish: "Hon tog honom i armen.", english: "She took him by the arm." }]
   },
@@ -279,5 +279,151 @@ export const vocabulary = [
     english: { main: "the kiss of life", alternatives: ["mouth-to-mouth resuscitation"] },
     multipleChoice: ["the sign of life", "the kiss of death", "the gift of life", "the heart of life", "the end of life"],
     examples: [{ swedish: "Läkaren gav honom mun-mot-mun-metoden.", english: "The doctor gave him the kiss of life." }]
+  },
+  // Chapter 5b: The kiss of life
+  {
+    id: "hur-man-ger",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "hur man ger", alternatives: [] },
+    english: { main: "how to give", alternatives: [] },
+    multipleChoice: ["how to take", "when to give", "where to go", "what to bring", "how to receive"],
+    examples: [{ swedish: "Vet du hur man ger första hjälpen?", english: "Do you know how to give first aid?" }]
+  },
+  {
+    id: "att-sla-ett-nummer",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att slå ett nummer", alternatives: ["att ringa"] },
+    english: { main: "to dial", alternatives: ["to call"] },
+    multipleChoice: ["to answer", "to send", "to write", "to hear", "to speak"],
+    examples: [{ swedish: "Hon slog numret till ambulansen.", english: "She dialled the ambulance number." }]
+  },
+  {
+    id: "en-ambulans",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "en ambulans", alternatives: [] },
+    english: { main: "an ambulance", alternatives: [] },
+    multipleChoice: ["a hospital", "a doctor", "a pharmacy", "a helicopter", "a fire engine"],
+    examples: [{ swedish: "En ambulans kom snabbt till platsen.", english: "An ambulance arrived at the scene quickly." }]
+  },
+  {
+    id: "lite",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "lite", alternatives: ["något", "en aning"] },
+    english: { main: "slightly", alternatives: ["a little", "somewhat"] },
+    multipleChoice: ["completely", "extremely", "suddenly", "carefully", "usually"],
+    examples: [{ swedish: "Hans bröstkorg höjde sig lite.", english: "His chest rose slightly." }]
+  },
+  {
+    id: "medvetslos",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "medvetslös", alternatives: [] },
+    english: { main: "unconscious", alternatives: ["unresponsive"] },
+    multipleChoice: ["awake", "healthy", "confused", "frightened", "exhausted"],
+    examples: [{ swedish: "Mannen var medvetslös.", english: "The man was unconscious." }]
+  },
+  {
+    id: "att-kanna",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att känna", alternatives: ["att känna efter"] },
+    english: { main: "to feel", alternatives: ["to sense"] },
+    multipleChoice: ["to hear", "to see", "to touch", "to smell", "to taste"],
+    examples: [{ swedish: "Försök att känna om han andas.", english: "Try to feel if he is breathing." }]
+  },
+  {
+    id: "ett-andetag",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "ett andetag", alternatives: ["en inandning"] },
+    english: { main: "a breath", alternatives: ["breathing"] },
+    multipleChoice: ["a heartbeat", "a cough", "a movement", "a sound", "a whisper"],
+    examples: [{ swedish: "Han tog ett djupt andetag.", english: "He took a deep breath." }]
+  },
+  {
+    id: "en-nasborre",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "en näsborre", alternatives: [] },
+    english: { main: "a nostril", alternatives: [] },
+    multipleChoice: ["an eyelid", "an eyebrow", "a cheek", "a forehead", "a chin"],
+    examples: [{ swedish: "Luft passerar genom varje näsborre.", english: "Air passes through each nostril." }]
+  },
+  {
+    id: "tills",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "tills", alternatives: ["ända tills"] },
+    english: { main: "until", alternatives: ["till"] },
+    multipleChoice: ["before", "after", "during", "because", "although"],
+    examples: [{ swedish: "Fortsätt tills ambulansen kommer.", english: "Keep going until the ambulance arrives." }]
+  },
+  {
+    id: "en-brostkorg",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "bröstkorg", alternatives: [] },
+    english: { main: "chest", alternatives: ["rib cage"] },
+    multipleChoice: ["a stomach", "a shoulder", "a back", "a neck", "a waist"],
+    examples: [{ swedish: "Hans bröstkorg började höja sig.", english: "His chest began to rise." }]
+  },
+  {
+    id: "att-sjunka",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att sjunka", alternatives: ["att falla"] },
+    english: { main: "to sink", alternatives: ["to drop", "to fall"] },
+    multipleChoice: ["to rise", "to grow", "to stretch", "to lift", "to move"],
+    examples: [{ swedish: "Bröstkorgen började sjunka igen.", english: "The chest began to fall again." }]
+  },
+  {
+    id: "av-sig-sjalv",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "av sig själv", alternatives: ["själv"] },
+    english: { main: "by himself", alternatives: ["by herself", "by itself", "on his own", "on her own", "on its own"] },
+    multipleChoice: ["with someone else", "by accident", "without warning", "at the same time", "for himself"],
+    examples: [{ swedish: "Han klarade det av sig själv.", english: "He managed it by himself." }]
+  },
+  {
+    id: "en-gang-till",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "en gång till", alternatives: ["om igen", "på nytt"] },
+    english: { main: "all over again", alternatives: ["once again"] },
+    multipleChoice: ["for the first time", "right away", "at the same time", "from now on", "once and for all"],
+    examples: [{ swedish: "Vi måste börja om en gång till.", english: "We have to start all over again." }]
+  },
+  {
+    id: "en-frekvens",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "takt", alternatives: ["frekvens", "hastighet"] },
+    english: { main: "rate", alternatives: ["frequency", "speed", "pace"] },
+    multipleChoice: ["a distance", "a direction", "a weight", "a temperature", "a level"],
+    examples: [{ swedish: "Han kontrollerade andningsfrekvensen.", english: "He checked the breathing rate." }]
+  },
+  {
+    id: "att-fortsatta",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att fortsätta", alternatives: ["att hålla på"] },
+    english: { main: "to keep on", alternatives: ["to continue", "to carry on"] },
+    multipleChoice: ["to give up", "to slow down", "to turn around", "to fall behind", "to wake up"],
+    examples: [{ swedish: "Fortsätt att försöka.", english: "Keep on trying." }]
+  },
+  {
+    id: "kanske-blockerar",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "kanske blockerar", alternatives: ["kan blockera"] },
+    english: { main: "may be blocking", alternatives: ["might be blocking"] },
+    multipleChoice: ["must have blocked", "will be opening", "is already clear", "has been moving", "should be closing"],
+    examples: [{ swedish: "Något kanske blockerar luftvägarna.", english: "Something may be blocking the airways." }]
+  },
+  {
+    id: "att-fria",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att rensa", alternatives: ["att fria"] },
+    english: { main: "to clear", alternatives: ["to unblock", "to rinse"] },
+    multipleChoice: ["to block", "to close", "to cover", "to damage", "to tighten"],
+    examples: [{ swedish: "Försök att rensa luftvägarna.", english: "Try to clear the airways." }]
+  },
+  {
+    id: "att-gora",
+    category: "Chapter 5b: The kiss of life",
+    swedish: { main: "att göra", alternatives: [] },
+    english: { main: "to do", alternatives: [] },
+    multipleChoice: ["to say", "to go", "to leave", "to call", "to begin"],
+    examples: [{ swedish: "Hon visste inte vad hon skulle göra.", english: "She didn't know what to do." }]
   }
+
 ];
