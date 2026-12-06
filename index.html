@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Engelska</title>
+  title>Engelska</title>
   <link rel="icon" type="image/svg" href="assets/flag-united_kingdom.svg">
 
   <!-- Välj tema före första målningen så att sidan inte blinkar -->
@@ -336,6 +336,12 @@
     :is(.option):is(.correct, .incorrect) kbd { border-color: currentColor; color: inherit; }
 
     /* ---------- Resultat ---------- */
+    .level-ups-title { margin: 0 0 6px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .level-row { align-items: center; }
+    .level-change { display: flex; align-items: center; flex: none; gap: 8px; }
+    .level-change .signal { margin-left: 0; }
+    .level-change .signal i { background: currentColor; opacity: 0.25; }
+    .level-change .signal i.on { background: currentColor; opacity: 1; }
     #menuButton { display: block; width: auto; margin: 0 auto; padding: 13px 36px; }
     #resultsScreen :is(h2, .score) { text-align: center; }
     .score { font: 600 2.6rem/1 var(--serif); color: var(--accent); margin: 10px 0 16px; }
@@ -467,6 +473,12 @@
     <section id="resultsScreen" hidden>
       <h2>Resultat</h2>
       <p class="score" id="finalScore"></p>
+
+      <!-- Ordlistor som fick fler staplar under omgången -->
+      <div id="levelUps" hidden>
+        <p class="level-ups-title">Fler staplar i långtidsminnet</p>
+        <div class="result-list" id="levelUpList"></div>
+      </div>
       <div class="result-list" id="resultList"></div>
       <button class="primary" id="menuButton" type="button">Tillbaka till menyn</button>
     </section>
@@ -649,7 +661,7 @@
   }
 
   // ---------- Tillstånd och hjälpfunktioner ----------
-  let mode, questions, index, score, results, answered, timer;
+  let mode, questions, index, score, results, answered, timer, levelsBefore = {};
 
   const $ = id => document.getElementById(id);
   const show = name => {
@@ -815,14 +827,22 @@
     updateNotes();
   }
 
+  // Antal staplar (0–3) för en ordlista: medelvärdet av ordens behärskning,
+  // där osedda ord räknas som 0
+  function levelOf(list) {
+    const words = vocabulary.filter(word => listOf(word) === list);
+    const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
+    return MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
+  }
+
+  const allLists = () => [...new Set(vocabulary.map(listOf))];
+
   // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
   // behärskning, där osedda ord räknas som 0) och tänder 0–3 signalstaplar
   function updateMastery() {
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const list = label.querySelector('input').value;
-      const words = vocabulary.filter(word => listOf(word) === list);
-      const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
-      const level = MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
+      const level = levelOf(list);
       const text = LEVEL_LABELS[level];
 
       label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
@@ -983,6 +1003,7 @@
         ? shuffle([word.english.main, ...pick(word.multipleChoice, 2)])
         : null
     }));
+    levelsBefore = Object.fromEntries(allLists().map(list => [list, levelOf(list)]));
     index = 0;
     score = 0;
     results = [];
@@ -1135,6 +1156,27 @@
     playSound('verycorrect');
 
     $('finalScore').textContent = `${formatScore(score)}/${SESSION_LENGTH}`;
+
+    // Ordlistor som fick fler staplar under omgången: "Lista [gamla staplar] → [nya staplar]"
+    const signal = level =>
+      '<span class="signal" aria-hidden="true">' +
+      [0, 1, 2].map(i => `<i${i < level ? ' class="on"' : ''}></i>`).join('') + '</span>';
+
+    const ups = allLists()
+      .map(list => ({ list, before: levelsBefore[list] ?? 0, after: levelOf(list) }))
+      .filter(({ before, after }) => after > before);
+
+    $('levelUps').hidden = !ups.length;
+    $('levelUpList').replaceChildren(...ups.map(({ list, before, after }) => {
+      const row = document.createElement('div');
+      row.className = 'result-row level-row correct';
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', `${list}: ${LEVEL_LABELS[before]} till ${LEVEL_LABELS[after]}`);
+      row.innerHTML =
+        `<span></span><span class="level-change">${signal(before)}<span aria-hidden="true">→</span>${signal(after)}</span>`;
+      row.firstChild.textContent = list;
+      return row;
+    }));
 
     $('resultList').replaceChildren(...results.map(({ swedish, correctAnswer, points }) => {
       const status = STATUS[points];
