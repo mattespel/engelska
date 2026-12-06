@@ -381,7 +381,7 @@ export const vocabulary = [
     id: "en-gang-till",
     category: "Chapter 5b: The kiss of life",
     swedish: { main: "en gång till", alternatives: ["om igen", "på nytt"] },
-    english: { main: "all over again", alternatives: ["once again"] },
+    english: { main: "once again", alternatives: ["all over again", "once more", "again"] },
     multipleChoice: ["for the first time", "right away", "at the same time", "from now on", "once and for all"],
     examples: [{ swedish: "Vi måste börja om en gång till.", english: "We have to start all over again." }]
   },
