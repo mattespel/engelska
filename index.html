@@ -406,7 +406,7 @@
 
       <div class="modes" id="modeList"></div>
 
-      <p class="hint">Ju svårare övningen är, desto bättre fastnar den i minnet.</p>
+      <p class="hint">Ju svårare övningen är, desto bättre fastnar orden i minnet.</p>
 
       <p class="message" id="startMessage" role="alert"></p>
 
@@ -651,22 +651,13 @@
   };
   const pick = (array, count) => shuffle(array).slice(0, count);
 
-  // ---------- Ordlistor ----------
-  // Varje fil i data/ (listad i data/files.js) är en ordlista. Filen exporterar
-  // `vocabulary` (en lista med glosor) och kan även exportera `title`. Annars görs
-  // namnet av filnamnet: "vocabulary_djur_och_natur.js" blir "Djur och natur".
-  // En fil som saknas eller har fel hoppas över så att resten fortfarande fungerar.
+  // ---------- Glosor ----------
+  // Glosorna läses från filerna i data/ (listade i data/files.js). De kan ligga i
+  // en enda fil eller vara uppdelade på flera, till exempel en per lärobok. Varje
+  // fil exporterar `vocabulary` (en lista med glosor). Vilken ordlista en glosa
+  // hör till bestäms alltid av dess `category`-fält, aldrig av vilken fil den
+  // ligger i. En fil som saknas eller har fel hoppas över så att resten fungerar.
   const loadErrors = [];
-  const listTitles = new Map(); // filnamn → visningsnamn
-
-  function titleFromFile(file) {
-    const text = file
-      .replace(/\.js$/, '')
-      .replace(/^vocabulary[_-]?/, '')
-      .replace(/[_-]+/g, ' ')
-      .trim() || 'Ordlista';
-    return text.charAt(0).toUpperCase() + text.slice(1);
-  }
 
   async function loadVocabulary() {
     const loaded = await Promise.allSettled(files.map(file => import(`./data/${file}`)));
@@ -682,24 +673,26 @@
         return;
       }
 
-      const { vocabulary: list, title } = result.value;
+      const { vocabulary: list } = result.value;
       if (!Array.isArray(list)) {
         loadErrors.push(file);
         console.error(`data/${file} exporterar ingen lista som heter "vocabulary".`);
         return;
       }
 
-      listTitles.set(file, typeof title === 'string' && title.trim() ? title.trim() : titleFromFile(file));
-
+      let missingCategory = 0;
       for (const word of list) {
-        const entry = { ...word, list: file };
-
-        // Samma id i två filer skulle dela framsteg mellan två olika glosor
-        const id = idOf(entry);
+        // Samma id två gånger (även i olika filer) skulle dela framsteg mellan två glosor
+        const id = idOf(word);
         if (seen.has(id)) console.warn(`Id "${id}" finns flera gånger (senast i data/${file}).`);
         seen.add(id);
 
-        words.push(entry);
+        if (!String(word.category ?? '').trim()) missingCategory++;
+        words.push(word);
+      }
+
+      if (missingCategory) {
+        console.warn(`${missingCategory} glosor i data/${file} saknar category och hamnar i "Övrigt".`);
       }
     });
 
@@ -750,7 +743,8 @@
   };
 
   // ---------- Startsida: kategorier och spellägen ----------
-  const listOf = word => word.list;
+  // Ordlistan en glosa tillhör: alltid dess category ("Övrigt" om den saknas)
+  const listOf = word => String(word.category ?? '').trim() || 'Övrigt';
   const checkboxes = () => [...document.querySelectorAll('#categoryList input')];
   const selectedCategories = () => checkboxes().filter(c => c.checked).map(c => c.value);
 
@@ -792,7 +786,7 @@
         '<span class="signal" role="img"><i></i><i></i><i></i></span>';
       label.querySelector('input').value = category;
       label.querySelector('input').checked = chosen.has(category);
-      label.querySelector('.name span').textContent = listTitles.get(category);
+      label.querySelector('.name span').textContent = category;
       label.querySelector('.name small').textContent = `(${count})`;
       return label;
     }));
