@@ -177,6 +177,8 @@
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
     .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
 
+    .note.info { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
+
     .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
 
     .note {
@@ -391,12 +393,14 @@
     <!-- Startsida / meny -->
     <section id="startScreen">
       <h1>Bygg upp ditt engelska ordförråd</h1>
-      <p class="lede">Öva på ord från de valda ordlistorna.</p>
+      <p class="lede">Välj vilka ordlistor du vill öva på längst ner och klicka sedan på en av de tre knapparna för att öva. Varje övningsomgång består av tio ord som väljs ut enligt hur bra du kan dem.</p>
 
       <p class="note" id="restNote" role="status" hidden>
         Du kan orden i de valda ordlistorna bra just nu. Kom tillbaka en annan dag
         för att befästa dem, eller fortsätt öva om du vill.
       </p>
+
+      <p class="note info" id="dueNote" role="status" hidden></p>
 
       <div class="modes" id="modeList"></div>
 
@@ -792,7 +796,7 @@
     updateToggleLabel();
     updateMastery();
     updateTotalCount();
-    updateRestNote();
+    updateNotes();
   }
 
   // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
@@ -814,20 +818,33 @@
   function updateTotalCount() {
     const chosen = new Set(selectedCategories());
     const total = vocabulary.filter(word => chosen.has(listOf(word))).length;
-    $('totalCount').textContent = `(${total})`;
+    $('totalCount').textContent = `(${total} ord totalt)`;
   }
 
-  // Visar en lugn notis när alla ord i de valda ordlistorna har setts och
-  // just nu har hög sannolikhet att kommas ihåg
-  function updateRestNote() {
+  // Notiser överst på startsidan, för de markerade ordlistorna:
+  // - grön: alla ord har setts och har just nu hög sannolikhet att kommas ihåg
+  // - blå: så många sedda ord har sjunkit under gränsen och bör övas
+  // Osedda ord räknas inte som "att repetera", bara som nya.
+  function updateNotes() {
     const chosen = new Set(selectedCategories());
     const words = vocabulary.filter(word => chosen.has(listOf(word)));
     const now = Date.now();
 
-    $('restNote').hidden = !words.length || !words.every(word => {
+    let known = 0;
+    let due = 0;
+    for (const word of words) {
       const entry = progress[idOf(word)];
-      return entry && recallNow(entry, now) >= RECALL_HIGH;
-    });
+      if (!entry) continue;
+      if (recallNow(entry, now) >= RECALL_HIGH) known++;
+      else due++;
+    }
+
+    $('restNote').hidden = !words.length || known !== words.length;
+    $('dueNote').hidden = due === 0;
+    if (due) {
+      $('dueNote').textContent =
+        `Idag finns det ∼${due} ord från de valda ordlistorna som du bör repetera.`;
+    }
   }
 
   function buildModes() {
@@ -841,7 +858,7 @@
     }));
   }
 
-  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateTotalCount(); updateRestNote(); };
+  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateTotalCount(); updateNotes(); };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
@@ -850,7 +867,7 @@
     setMessage('');
     updateToggleLabel();
     updateTotalCount();
-    updateRestNote();
+    updateNotes();
   };
 
   // ---------- Bedömning av skrivna svar ----------
@@ -966,7 +983,7 @@
   function backToMenu() {
     clearTimeout(timer);
     updateMastery();
-    updateRestNote();
+    updateNotes();
     show('startScreen');
   }
 
