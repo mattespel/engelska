@@ -196,7 +196,7 @@ export const vocabulary = [
     id: "i-armen",
     category: "Chapter 5a: Harvey",
     swedish: { main: "tog honom i armen", alternatives: [] },
-    english: { main: "took him by the arm", alternatives: [] },
+    english: { main: "took him by the arm", alternatives: ["grabbed him by the arm"] },
     multipleChoice: ["with the arm", "on the arm", "for the arm", "from the arm", "through the arm"],
     examples: [{ swedish: "Hon tog honom i armen.", english: "She took him by the arm." }]
   },
@@ -373,7 +373,7 @@ export const vocabulary = [
     id: "av-sig-sjalv",
     category: "Chapter 5b: The kiss of life",
     swedish: { main: "av sig själv", alternatives: ["själv"] },
-    english: { main: "by himself", alternatives: ["by herself", "by itself", "on his own", "on her own", "on its own"] },
+    english: { main: "by himself", alternatives: ["by herself", "by itself"] },
     multipleChoice: ["with someone else", "by accident", "without warning", "at the same time", "for himself"],
     examples: [{ swedish: "Han klarade det av sig själv.", english: "He managed it by himself." }]
   },
