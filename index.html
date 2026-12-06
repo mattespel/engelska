@@ -36,6 +36,7 @@
       --correct-bg: #e3f3e8;   --correct-line: #3f9a63;   --correct-text: #1d5a37;
       --almost-bg: #fbf0cc;    --almost-line: #c99a1a;    --almost-text: #6b4d00;
       --incorrect-bg: #fae3e1; --incorrect-line: #cf5a52; --incorrect-text: #8f2a24;
+      --due-bg: #fdefdd;       --due-line: #d98a3d;       --due-text: #7a4410;
 
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -59,6 +60,7 @@
       --correct-bg: #17301f;   --correct-line: #4aa872;   --correct-text: #93d9ad;
       --almost-bg: #33290f;    --almost-line: #c99a1a;    --almost-text: #efcd6c;
       --incorrect-bg: #3a1b19; --incorrect-line: #d9625a; --incorrect-text: #f3a29c;
+      --due-bg: #33220f;       --due-line: #d98a3d;       --due-text: #f0c08a;
     }
 
     /* Rätt / nästan rätt / fel delar samma tre färgvariabler */
@@ -177,7 +179,7 @@
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
     .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
 
-    .note.info { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
+    .note.due { color: var(--due-text); background: var(--due-bg); border-color: var(--due-line); }
 
     .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
 
@@ -400,9 +402,11 @@
         för att befästa dem, eller fortsätt öva om du vill.
       </p>
 
-      <p class="note info" id="dueNote" role="status" hidden></p>
+      <p class="note due" id="dueNote" role="status" hidden></p>
 
       <div class="modes" id="modeList"></div>
+
+      <p class="hint">Ju svårare övningen är, desto bättre fastnar den i minnet.</p>
 
       <p class="message" id="startMessage" role="alert"></p>
 
@@ -480,9 +484,9 @@
   const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion: tid att läsa det rätta svaret
 
   const MODES = [
-    { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'nybörjare' },
+    { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
     { id: 'recall', name: 'Återkallning', desc: 'Tänk eller säg ditt svar högt.', level: 'medel' },
-    { id: 'production', name: 'Produktion', desc: 'Skriv rätt svar.', level: 'utmanande' }
+    { id: 'production', name: 'Produktion', desc: 'Skriv rätt svar.', level: 'svår' }
   ];
 
   const PANELS = { recognition: 'options', recall: 'recall', production: 'typing' };
@@ -843,7 +847,7 @@
     $('dueNote').hidden = due === 0;
     if (due) {
       $('dueNote').textContent =
-        `Idag finns det ∼${due} ord från de valda ordlistorna som du bör repetera.`;
+        `Just nu finns det ∼${due} ord från de valda ordlistorna som du bör repetera.`;
     }
   }
 
@@ -1014,9 +1018,7 @@
     progress[id] = updateEntry(progress[id], points, mode, Date.now());
     saveProgress();
 
-    // Efter sista frågan i Återkallning visas resultatet nästan direkt, där ett eget ljud spelas
-    const showsResultsSoon = mode === 'recall' && index === SESSION_LENGTH - 1;
-    if (!showsResultsSoon) playSound(points === 1 ? 'correct' : 'wrong');
+    playSound(points === 1 ? 'correct' : 'wrong');
 
     results.push({
       swedish: questions[index].word.swedish.main,
