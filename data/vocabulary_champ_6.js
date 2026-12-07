@@ -1126,14 +1126,6 @@ export const vocabulary = [
     examples: [{ swedish: "Den första brickan välte.", english: "The first tile toppled." }]
   },
   {
-    id: "att-vara-uppstalld",
-    category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "att vara uppställd", alternatives: ["att vara placerad"] },
-    english: { main: "to be set up", alternatives: ["to be arranged", "to be in position"] },
-    multipleChoice: ["to be broken", "to be hidden", "to be removed", "to be destroyed", "to be forgotten"],
-    examples: [{ swedish: "Alla dominobrickor var uppställda.", english: "All the dominoes were set up." }]
-  },
-  {
     id: "att-forstora",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "att förstöra", alternatives: ["att ruinera"] },
@@ -1190,11 +1182,11 @@ export const vocabulary = [
     examples: [{ swedish: "De använde klassisk musik.", english: "They used classical music." }]
   },
   {
-    id: "ett-arbete",
+    id: "arbete",
     category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "ett arbete", alternatives: ["ett jobb", "en syssla"] },
-    english: { main: "work", alternatives: ["a job", "labour"] },
-    multipleChoice: ["a holiday", "a game", "a mistake", "a break", "a journey"],
+    swedish: { main: "arbete", alternatives: ["jobb", "syssla"] },
+    english: { main: "work", alternatives: ["job", "labour"] },
+    multipleChoice: ["holiday", "game", "mistake", "break", "journey"],
     examples: [{ swedish: "Det tog mycket arbete att bygga upp allt.", english: "It took a lot of work to set everything up." }]
   },
   {
@@ -1209,15 +1201,15 @@ export const vocabulary = [
     id: "ny",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "ny", alternatives: ["färsk"] },
-    english: { main: "fresh", alternatives: ["new", "recent"] },
+    english: { main: "new", alternatives: ["recent", "fresh"] },
     multipleChoice: ["old", "dirty", "broken", "used", "empty"],
     examples: [{ swedish: "De behövde ny energi efter arbetet.", english: "They needed fresh energy after the work." }]
   },
   {
     id: "att-fladdra",
     category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "att fladdra", alternatives: ["att flaxa"] },
-    english: { main: "to flutter", alternatives: ["to flap lightly"] },
+    swedish: { main: "att fladdra", alternatives: [] },
+    english: { main: "to flutter", alternatives: [] },
     multipleChoice: ["to crawl", "to swim", "to sleep", "to dig", "to climb"],
     examples: [{ swedish: "Sparven fladdrade med vingarna.", english: "The sparrow fluttered its wings." }]
   },
@@ -1233,7 +1225,7 @@ export const vocabulary = [
     id: "att-flaxa",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "att flaxa", alternatives: ["att slå med vingarna"] },
-    english: { main: "to flap", alternatives: ["to beat one's wings"] },
+    english: { main: "to flap", alternatives: ["to flutter"] },
     multipleChoice: ["to glide", "to dive", "to land", "to crawl", "to whistle"],
     examples: [{ swedish: "Fågeln flaxade med vingarna.", english: "The bird flapped its wings." }]
   },
@@ -1256,7 +1248,7 @@ export const vocabulary = [
   {
     id: "i-ett-nafs",
     category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "i ett nafs", alternatives: ["på nolltid", "på ett ögonblick"] },
+    swedish: { main: "på nolltid", alternatives: ["i ett nafs", "på ett ögonblick"] },
     english: { main: "in no time", alternatives: ["very quickly", "in a flash"] },
     multipleChoice: ["after a long time", "once a week", "very slowly", "from time to time", "at the last minute"],
     examples: [{ swedish: "Allt var över i ett nafs.", english: "It was all over in no time." }]
@@ -1273,7 +1265,7 @@ export const vocabulary = [
     id: "en-handelse",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "en händelse", alternatives: ["en incident", "ett skeende"] },
-    english: { main: "an event", alternatives: ["an incident", "an occurrence"] },
+    english: { main: "an event", alternatives: ["an incident", "an occurrence", "a happening"] },
     multipleChoice: ["a decision", "a promise", "a feeling", "a thought", "a question"],
     examples: [{ swedish: "Det var en märklig händelse.", english: "It was a strange event." }]
   },
@@ -1281,7 +1273,7 @@ export const vocabulary = [
     id: "att-få-panik",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "att få panik", alternatives: ["att bli panikslagen"] },
-    english: { main: "to panic", alternatives: ["to become frightened", "to lose control"] },
+    english: { main: "to panic", alternatives: ["to lose control"] },
     multipleChoice: ["to relax", "to celebrate", "to concentrate", "to laugh", "to hesitate"],
     examples: [{ swedish: "De fick panik när fågeln flög in.", english: "They panicked when the bird flew in." }]
   },
@@ -1321,7 +1313,7 @@ export const vocabulary = [
     id: "att-skjuta",
     category: "Chapter 7b: The domino sparrow",
     swedish: { main: "att skjuta", alternatives: ["att avfyra ett skott"] },
-    english: { main: "to shoot", alternatives: ["to fire"] },
+    english: { main: "to shoot", alternatives: ["to fire", "to launch"] },
     multipleChoice: ["to throw", "to catch", "to hide", "to drop", "to kick"],
     examples: [{ swedish: "Han sköt mot ett mål.", english: "He shot at a target." }]
   },
