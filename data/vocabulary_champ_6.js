@@ -1214,11 +1214,11 @@ export const vocabulary = [
     examples: [{ swedish: "Sparven fladdrade med vingarna.", english: "The sparrow fluttered its wings." }]
   },
   {
-    id: "att-flyga",
+    id: "flog",
     category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "att flyga", alternatives: [] },
-    english: { main: "to fly", alternatives: [] },
-    multipleChoice: ["to run", "to jump", "to crawl", "to swim", "to climb"],
+    swedish: { main: "flög", alternatives: [] },
+    english: { main: "flew", alternatives: [] },
+    multipleChoice: ["flied", "flown", "glided", "swam", "launched"],
     examples: [{ swedish: "Sparven flög genom rummet.", english: "The sparrow flew through the room." }]
   },
   {
