@@ -1372,5 +1372,134 @@ export const vocabulary = [
     english: { main: "to be fined", alternatives: ["to receive a fine"] },
     multipleChoice: ["to be arrested", "to be rewarded", "to be released", "to be promoted", "to be praised"],
     examples: [{ swedish: "Han fick böter för sitt agerande.", english: "He was fined for his actions." }]
+  },
+  // Chapter 8a: The surprise
+  {
+    id: "en-angel",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "en ängel", alternatives: [] },
+    english: { main: "an angel", alternatives: [] },
+    multipleChoice: ["a devil", "a ghost", "a fairy", "a king", "a prince"],
+    examples: [{ swedish: "Hon var som en ängel.", english: "She was like an angel." }]
+  },
+  {
+    id: "en-brollopsdag",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "en bröllopsdag", alternatives: [] },
+    english: { main: "a wedding anniversary", alternatives: [] },
+    multipleChoice: ["a birthday", "a wedding ceremony", "a honeymoon", "a wedding invitation", "a family reunion"],
+    examples: [{ swedish: "De firade sin bröllopsdag.", english: "They celebrated their wedding anniversary." }]
+  },
+  {
+    id: "att-kopa",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att köpa", alternatives: [] },
+    english: { main: "to buy", alternatives: ["to purchase"] },
+    multipleChoice: ["to sell", "to borrow", "to lend", "to return", "to exchange"],
+    examples: [{ swedish: "Jag ska köpa en present.", english: "I'm going to buy a present." }]
+  },
+  {
+    id: "att-kosta",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att kosta", alternatives: [] },
+    english: { main: "to cost", alternatives: [] },
+    multipleChoice: ["to earn", "to save", "to spend", "to borrow", "to waste"],
+    examples: [{ swedish: "Hur mycket kostar det?", english: "How much does it cost?" }]
+  },
+  {
+    id: "att-betala",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att betala", alternatives: [] },
+    english: { main: "to pay", alternatives: [] },
+    multipleChoice: ["to charge", "to borrow", "to lend", "to save", "to spend"],
+    examples: [{ swedish: "Jag ska betala för maten.", english: "I'm going to pay for the food." }]
+  },
+  {
+    id: "att-gomma",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att gömma", alternatives: ["att dölja"] },
+    english: { main: "to hide", alternatives: ["to conceal"] },
+    multipleChoice: ["to find", "to show", "to reveal", "to lose", "to discover"],
+    examples: [{ swedish: "Hon försökte gömma presenten.", english: "She tried to hide the present." }]
+  },
+  {
+    id: "kvallsmat",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "kvällsmat", alternatives: ["middag"] },
+    english: { main: "supper", alternatives: ["dinner"] },
+    multipleChoice: ["breakfast", "lunch", "dessert", "snack", "brunch"],
+    examples: [{ swedish: "Vi åt kvällsmat tillsammans.", english: "We had supper together." }]
+  },
+  {
+    id: "att-lasa-upp",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att låsa upp", alternatives: [] },
+    english: { main: "to unlock", alternatives: [] },
+    multipleChoice: ["to lock", "to close", "to shut", "to block", "to seal"],
+    examples: [{ swedish: "Han försökte låsa upp dörren.", english: "He tried to unlock the door." }]
+  },
+  {
+    id: "absolut-inte",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "absolut inte", alternatives: ["verkligen inte"] },
+    english: { main: "absolutely not", alternatives: ["certainly not", "definitely not"] },
+    multipleChoice: ["of course", "probably not", "perhaps not", "certainly", "not yet"],
+    examples: [{ swedish: "Absolut inte! Jag tänker inte göra det.", english: "Certainly not! I'm not going to do that." }]
+  },
+  {
+    id: "att-baka",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att baka", alternatives: [] },
+    english: { main: "to bake", alternatives: [] },
+    multipleChoice: ["to boil", "to fry", "to grill", "to roast", "to freeze"],
+    examples: [{ swedish: "Vi ska baka en tårta.", english: "We're going to bake a cake." }]
+  },
+  {
+    id: "maten-ar-klar",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "maten är klar", alternatives: ["maten är färdig"] },
+    english: { main: "the food is ready", alternatives: ["the food is prepared"] },
+    multipleChoice: ["the food is here", "the food is late", "the food is now", "the food is almost", "the food is clear"],
+    examples: [{ swedish: "Maten är klar.", english: "The food is ready." }]
+  },
+  {
+    id: "hjalp-mig",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "hjälp mig", alternatives: [] },
+    english: { main: "help me", alternatives: ["assist me", "give me a hand"] },
+    multipleChoice: ["ignore me", "follow me", "find me", "call me", "wait for me"],
+    examples: [{ swedish: "Hjälp mig med maten!", english: "Give me a hand with the food!" }]
+  },
+  {
+    id: "forresten",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "förresten", alternatives: ["för övrigt"] },
+    english: { main: "by the way", alternatives: ["incidentally"] },
+    multipleChoice: ["in the beginning", "right away", "at the same time", "instead", "for example"],
+    examples: [{ swedish: "Förresten, har du sett min telefon?", english: "By the way, have you seen my phone?" }]
+  },
+  {
+    id: "en-son",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "en son", alternatives: [] },
+    english: { main: "a son", alternatives: [] },
+    multipleChoice: ["a daughter", "a father", "a brother", "an uncle", "a nephew"],
+    examples: [{ swedish: "Deras son bor i London.", english: "Their son lives in London." }]
+  },
+  {
+    id: "att-varma-upp",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "att värma upp", alternatives: ["att värma"] },
+    english: { main: "to reheat", alternatives: ["to heat", "to heat up"] },
+    multipleChoice: ["to cool down", "to freeze", "to burn", "to dry", "to boil"],
+    examples: [{ swedish: "Jag ska värma upp maten.", english: "I'm going to reheat the food." }]
+  },
+  {
+    id: "vid-det-har-laget",
+    category: "Chapter 8a: The surprise",
+    swedish: { main: "vid det här laget", alternatives: ["nu", "så här dags"] },
+    english: { main: "by now", alternatives: ["at this point"] },
+    multipleChoice: ["later on", "right away", "in the past", "next time", "once again"],
+    examples: [{ swedish: "Vid det här laget borde han vara hemma.", english: "He should be home by now." }]
   }
 ];
