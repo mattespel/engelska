@@ -888,9 +888,10 @@
   // ---------- Bedömning av skrivna svar ----------
   const LEADING_WORDS = new Set(['to', 'a', 'an', 'the']);
 
-  // Gemener, utan skiljetecken sist och utan inledande "to", "a", "an" eller "the"
+  // Gemener, enhetliga apostrofer, utan skiljetecken sist och utan inledande "to", "a", "an" eller "the"
   function normalize(text) {
-    const words = text.trim().toLowerCase().replace(/[.!?,;]+$/, '').split(/\s+/);
+    // Snygga apostrofer (’ från telefoner) räknas som vanliga '
+    const words = text.trim().toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?,;]+$/, '').split(/\s+/);
     if (words.length > 1 && LEADING_WORDS.has(words[0])) words.shift();
     return words.join(' ');
   }
@@ -934,18 +935,67 @@
     return [...new Set(forms)];
   }
 
+  // ---------- Sammandragningar ----------
+  // "I'll" och "I will" ska räknas som samma sak. Båda sidor skrivs ut i full
+  // form innan de jämförs. Sammandragningar som kan betyda flera saker ger flera
+  // möjliga former ("he's" = "he is" eller "he has", "I'd" = "I would" eller
+  // "I had"). Ägande-'s ("John's") och slang som "gonna" ingår inte.
+  const CONTRACTIONS = new Map();
+  const addContraction = (short, ...full) => CONTRACTIONS.set(short, full);
+
+  addContraction("i'm", 'i am');
+  for (const w of ['you', 'we', 'they']) addContraction(`${w}'re`, `${w} are`);
+  for (const w of ['he', 'she', 'it', 'that', 'there', 'here', 'what', 'who', 'where', 'how', 'when', 'why']) {
+    addContraction(`${w}'s`, `${w} is`, `${w} has`);
+  }
+  for (const w of ['i', 'you', 'we', 'they', 'could', 'would', 'should', 'might', 'must']) {
+    addContraction(`${w}'ve`, `${w} have`);
+  }
+  for (const w of ['i', 'you', 'he', 'she', 'it', 'we', 'they', 'that', 'there']) {
+    addContraction(`${w}'ll`, `${w} will`);
+  }
+  for (const w of ['i', 'you', 'he', 'she', 'it', 'we', 'they']) {
+    addContraction(`${w}'d`, `${w} would`, `${w} had`);
+  }
+  for (const [short, base] of Object.entries({
+    "isn't": 'is', "aren't": 'are', "wasn't": 'was', "weren't": 'were',
+    "hasn't": 'has', "haven't": 'have', "hadn't": 'had',
+    "doesn't": 'does', "don't": 'do', "didn't": 'did',
+    "wouldn't": 'would', "shouldn't": 'should', "couldn't": 'could',
+    "mustn't": 'must', "mightn't": 'might', "needn't": 'need', "shan't": 'shall'
+  })) addContraction(short, `${base} not`);
+  addContraction("won't", 'will not');
+  addContraction("can't", 'can not');
+  addContraction('cannot', 'can not');
+  addContraction("let's", 'let us');
+
+  // Originaltexten och alla möjliga fullständiga former av en (redan normaliserad) text
+  function expandContractions(text) {
+    let results = [[]];
+    for (const token of text.split(' ')) {
+      const [, word, tail] = token.match(/^(.*?)([.,;:!?]*)$/);
+      const options = (CONTRACTIONS.get(word) ?? [word]).map(option => option + tail);
+      results = results.flatMap(parts => options.map(option => [...parts, option]));
+    }
+    // Originaltexten ingår också, så att en glömd apostrof ("dont") räknas som ett stavfel
+    return [...new Set([text, ...results.map(parts => parts.join(' '))])];
+  }
+
   // Poäng: 1 = rätt, 0.5 = nästan rätt (stavfel), 0 = fel
   function gradeTyped(typed, word) {
-    const typedNorm = normalize(typed);
+    const typedForms = expandContractions(normalize(typed));
     let best = null;
 
     for (const form of acceptedForms(word)) {
-      const formNorm = normalize(form);
-      const distance = editDistance(typedNorm, formNorm);
+      for (const formNorm of expandContractions(normalize(form))) {
+        for (const typedNorm of typedForms) {
+          const distance = editDistance(typedNorm, formNorm);
 
-      if (distance === 0) return { points: 1, match: form };
-      if (distance <= allowedTypos(formNorm.length) && (!best || distance < best.distance)) {
-        best = { distance, match: form };
+          if (distance === 0) return { points: 1, match: form };
+          if (distance <= allowedTypos(formNorm.length) && (!best || distance < best.distance)) {
+            best = { distance, match: form };
+          }
+        }
       }
     }
     return { points: best ? 0.5 : 0, match: best?.match };
