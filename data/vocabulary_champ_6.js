@@ -499,11 +499,11 @@ export const vocabulary = [
     examples: [{ swedish: "De firade med traditionell musik.", english: "They celebrated with traditional music." }]
   },
   {
-    id: "en-landsbygd",
+    id: "landsbygd",
     category: "Chapter 6a: Colourful India",
-    swedish: { main: "en landsbygd", alternatives: ["landsbygden"] },
-    english: { main: "the countryside", alternatives: ["rural areas"] },
-    multipleChoice: ["the city", "the capital", "the coast", "the desert", "the centre"],
+    swedish: { main: "landsbygd", alternatives: ["landsbygden"] },
+    english: { main: "countryside", alternatives: ["country", "rural area"] },
+    multipleChoice: ["village", "capital", "coast", "desert", "centre"],
     examples: [{ swedish: "Många människor bor på landsbygden.", english: "Many people live in the countryside." }]
   },
   {
