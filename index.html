@@ -511,14 +511,14 @@
 
   // Största möjliga ökning av stabiliteten vid rätt svar. Skrivet svar är
   // starkare bevis för bestående kunskap än ett gissningsbart val.
-  const GAIN = { recognition: 1.6, recall: 2.0, production: 2.5 };
-  const ALMOST_GAIN = 1.2;     // "nästan rätt" (stavfel) ger bara en liten ökning
+  const GAIN = { recognition: 2.0, recall: 3.0, production: 4.0 };
+  const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
   // kan ökningen inte räknas relativt tidigare minne. I stället får ordet en
   // startstabilitet som beror på hur starkt beviset var.
-  const FIRST_STABILITY = { recognition: 1.5, recall: 2, production: 3 };
-  const FIRST_ALMOST = 1.2;
+  const FIRST_STABILITY = { recognition: 3.0, recall: 6.0, production: 9.0 };
+  const FIRST_ALMOST = 3.0;
 
   // Urval av ord till en övningsomgång: ett viktat slumpurval där ord som bör
   // repeteras (se RECALL_HIGH) väger mycket tungt, nya ord lite och ord som kan
@@ -530,7 +530,7 @@
 
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
   // stabiliteten når så här många dagar (skala: logaritmisk).
-  const MASTERY_TARGET_DAYS = 30;
+  const MASTERY_TARGET_DAYS = 60;
 
   // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av ordens behärskning, 0–1)
