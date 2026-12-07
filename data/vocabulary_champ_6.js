@@ -1386,7 +1386,7 @@ export const vocabulary = [
     id: "en-brollopsdag",
     category: "Chapter 8a: The surprise",
     swedish: { main: "en bröllopsdag", alternatives: [] },
-    english: { main: "a wedding anniversary", alternatives: [] },
+    english: { main: "a wedding anniversary", alternatives: ["a wedding day"] },
     multipleChoice: ["a birthday", "a wedding ceremony", "a honeymoon", "a wedding invitation", "a family reunion"],
     examples: [{ swedish: "De firade sin bröllopsdag.", english: "They celebrated their wedding anniversary." }]
   },
@@ -1501,5 +1501,302 @@ export const vocabulary = [
     english: { main: "by now", alternatives: ["at this point"] },
     multipleChoice: ["later on", "right away", "in the past", "next time", "once again"],
     examples: [{ swedish: "Vid det här laget borde han vara hemma.", english: "He should be home by now." }]
+  },
+  // Chapter 8b: Enjoy your meal!
+  {
+    id: "jag-ar-sugen-pa",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "jag är sugen på", alternatives: ["intresserad av"] },
+    english: { main: "I'm keen on", alternatives: ["I'm interested in", "I'm fond of", "I fancy"] },
+    multipleChoice: ["I'm afraid of", "I'm tired of", "I'm worried about", "I'm angry with", "I'm surprised by"],
+    examples: [{ swedish: "Jag är sugen på att prova något nytt.", english: "I'm keen on trying something new." }]
+  },
+  {
+    id: "att-aka-utomlands",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att åka utomlands", alternatives: ["att resa utomlands"] },
+    english: { main: "to go abroad", alternatives: ["to travel abroad"] },
+    multipleChoice: ["to stay at home", "to come back", "to move house", "to go shopping", "to travel locally"],
+    examples: [{ swedish: "Vi vill åka utomlands i sommar.", english: "We want to go abroad this summer." }]
+  },
+  {
+    id: "en-resa",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en resa", alternatives: ["en tur", "en utflykt"] },
+    english: { main: "a trip", alternatives: ["a journey", "an excursion"] },
+    multipleChoice: ["a meal", "a country", "a ticket", "a hotel", "a passport"],
+    examples: [{ swedish: "Vi gjorde en resa till Frankrike.", english: "We took a trip to France." }]
+  },
+  {
+    id: "ett-far",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "ett får", alternatives: [] },
+    english: { main: "a sheep", alternatives: [] },
+    multipleChoice: ["a goat", "a horse", "a cow", "a pig", "a rabbit"],
+    examples: [{ swedish: "Vi såg ett får på gården.", english: "We saw a sheep on the farm." }]
+  },
+  {
+    id: "en-mage",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en mage", alternatives: ["buken"] },
+    english: { main: "a stomach", alternatives: ["a belly"] },
+    multipleChoice: ["a liver", "a heart", "a throat", "a shoulder", "a knee"],
+    examples: [{ swedish: "Jag har ont i magen.", english: "I have a stomach ache." }]
+  },
+  {
+    id: "att-stoppa-i",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att stoppa i", alternatives: ["att proppa i", "att fylla"] },
+    english: { main: "to stuff", alternatives: ["to fill", "to cram"] },
+    multipleChoice: ["to empty", "to clean", "to cut", "to wash", "to remove"],
+    examples: [{ swedish: "Han började stoppa i sig mat.", english: "He started stuffing himself with food." }]
+  },
+  {
+    id: "en-lever",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en lever", alternatives: [] },
+    english: { main: "a liver", alternatives: [] },
+    multipleChoice: ["a stomach", "a heart", "a kidney", "a lung", "a brain"],
+    examples: [{ swedish: "Levern är ett viktigt organ.", english: "The liver is an important organ." }]
+  },
+  {
+    id: "ett-hjarta",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "ett hjärta", alternatives: [] },
+    english: { main: "a heart", alternatives: [] },
+    multipleChoice: ["a liver", "a stomach", "a lung", "a kidney", "a brain"],
+    examples: [{ swedish: "Hjärtat pumpar blod genom kroppen.", english: "The heart pumps blood through the body." }]
+  },
+  {
+    id: "sann",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "sann", alternatives: ["riktig", "verklig"] },
+    english: { main: "true", alternatives: ["real", "genuine"] },
+    multipleChoice: ["false", "strange", "wrong", "boring", "impossible"],
+    examples: [{ swedish: "Är det verkligen sant?", english: "Is that really true?" }]
+  },
+  {
+    id: "frankrike",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "Frankrike", alternatives: [] },
+    english: { main: "France", alternatives: [] },
+    multipleChoice: ["Spain", "Germany", "Italy", "China", "Japan"],
+    examples: [{ swedish: "Frankrike är känt för sin mat.", english: "France is famous for its food." }]
+  },
+  {
+    id: "smor",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "smör", alternatives: [] },
+    english: { main: "butter", alternatives: [] },
+    multipleChoice: ["cheese", "cream", "milk", "yoghurt", "oil"],
+    examples: [{ swedish: "Jag vill ha smör på mitt bröd.", english: "I want butter on my bread." }]
+  },
+  {
+    id: "en-skoldpadda",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en sköldpadda", alternatives: [] },
+    english: { main: "a turtle", alternatives: ["a tortoise"] },
+    multipleChoice: ["a crocodile", "a snake", "a frog", "a lizard", "a worm"],
+    examples: [{ swedish: "Sköldpaddan rör sig långsamt.", english: "The turtle moves slowly." }]
+  },
+  {
+    id: "mexikansk",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "mexikansk", alternatives: [] },
+    english: { main: "Mexican", alternatives: [] },
+    multipleChoice: ["Japanese", "Chinese", "French", "Italian", "Spanish"],
+    examples: [{ swedish: "Vi åt mexikansk mat till middag.", english: "We ate Mexican food for dinner." }]
+  },
+  {
+    id: "en-grashoppa",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en gräshoppa", alternatives: [] },
+    english: { main: "a grasshopper", alternatives: [] },
+    multipleChoice: ["a butterfly", "a spider", "a worm", "a beetle", "a fly"],
+    examples: [{ swedish: "En gräshoppa hoppade över gräset.", english: "A grasshopper jumped across the grass." }]
+  },
+  {
+    id: "att-gilla",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att gilla", alternatives: ["att tycka om"] },
+    english: { main: "to fancy", alternatives: ["to like"] },
+    multipleChoice: ["to hate", "to avoid", "to forget", "to refuse", "to dislike"],
+    examples: [{ swedish: "Jag gillar inte tanken på att äta insekter.", english: "I don't fancy the idea of eating insects." }]
+  },
+  {
+    id: "kina",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "Kina", alternatives: [] },
+    english: { main: "China", alternatives: [] },
+    multipleChoice: ["Japan", "France", "Mexico", "India", "Germany"],
+    examples: [{ swedish: "Hon kommer från Kina.", english: "She comes from China." }]
+  },
+  {
+    id: "dalig",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "dålig", alternatives: ["usel"] },
+    english: { main: "bad", alternatives: ["poor", "terrible"] },
+    multipleChoice: ["good", "excellent", "useful", "delicious", "wonderful"],
+    examples: [{ swedish: "Det var en dålig idé.", english: "It was a bad idea." }]
+  },
+  {
+    id: "en-krokodil",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en krokodil", alternatives: [] },
+    english: { main: "a crocodile", alternatives: ["an alligator"] },
+    multipleChoice: ["a turtle", "a snake", "a lizard", "a grasshopper", "a frog"],
+    examples: [{ swedish: "En krokodil lever ofta i vatten.", english: "A crocodile often lives in water." }]
+  },
+  {
+    id: "jag-ska",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "jag ska", alternatives: ["jag tänker"] },
+    english: { main: "I'm going to", alternatives: ["I will", "I plan to"] },
+    multipleChoice: ["I have been", "I used to", "I would like", "I must have", "I don't want to"],
+    examples: [{ swedish: "Jag ska laga middag ikväll.", english: "I'm going to cook dinner tonight." }]
+  },
+  {
+    id: "allvarlig",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "allvarlig", alternatives: ["seriös"] },
+    english: { main: "serious", alternatives: ["grave", "solemn"] },
+    multipleChoice: ["funny", "careless", "silly", "relaxed", "cheerful"],
+    examples: [{ swedish: "Är du allvarlig?", english: "Are you serious?" }]
+  },
+  {
+    id: "anvandbar",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "användbar", alternatives: ["praktisk", "nyttig"] },
+    english: { main: "useful", alternatives: ["handy", "helpful"] },
+    multipleChoice: ["useless", "dangerous", "expensive", "broken", "unusual"],
+    examples: [{ swedish: "Den här kniven är väldigt användbar.", english: "This knife is very useful." }]
+  },
+  {
+    id: "en-mask",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en mask", alternatives: [] },
+    english: { main: "a worm", alternatives: ["a mask"] },
+    multipleChoice: ["a grub", "a grasshopper", "a turtle", "a crocodile", "a butterfly"],
+    examples: [{ swedish: "En mask levde i jorden.", english: "A worm lived in the soil." }]
+  },
+  {
+    id: "en-larv",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en larv", alternatives: [] },
+    english: { main: "a grub", alternatives: ["a larva"] },
+    multipleChoice: ["a worm", "a butterfly", "a grasshopper", "a spider", "a turtle"],
+    examples: [{ swedish: "En larv låg under stenen.", english: "A grub was lying under the stone." }]
+  },
+  {
+    id: "en-insekt",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en insekt", alternatives: ["en småkryp"] },
+    english: { main: "a bug", alternatives: ["an insect"] },
+    multipleChoice: ["a mammal", "a bird", "a fish", "a reptile", "an amphibian"],
+    examples: [{ swedish: "Det satt en insekt på fönstret.", english: "There was a bug on the window." }]
+  },
+  {
+    id: "saker",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "saker", alternatives: ["prylar", "grejer"] },
+    english: { main: "stuff", alternatives: ["things", "belongings"] },
+    multipleChoice: ["people", "animals", "places", "ideas", "feelings"],
+    examples: [{ swedish: "Jag har många saker i min väska.", english: "I have a lot of stuff in my bag." }]
+  },
+  {
+    id: "inte-undra-pa",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "inte undra på", alternatives: ["det är inte konstigt"] },
+    english: { main: "no wonder", alternatives: ["it's no surprise"] },
+    multipleChoice: ["what a pity", "never mind", "by mistake", "in any case", "for example"],
+    examples: [{ swedish: "Inte undra på att du är trött.", english: "No wonder you're tired." }]
+  },
+  {
+    id: "giftig",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "giftig", alternatives: ["toxisk"] },
+    english: { main: "poisonous", alternatives: ["toxic"] },
+    multipleChoice: ["harmless", "healthy", "safe", "delicious", "fresh"],
+    examples: [{ swedish: "Den här svampen är giftig.", english: "This mushroom is poisonous." }]
+  },
+  {
+    id: "japansk",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "japansk", alternatives: [] },
+    english: { main: "Japanese", alternatives: [] },
+    multipleChoice: ["Chinese", "Mexican", "French", "Italian", "German"],
+    examples: [{ swedish: "Vi åt japansk mat igår.", english: "We ate Japanese food yesterday." }]
+  },
+  {
+    id: "en-enda",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en enda", alternatives: ["bara en"] },
+    english: { main: "a single", alternatives: ["just one", "only one"] },
+    multipleChoice: ["several", "many", "a few", "a couple of", "a lot of"],
+    examples: [{ swedish: "Jag åt inte en enda gräshoppa.", english: "I didn't eat a single grasshopper." }]
+  },
+  {
+    id: "ett-gift",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "ett gift", alternatives: ["ett dödligt ämne"] },
+    english: { main: "poison", alternatives: ["a toxin"] },
+    multipleChoice: ["a medicine", "a vitamin", "a nutrient", "a flavour", "a spice"],
+    examples: [{ swedish: "Giftet kan vara mycket farligt.", english: "The poison can be very dangerous." }]
+  },
+  {
+    id: "hur-man-tillagar-den",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "hur man tillagar den", alternatives: ["hur man gör i ordning den"] },
+    english: { main: "how to prepare it", alternatives: ["how to cook it"] },
+    multipleChoice: ["where to buy it", "when to eat it", "how to serve it", "what it tastes like", "how to store it"],
+    examples: [{ swedish: "Jag vet inte hur man tillagar den.", english: "I don't know how to prepare it." }]
+  },
+  {
+    id: "en-kock",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en kock", alternatives: [] },
+    english: { main: "a chef", alternatives: ["a cook"] },
+    multipleChoice: ["a waiter", "a farmer", "a baker", "a customer", "a butcher"],
+    examples: [{ swedish: "Kocken lagade en fantastisk middag.", english: "The chef prepared a fantastic dinner." }]
+  },
+  {
+    id: "att-behova",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att behöva", alternatives: ["att vara tvungen att"] },
+    english: { main: "to have to", alternatives: ["to need to", "must"] },
+    multipleChoice: ["to be allowed to", "to want to", "to prefer to", "to refuse to", "to decide to"],
+    examples: [{ swedish: "Jag måste laga mat idag.", english: "I have to cook today." }]
+  },
+  {
+    id: "en-licens",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en licens", alternatives: ["ett tillstånd"] },
+    english: { main: "a licence", alternatives: ["a license", "a permit"] },
+    multipleChoice: ["a recipe", "a menu", "a ticket", "a passport", "a receipt"],
+    examples: [{ swedish: "Han behöver en licens för att få arbeta där.", english: "He needs a licence to work there." }]
+  },
+  {
+    id: "att-testa",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att testa", alternatives: ["att prova", "att pröva"] },
+    english: { main: "to try out", alternatives: ["to test", "to give it a try"] },
+    multipleChoice: ["to avoid", "to refuse", "to forget", "to break", "to explain"],
+    examples: [{ swedish: "Jag vill testa den nya maträtten.", english: "I want to try out the new dish." }]
+  },
+  {
+    id: "en-huvudratt",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "en huvudrätt", alternatives: ["en varmrätt"] },
+    english: { main: "a main course", alternatives: ["a main dish"] },
+    multipleChoice: ["a starter", "a dessert", "a snack", "a side dish", "a drink"],
+    examples: [{ swedish: "Vad vill du ha till huvudrätt?", english: "What would you like for your main course?" }]
+  },
+  {
+    id: "att-koka",
+    category: "Chapter 8b: Enjoy your meal!",
+    swedish: { main: "att koka", alternatives: ["att sjuda"] },
+    english: { main: "to boil", alternatives: ["to cook in boiling water"] },
+    multipleChoice: ["to fry", "to grill", "to bake", "to roast", "to freeze"],
+    examples: [{ swedish: "Du måste koka potatisen i tjugo minuter.", english: "You have to boil the potatoes for twenty minutes." }]
   }
 ];
