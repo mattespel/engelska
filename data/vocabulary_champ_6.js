@@ -1,8 +1,8 @@
 export const vocabulary = [
-  // Chapter 5a: Harvey
+  // 5a - Harvey
   {
     id: "att-komma-pa",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att komma på", alternatives: ["att hitta på"] },
     english: { main: "to come up with", alternatives: ["to think of"] },
     multipleChoice: ["to give up on", "to run out of", "to put up with", "to look forward to", "to get away with"],
@@ -10,7 +10,7 @@ export const vocabulary = [
   },
   {
     id: "att-ha-nagot-pa-gang",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att ha något på gång", alternatives: ["att ha något i görningen"] },
     english: { main: "to be up to something", alternatives: ["to be plotting something"] },
     multipleChoice: ["to be tired of something", "to be afraid of something", "to be looking for something", "to be good at something", "to be proud of something"],
@@ -18,7 +18,7 @@ export const vocabulary = [
   },
   {
     id: "vill-du-hanga-med",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "Vill du hänga med?", alternatives: ["Vill du följa med?"] },
     english: { main: "Wanna come?", alternatives: ["Do you want to come?"] },
     multipleChoice: ["Wanna leave?", "Can you help?", "Where are you going?", "Are you hungry?", "Did you see that?"],
@@ -26,7 +26,7 @@ export const vocabulary = [
   },
   {
     id: "en-vekling",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "en vekling", alternatives: ["en mes"] },
     english: { main: "a sissy", alternatives: ["a wimp", "a weakling"] },
     multipleChoice: ["a hero", "a bully", "a joker", "a stranger", "a champion"],
@@ -34,7 +34,7 @@ export const vocabulary = [
   },
   {
     id: "i-veckor",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "i veckor", alternatives: ["i flera veckor"] },
     english: { main: "for weeks", alternatives: ["for several weeks"] },
     multipleChoice: ["for years", "for hours", "for days", "for minutes", "for months"],
@@ -42,7 +42,7 @@ export const vocabulary = [
   },
   {
     id: "en-liten-sten",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "en liten sten", alternatives: ["en småsten"] },
     english: { main: "a pebble", alternatives: ["a small stone"] },
     multipleChoice: ["a boulder", "a feather", "a shell", "a coin", "a stick"],
@@ -50,7 +50,7 @@ export const vocabulary = [
   },
   {
     id: "att-tomma",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att tömma", alternatives: ["att tömma ut"] },
     english: { main: "to empty", alternatives: [] },
     multipleChoice: ["to fill", "to break", "to carry", "to open", "to hide"],
@@ -58,7 +58,7 @@ export const vocabulary = [
   },
   {
     id: "ett-flin",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "ett flin", alternatives: [] },
     english: { main: "a grin", alternatives: ["a broad smile"] },
     multipleChoice: ["a frown", "a scream", "a whisper", "a sigh", "a wink"],
@@ -66,7 +66,7 @@ export const vocabulary = [
   },
   {
     id: "solglasogon",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "solglasögon", alternatives: [] },
     english: { main: "sunglasses", alternatives: ["shades"] },
     multipleChoice: ["gloves", "boots", "earrings", "pajamas", "trousers"],
@@ -74,7 +74,7 @@ export const vocabulary = [
   },
   {
     id: "gick-sonder",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "gick sönder", alternatives: [] },
     english: { main: "broke", alternatives: [] },
     multipleChoice: ["fell", "melted", "stuck", "vanished", "bounced"],
@@ -82,7 +82,7 @@ export const vocabulary = [
   },
   {
     id: "som",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "som", alternatives: ["vilken", "vilket"] },
     english: { main: "which", alternatives: ["that"] },
     multipleChoice: ["whose", "where", "while", "whether", "whom"],
@@ -90,7 +90,7 @@ export const vocabulary = [
   },
   {
     id: "skon",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "skön", alternatives: ["härlig"] },
     english: { main: "nice", alternatives: ["pleasant", "lovely"] },
     multipleChoice: ["rough", "empty", "sharp", "gloomy", "heavy"],
@@ -98,7 +98,7 @@ export const vocabulary = [
   },
   {
     id: "en-sak",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "en sak", alternatives: ["ett föremål"] },
     english: { main: "an object", alternatives: ["an item", "a thing"] },
     multipleChoice: ["an animal", "a person", "a feeling", "an idea", "a place"],
@@ -106,7 +106,7 @@ export const vocabulary = [
   },
   {
     id: "ett-harband",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "ett hårband", alternatives: [] },
     english: { main: "a hairband", alternatives: [] },
     multipleChoice: ["a belt", "a ribbon", "a glove", "a necklace", "a hat"],
@@ -114,7 +114,7 @@ export const vocabulary = [
   },
   {
     id: "en-prick",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "en prick", alternatives: ["en punkt"] },
     english: { main: "a dot", alternatives: ["a spot"] },
     multipleChoice: ["a line", "a circle", "a corner", "a crack", "a stripe"],
@@ -122,7 +122,7 @@ export const vocabulary = [
   },
   {
     id: "se-sa-sot-jag-ar",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "Se så söt jag är!", alternatives: ["Titta på söta mig!"] },
     english: { main: "Look at pretty me!", alternatives: ["Look how cute I am!"] },
     multipleChoice: ["Look at brave me!", "Listen to clever me!", "Help poor me!", "Wait for tired me!", "Follow quick me!"],
@@ -130,7 +130,7 @@ export const vocabulary = [
   },
   {
     id: "att-glittra",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att glittra", alternatives: ["att glimma"] },
     english: { main: "to glitter", alternatives: ["to sparkle", "to shimmer"] },
     multipleChoice: ["to rattle", "to melt", "to fade", "to bounce", "to rust"],
@@ -138,7 +138,7 @@ export const vocabulary = [
   },
   {
     id: "ett-armband",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "ett armband", alternatives: [] },
     english: { main: "a bracelet", alternatives: [] },
     multipleChoice: ["a ring", "a necklace", "a watch", "an earring", "a belt"],
@@ -146,7 +146,7 @@ export const vocabulary = [
   },
   {
     id: "ingen",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "ingen", alternatives: [] },
     english: { main: "no one", alternatives: ["nobody"] },
     multipleChoice: ["everyone", "someone", "anyone", "each other", "somewhere"],
@@ -154,7 +154,7 @@ export const vocabulary = [
   },
   {
     id: "att-ropa-pa",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att ropa på", alternatives: ["att kalla på"] },
     english: { main: "to call", alternatives: ["to call out to", "to shout for"] },
     multipleChoice: ["to hide from", "to wave at", "to listen to", "to run from", "to look for"],
@@ -162,7 +162,7 @@ export const vocabulary = [
   },
   {
     id: "att-gissa",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att gissa", alternatives: ["att anta"] },
     english: { main: "to guess", alternatives: ["to suppose", "to assume"] },
     multipleChoice: ["to forget", "to promise", "to refuse", "to prove", "to remember"],
@@ -170,7 +170,7 @@ export const vocabulary = [
   },
   {
     id: "att-driva-med",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att driva med", alternatives: ["att håna", "att reta"] },
     english: { main: "to make fun of", alternatives: ["to mock", "to tease"] },
     multipleChoice: ["to look up to", "to stand up for", "to fall in love with", "to get along with", "to take care of"],
@@ -178,7 +178,7 @@ export const vocabulary = [
   },
   {
     id: "en-skugga",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "en skugga", alternatives: [] },
     english: { main: "a shadow", alternatives: [] },
     multipleChoice: ["a reflection", "a spark", "a puddle", "a footprint", "a curtain"],
@@ -186,7 +186,7 @@ export const vocabulary = [
   },
   {
     id: "att-ga-fram-till",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att gå fram till", alternatives: [] },
     english: { main: "to walk up to", alternatives: ["to approach", "to go up to"] },
     multipleChoice: ["to walk away from", "to run out of", "to climb over", "to wait for", "to follow behind"],
@@ -194,7 +194,7 @@ export const vocabulary = [
   },
   {
     id: "i-armen",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "tog honom i armen", alternatives: [] },
     english: { main: "took him by the arm", alternatives: ["grabbed him by the arm"] },
     multipleChoice: ["with the arm", "on the arm", "for the arm", "from the arm", "through the arm"],
@@ -202,7 +202,7 @@ export const vocabulary = [
   },
   {
     id: "att-dra",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "att dra", alternatives: [] },
     english: { main: "to pull", alternatives: ["to drag", "to tug"] },
     multipleChoice: ["to push", "to throw", "to drop", "to lift", "to kick"],
@@ -210,7 +210,7 @@ export const vocabulary = [
   },
   {
     id: "upp-pa",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "upp på", alternatives: ["på"] },
     english: { main: "onto", alternatives: [] },
     multipleChoice: ["off", "under", "beside", "through", "behind"],
@@ -218,7 +218,7 @@ export const vocabulary = [
   },
   {
     id: "stod",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "stod", alternatives: [] },
     english: { main: "stood", alternatives: [] },
     multipleChoice: ["sat", "lay", "fell", "ran", "knelt"],
@@ -226,7 +226,7 @@ export const vocabulary = [
   },
   {
     id: "nu-gallde-det",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "Nu gällde det!", alternatives: ["Nu var det dags!"] },
     english: { main: "This was it!", alternatives: ["This was the moment!"] },
     multipleChoice: ["This was nothing!", "This was a mistake!", "This was too easy!", "This was a joke!", "This was the end!"],
@@ -234,7 +234,7 @@ export const vocabulary = [
   },
   {
     id: "lart-mig",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "lärt mig", alternatives: [] },
     english: { main: "learnt", alternatives: ["learned"] },
     multipleChoice: ["taught", "forgot", "lost", "found", "missed"],
@@ -242,7 +242,7 @@ export const vocabulary = [
   },
   {
     id: "forsta-hjalpen",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "första hjälpen", alternatives: [] },
     english: { main: "first aid", alternatives: [] },
     multipleChoice: ["first prize", "first class", "first thing", "first place", "first floor"],
@@ -250,7 +250,7 @@ export const vocabulary = [
   },
   {
     id: "mig-sjalv",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "mig själv", alternatives: [] },
     english: { main: "myself", alternatives: [] },
     multipleChoice: ["yourself", "himself", "herself", "ourselves", "themselves"],
@@ -258,7 +258,7 @@ export const vocabulary = [
   },
   {
     id: "bojde",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "böjde", alternatives: ["böjde sig"] },
     english: { main: "bent", alternatives: [] },
     multipleChoice: ["pushed", "dropped", "shook", "lifted", "threw"],
@@ -266,7 +266,7 @@ export const vocabulary = [
   },
   {
     id: "bakat",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "bakåt", alternatives: [] },
     english: { main: "backwards", alternatives: ["backward"] },
     multipleChoice: ["forwards", "sideways", "upwards", "downwards", "inwards"],
@@ -274,16 +274,16 @@ export const vocabulary = [
   },
   {
     id: "mun-mot-mun-metoden",
-    category: "Chapter 5a: Harvey",
+    category: "5a - Harvey",
     swedish: { main: "mun-mot-mun-metoden", alternatives: ["konstgjord andning"] },
     english: { main: "the kiss of life", alternatives: ["mouth-to-mouth resuscitation"] },
     multipleChoice: ["the sign of life", "the kiss of death", "the gift of life", "the heart of life", "the end of life"],
     examples: [{ swedish: "Läkaren gav honom mun-mot-mun-metoden.", english: "The doctor gave him the kiss of life." }]
   },
-  // Chapter 5b: The kiss of life
+  // 5b - The kiss of life
   {
     id: "hur-man-ger",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "hur man ger", alternatives: [] },
     english: { main: "how to give", alternatives: [] },
     multipleChoice: ["how to take", "when to give", "where to go", "what to bring", "how to receive"],
@@ -291,7 +291,7 @@ export const vocabulary = [
   },
   {
     id: "att-sla-ett-nummer",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att slå ett nummer", alternatives: ["att ringa"] },
     english: { main: "to dial", alternatives: ["to call"] },
     multipleChoice: ["to answer", "to send", "to write", "to hear", "to speak"],
@@ -299,7 +299,7 @@ export const vocabulary = [
   },
   {
     id: "en-ambulans",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "en ambulans", alternatives: [] },
     english: { main: "an ambulance", alternatives: [] },
     multipleChoice: ["a hospital", "a doctor", "a pharmacy", "a helicopter", "a fire engine"],
@@ -307,7 +307,7 @@ export const vocabulary = [
   },
   {
     id: "lite",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "lite", alternatives: ["något", "en aning"] },
     english: { main: "slightly", alternatives: ["a little", "somewhat"] },
     multipleChoice: ["completely", "extremely", "suddenly", "carefully", "usually"],
@@ -315,7 +315,7 @@ export const vocabulary = [
   },
   {
     id: "medvetslos",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "medvetslös", alternatives: [] },
     english: { main: "unconscious", alternatives: ["unresponsive"] },
     multipleChoice: ["awake", "healthy", "confused", "frightened", "exhausted"],
@@ -323,7 +323,7 @@ export const vocabulary = [
   },
   {
     id: "att-kanna",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att känna", alternatives: ["att känna efter"] },
     english: { main: "to feel", alternatives: ["to sense"] },
     multipleChoice: ["to hear", "to see", "to touch", "to smell", "to taste"],
@@ -331,7 +331,7 @@ export const vocabulary = [
   },
   {
     id: "ett-andetag",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "ett andetag", alternatives: ["en inandning"] },
     english: { main: "a breath", alternatives: ["breathing"] },
     multipleChoice: ["a heartbeat", "a cough", "a movement", "a sound", "a whisper"],
@@ -339,7 +339,7 @@ export const vocabulary = [
   },
   {
     id: "en-nasborre",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "en näsborre", alternatives: [] },
     english: { main: "a nostril", alternatives: [] },
     multipleChoice: ["an eyelid", "an eyebrow", "a cheek", "a forehead", "a chin"],
@@ -347,7 +347,7 @@ export const vocabulary = [
   },
   {
     id: "tills",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "tills", alternatives: ["ända tills"] },
     english: { main: "until", alternatives: ["till"] },
     multipleChoice: ["before", "after", "during", "because", "although"],
@@ -355,7 +355,7 @@ export const vocabulary = [
   },
   {
     id: "en-brostkorg",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "bröstkorg", alternatives: [] },
     english: { main: "chest", alternatives: ["rib cage"] },
     multipleChoice: ["chunk", "shoulder", "back", "neck", "chin"],
@@ -363,7 +363,7 @@ export const vocabulary = [
   },
   {
     id: "att-sjunka",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att sjunka", alternatives: ["att falla"] },
     english: { main: "to sink", alternatives: ["to drop", "to fall"] },
     multipleChoice: ["to rise", "to grow", "to stretch", "to lift", "to move"],
@@ -371,7 +371,7 @@ export const vocabulary = [
   },
   {
     id: "av-sig-sjalv",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "av sig själv", alternatives: ["själv"] },
     english: { main: "by himself", alternatives: ["by herself", "by itself"] },
     multipleChoice: ["with someone else", "by accident", "without warning", "at the same time", "for himself"],
@@ -379,7 +379,7 @@ export const vocabulary = [
   },
   {
     id: "en-gang-till",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "en gång till", alternatives: ["om igen", "på nytt"] },
     english: { main: "once again", alternatives: ["all over again", "once more", "again"] },
     multipleChoice: ["for the first time", "right away", "at the same time", "from now on", "once and for all"],
@@ -387,7 +387,7 @@ export const vocabulary = [
   },
   {
     id: "en-frekvens",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "takt", alternatives: ["frekvens", "hastighet"] },
     english: { main: "rate", alternatives: ["frequency", "speed", "pace"] },
     multipleChoice: ["distance", "direction", "weight", "temperature", "level"],
@@ -395,7 +395,7 @@ export const vocabulary = [
   },
   {
     id: "att-fortsatta",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att fortsätta", alternatives: ["att hålla på"] },
     english: { main: "to keep on", alternatives: ["to continue", "to carry on"] },
     multipleChoice: ["to give up", "to slow down", "to turn around", "to fall behind", "to wake up"],
@@ -403,7 +403,7 @@ export const vocabulary = [
   },
   {
     id: "kanske-blockerar",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "kanske blockerar", alternatives: ["kan blockera"] },
     english: { main: "may be blocking", alternatives: ["might be blocking"] },
     multipleChoice: ["must have blocked", "will be opening", "is already clear", "has been moving", "should be closing"],
@@ -411,7 +411,7 @@ export const vocabulary = [
   },
   {
     id: "att-fria",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att rensa", alternatives: ["att fria"] },
     english: { main: "to clear", alternatives: ["to unblock", "to rinse"] },
     multipleChoice: ["to block", "to close", "to cover", "to damage", "to tighten"],
@@ -419,16 +419,16 @@ export const vocabulary = [
   },
   {
     id: "att-gora",
-    category: "Chapter 5b: The kiss of life",
+    category: "5b - The kiss of life",
     swedish: { main: "att göra", alternatives: [] },
     english: { main: "to do", alternatives: [] },
     multipleChoice: ["to say", "to go", "to leave", "to call", "to begin"],
     examples: [{ swedish: "Hon visste inte vad hon skulle göra.", english: "She didn't know what to do." }]
   },
-  // Chapter 6a: Colourful India
+  // 6a - Colourful India
   {
     id: "farggrann",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "färggrann", alternatives: ["färgglad"] },
     english: { main: "colourful", alternatives: ["colorful", "vibrant"] },
     multipleChoice: ["colourless", "dark", "ordinary", "boring", "pale"],
@@ -436,7 +436,7 @@ export const vocabulary = [
   },
   {
     id: "valdigt",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "väldig", alternatives: ["enorm", "jättestor"] },
     english: { main: "huge", alternatives: ["enormous", "immense", "massive"] },
     multipleChoice: ["tiny", "narrow", "ordinary", "shallow", "weak"],
@@ -444,7 +444,7 @@ export const vocabulary = [
   },
   {
     id: "typiskt",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "typiskt", alternatives: ["vanligtvis"] },
     english: { main: "typically", alternatives: ["usually", "generally"] },
     multipleChoice: ["rarely", "suddenly", "never", "accidentally", "quietly"],
@@ -452,7 +452,7 @@ export const vocabulary = [
   },
   {
     id: "olika",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "olika", alternatives: ["skilda", "varierande"] },
     english: { main: "various", alternatives: ["different", "several", "diverse"] },
     multipleChoice: ["identical", "same", "single", "similar", "equal"],
@@ -460,7 +460,7 @@ export const vocabulary = [
   },
   {
     id: "ett-klimat",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "klimat", alternatives: [] },
     english: { main: "climate", alternatives: [] },
     multipleChoice: ["landscape", "season", "temperature", "country", "weather"],
@@ -468,7 +468,7 @@ export const vocabulary = [
   },
   {
     id: "en-zon",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "en zon", alternatives: ["ett område"] },
     english: { main: "a zone", alternatives: ["an area", "a region"] },
     multipleChoice: ["a border", "a road", "a building", "a village", "a mountain"],
@@ -476,7 +476,7 @@ export const vocabulary = [
   },
   {
     id: "helig",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "helig", alternatives: ["sakral"] },
     english: { main: "sacred", alternatives: ["holy"] },
     multipleChoice: ["ordinary", "dangerous", "dirty", "modern", "empty"],
@@ -484,7 +484,7 @@ export const vocabulary = [
   },
   {
     id: "kryddad",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "kryddad", alternatives: ["smaksatt"] },
     english: { main: "spicy", alternatives: ["seasoned", "hot"] },
     multipleChoice: ["sweet", "bland", "cold", "fresh", "sour"],
@@ -492,7 +492,7 @@ export const vocabulary = [
   },
   {
     id: "traditionell",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "traditionell", alternatives: ["traditionsenlig"] },
     english: { main: "traditional", alternatives: ["conventional", "customary"] },
     multipleChoice: ["modern", "unusual", "recent", "temporary", "foreign"],
@@ -500,7 +500,7 @@ export const vocabulary = [
   },
   {
     id: "landsbygd",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "landsbygd", alternatives: ["landsbygden"] },
     english: { main: "countryside", alternatives: ["country", "rural area"] },
     multipleChoice: ["village", "capital", "coast", "desert", "centre"],
@@ -508,7 +508,7 @@ export const vocabulary = [
   },
   {
     id: "en-tredjedel",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "en tredjedel", alternatives: [] },
     english: { main: "a third", alternatives: ["one third"] },
     multipleChoice: ["a quarter", "a half", "a fifth", "a tenth", "a whole"],
@@ -516,7 +516,7 @@ export const vocabulary = [
   },
   {
     id: "att-tjana",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "att tjäna", alternatives: ["att förtjäna"] },
     english: { main: "to earn", alternatives: ["to make money"] },
     multipleChoice: ["to spend", "to borrow", "to lose", "to waste", "to lend"],
@@ -524,7 +524,7 @@ export const vocabulary = [
   },
   {
     id: "medan",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "medan", alternatives: ["samtidigt som"] },
     english: { main: "while", alternatives: ["whilst"] },
     multipleChoice: ["because", "although", "before", "after", "unless"],
@@ -532,7 +532,7 @@ export const vocabulary = [
   },
   {
     id: "fuktig",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "fuktig", alternatives: ["fuktig och varm"] },
     english: { main: "humid", alternatives: ["moist"] },
     multipleChoice: ["dry", "cold", "windy", "sunny", "freezing"],
@@ -540,7 +540,7 @@ export const vocabulary = [
   },
   {
     id: "kraftig",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "kraftig", alternatives: ["intensiv", "häftig"] },
     english: { main: "heavy", alternatives: ["intense", "strong"] },
     multipleChoice: ["light", "weak", "gentle", "mild", "slight"],
@@ -548,7 +548,7 @@ export const vocabulary = [
   },
   {
     id: "en-monsun",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "en monsun", alternatives: [] },
     english: { main: "a monsoon", alternatives: [] },
     multipleChoice: ["a drought", "a storm", "a snowstorm", "a breeze", "a heatwave"],
@@ -556,7 +556,7 @@ export const vocabulary = [
   },
   {
     id: "en-oversvamning",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "en översvämning", alternatives: ["en flodvåg"] },
     english: { main: "a flood", alternatives: ["flooding"] },
     multipleChoice: ["a drought", "a fire", "an earthquake", "a landslide", "a storm"],
@@ -564,7 +564,7 @@ export const vocabulary = [
   },
   {
     id: "ankomst",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "ankomst", alternatives: [] },
     english: { main: "arrival", alternatives: [] },
     multipleChoice: ["departure", "journey", "delay", "visit", "return"],
@@ -572,7 +572,7 @@ export const vocabulary = [
   },
   {
     id: "hinduer",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "hinduer", alternatives: ["anhängare av hinduismen"] },
     english: { main: "Hindus", alternatives: [] },
     multipleChoice: ["Buddhists", "Christians", "Muslims", "Jews", "Sikhs"],
@@ -580,7 +580,7 @@ export const vocabulary = [
   },
   {
     id: "att-inte-fa",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "får inte", alternatives: [] },
     english: { main: "mustn't", alternatives: ["must not"] },
     multipleChoice: ["must", "should", "can", "may", "might"],
@@ -588,7 +588,7 @@ export const vocabulary = [
   },
   {
     id: "att-skada",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "att skada", alternatives: ["att göra illa"] },
     english: { main: "to harm", alternatives: ["to hurt", "to injure"] },
     multipleChoice: ["to protect", "to help", "to heal", "to save", "to support"],
@@ -596,7 +596,7 @@ export const vocabulary = [
   },
   {
     id: "nagot-over-huvud-taget",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "något över huvud taget", alternatives: ["någon alls"] },
     english: { main: "anything at all", alternatives: ["anything whatsoever"] },
     multipleChoice: ["everything", "nothing", "something else", "everyone", "somewhere"],
@@ -604,7 +604,7 @@ export const vocabulary = [
   },
   {
     id: "ett-satt",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "ett sätt", alternatives: ["en metod"] },
     english: { main: "a way", alternatives: ["a method", "a manner"] },
     multipleChoice: ["a reason", "a place", "a result", "a problem", "a rule"],
@@ -612,7 +612,7 @@ export const vocabulary = [
   },
   {
     id: "ett-tempel",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "ett tempel", alternatives: ["en helgedom"] },
     english: { main: "a temple", alternatives: ["a shrine"] },
     multipleChoice: ["a palace", "a church", "a school", "a market", "a museum"],
@@ -620,7 +620,7 @@ export const vocabulary = [
   },
   {
     id: "att-behandla",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "att behandla", alternatives: ["att bemöta"] },
     english: { main: "to treat", alternatives: ["to deal with"] },
     multipleChoice: ["to ignore", "to avoid", "to refuse", "to forget", "to leave"],
@@ -628,7 +628,7 @@ export const vocabulary = [
   },
   {
     id: "vegetarian",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "vegetarian", alternatives: [] },
     english: { main: "vegetarian", alternatives: [] },
     multipleChoice: ["vegan", "farmer", "chef", "planter", "carnivore"],
@@ -636,7 +636,7 @@ export const vocabulary = [
   },
   {
     id: "varje",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "varje", alternatives: ["var och en"] },
     english: { main: "each", alternatives: ["every"] },
     multipleChoice: ["some", "many", "few", "none", "several"],
@@ -644,7 +644,7 @@ export const vocabulary = [
   },
   {
     id: "romantisk",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "romantisk", alternatives: ["kärleksfull"] },
     english: { main: "romantic", alternatives: [] },
     multipleChoice: ["practical", "boring", "serious", "ordinary", "unfriendly"],
@@ -652,7 +652,7 @@ export const vocabulary = [
   },
   {
     id: "brittiskt-styre",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "brittiskt styre", alternatives: [] },
     english: { main: "British rule", alternatives: [] },
     multipleChoice: ["British holiday", "British tradition", "British journey", "British festival", "British temple"],
@@ -660,7 +660,7 @@ export const vocabulary = [
   },
   {
     id: "sjalvstandig",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "självständig", alternatives: ["oberoende"] },
     english: { main: "independent", alternatives: ["autonomous", "free"] },
     multipleChoice: ["dependent", "controlled", "ruled", "connected", "similar"],
@@ -668,7 +668,7 @@ export const vocabulary = [
   },
   {
     id: "officiell",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "officiell", alternatives: ["formell"] },
     english: { main: "official", alternatives: ["formal", "authorised"] },
     multipleChoice: ["unofficial", "private", "secret", "personal", "informal"],
@@ -676,16 +676,16 @@ export const vocabulary = [
   },
   {
     id: "en-miljard",
-    category: "Chapter 6a: Colourful India",
+    category: "6a - Colourful India",
     swedish: { main: "en miljard", alternatives: [] },
     english: { main: "a billion", alternatives: [] },
     multipleChoice: ["a million", "a thousand", "a hundred", "a trillion", "a dozen"],
     examples: [{ swedish: "Landet har över en miljard invånare.", english: "The country has over a billion inhabitants." }]
   },
-  // Chapter 6b: The story of Lord Ganesh
+  // 6b - The story of Lord Ganesh
   {
     id: "en-herre",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en herre", alternatives: ["en lord"] },
     english: { main: "a lord", alternatives: ["a nobleman"] },
     multipleChoice: ["a god", "a soldier", "a guard", "a creature", "a king"],
@@ -693,7 +693,7 @@ export const vocabulary = [
   },
   {
     id: "en-gud",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en gud", alternatives: [] },
     english: { main: "a god", alternatives: [] },
     multipleChoice: ["a goddess", "a soldier", "a guard", "a creature", "a lord"],
@@ -701,7 +701,7 @@ export const vocabulary = [
   },
   {
     id: "en-elefant",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en elefant", alternatives: [] },
     english: { main: "an elephant", alternatives: [] },
     multipleChoice: ["a creature", "a soldier", "a goddess", "a guard", "a god"],
@@ -709,7 +709,7 @@ export const vocabulary = [
   },
   {
     id: "en-gudinna",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en gudinna", alternatives: [] },
     english: { main: "a goddess", alternatives: [] },
     multipleChoice: ["a god", "a lord", "a soldier", "a creature", "a guard"],
@@ -717,7 +717,7 @@ export const vocabulary = [
   },
   {
     id: "skulle",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "skulle", alternatives: ["hade tänkt att"] },
     english: { main: "was going to", alternatives: ["would"] },
     multipleChoice: ["was able to", "wanted to", "had to", "used to", "refused to"],
@@ -725,7 +725,7 @@ export const vocabulary = [
   },
   {
     id: "ett-bad",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "ett bad", alternatives: [] },
     english: { main: "a bath", alternatives: [] },
     multipleChoice: ["a journey", "a guard", "a creature", "a soldier", "a story"],
@@ -733,7 +733,7 @@ export const vocabulary = [
   },
   {
     id: "nagon",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "någon", alternatives: ["en person"] },
     english: { main: "someone", alternatives: ["somebody"] },
     multipleChoice: ["no one", "everyone", "something", "anywhere", "nothing"],
@@ -741,7 +741,7 @@ export const vocabulary = [
   },
   {
     id: "en-vakt",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en vakt", alternatives: ["en väktare"] },
     english: { main: "a guard", alternatives: ["a watchman"] },
     multipleChoice: ["a soldier", "a god", "a creature", "a lord", "a goddess"],
@@ -749,7 +749,7 @@ export const vocabulary = [
   },
   {
     id: "att-skapa",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att skapa", alternatives: ["att tillverka", "att frambringa"] },
     english: { main: "to create", alternatives: ["to make", "to form"] },
     multipleChoice: ["to destroy", "to obey", "to return", "to block", "to sprinkle"],
@@ -757,7 +757,7 @@ export const vocabulary = [
   },
   {
     id: "fran",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "från", alternatives: ["ur"] },
     english: { main: "from", alternatives: ["out of"] },
     multipleChoice: ["onto", "under", "beside", "through", "between"],
@@ -765,7 +765,7 @@ export const vocabulary = [
   },
   {
     id: "smuts",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "smuts", alternatives: [] },
     english: { main: "dirt", alternatives: ["soil"] },
     multipleChoice: ["dust", "water", "anger", "sorrow", "wisdom"],
@@ -773,7 +773,7 @@ export const vocabulary = [
   },
   {
     id: "ett-damm",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "damm", alternatives: [] },
     english: { main: "dust", alternatives: [] },
     multipleChoice: ["dirt", "water", "anger", "sorrow", "wisdom"],
@@ -781,7 +781,7 @@ export const vocabulary = [
   },
   {
     id: "att-stra",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att strö", alternatives: ["att sprinkla"] },
     english: { main: "to sprinkle", alternatives: ["to scatter"] },
     multipleChoice: ["to create", "to block", "to obey", "to return", "to cut off"],
@@ -789,7 +789,7 @@ export const vocabulary = [
   },
   {
     id: "en-resa",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en resa", alternatives: ["en färd"] },
     english: { main: "a journey", alternatives: ["a trip", "a voyage"] },
     multipleChoice: ["a bath", "a guard", "a creature", "a soldier", "a goddess"],
@@ -797,7 +797,7 @@ export const vocabulary = [
   },
   {
     id: "att-bli-overraskad",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "överraskad", alternatives: [] },
     english: { main: "surprised", alternatives: [] },
     multipleChoice: ["furious", "confused", "pleased", "angry", "sorrowful"],
@@ -805,7 +805,7 @@ export const vocabulary = [
   },
   {
     id: "att-hindra",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att hindra", alternatives: ["att stoppa", "att förhindra"] },
     english: { main: "to block", alternatives: ["to prevent", "to stop"] },
     multipleChoice: ["to allow", "to create", "to obey", "to return", "to reply"],
@@ -813,7 +813,7 @@ export const vocabulary = [
   },
   {
     id: "att-svara",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att svara", alternatives: ["att besvara"] },
     english: { main: "to reply", alternatives: ["to answer", "to respond"] },
     multipleChoice: ["to ask", "to obey", "to create", "to return", "to sprinkle"],
@@ -821,7 +821,7 @@ export const vocabulary = [
   },
   {
     id: "forbryllad",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "förvirrad", alternatives: ["förbryllad", "villrådig"] },
     english: { main: "confused", alternatives: ["puzzled", "bewildered"] },
     multipleChoice: ["furious", "pleased", "surprised", "sorrowful", "wise"],
@@ -829,7 +829,7 @@ export const vocabulary = [
   },
   {
     id: "rasande",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "rasande", alternatives: ["vansinnig", "ursinnig"] },
     english: { main: "furious", alternatives: ["enraged", "very angry"] },
     multipleChoice: ["confused", "pleased", "surprised", "sorrowful", "wise"],
@@ -837,7 +837,7 @@ export const vocabulary = [
   },
   {
     id: "att-lyda",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att lyda", alternatives: ["att åtlyda", "att följa"] },
     english: { main: "to obey", alternatives: ["to follow"] },
     multipleChoice: ["to disobey", "to block", "to create", "to reply", "to return"],
@@ -845,7 +845,7 @@ export const vocabulary = [
   },
   {
     id: "att-skara-av",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att skära av", alternatives: ["att hugga av"] },
     english: { main: "to cut off", alternatives: ["to chop off", "to sever"] },
     multipleChoice: ["to put on", "to bring", "to create", "to sprinkle", "to obey"],
@@ -853,7 +853,7 @@ export const vocabulary = [
   },
   {
     id: "att-atervanda",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att återvända", alternatives: ["att komma tillbaka"] },
     english: { main: "to return", alternatives: ["to come back", "to go back"] },
     multipleChoice: ["to leave", "to block", "to obey", "to create", "to reply"],
@@ -861,7 +861,7 @@ export const vocabulary = [
   },
   {
     id: "liggande",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "liggande", alternatives: ["som ligger"] },
     english: { main: "lying", alternatives: ["reclining"] },
     multipleChoice: ["standing", "sitting", "running", "walking", "kneeling"],
@@ -869,7 +869,7 @@ export const vocabulary = [
   },
   {
     id: "en-sorg",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "sorg", alternatives: ["ledsenhet"] },
     english: { main: "sorrow", alternatives: ["grief", "sadness"] },
     multipleChoice: ["anger", "wisdom", "dirt", "dust", "joy"],
@@ -877,7 +877,7 @@ export const vocabulary = [
   },
   {
     id: "en-ilska",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "ilska", alternatives: ["vrede"] },
     english: { main: "anger", alternatives: ["rage", "fury"] },
     multipleChoice: ["sorrow", "wisdom", "dust", "joy", "surprise"],
@@ -885,7 +885,7 @@ export const vocabulary = [
   },
   {
     id: "en-soldat",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en soldat", alternatives: ["en krigare"] },
     english: { main: "a soldier", alternatives: ["a warrior"] },
     multipleChoice: ["a guard", "a lord", "a god", "a creature", "a goddess"],
@@ -893,7 +893,7 @@ export const vocabulary = [
   },
   {
     id: "att-ta-med",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att ta med", alternatives: ["att föra med sig"] },
     english: { main: "to bring", alternatives: ["to take along"] },
     multipleChoice: ["to send", "to return", "to cut off", "to block", "to sprinkle"],
@@ -901,7 +901,7 @@ export const vocabulary = [
   },
   {
     id: "en-varelse",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "en varelse", alternatives: ["en levande varelse"] },
     english: { main: "a creature", alternatives: ["a being"] },
     multipleChoice: ["a soldier", "a goddess", "a guard", "a lord", "a journey"],
@@ -909,7 +909,7 @@ export const vocabulary = [
   },
   {
     id: "dess",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "dess", alternatives: ["sin"] },
     english: { main: "its", alternatives: [] },
     multipleChoice: ["his", "her", "their", "our", "your"],
@@ -917,7 +917,7 @@ export const vocabulary = [
   },
   {
     id: "att-fasta-pa",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "att fästa", alternatives: ["att sätta fast", "att montera"] },
     english: { main: "to fix", alternatives: ["to attach", "to fasten"] },
     multipleChoice: ["to cut", "to take", "to bring", "to block", "to send"],
@@ -925,7 +925,7 @@ export const vocabulary = [
   },
   {
     id: "nojd",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "nöjd", alternatives: ["belåten", "tillfreds"] },
     english: { main: "pleased", alternatives: ["satisfied", "content"] },
     multipleChoice: ["furious", "confused", "surprised", "sorrowful", "angry"],
@@ -933,16 +933,16 @@ export const vocabulary = [
   },
   {
     id: "en-vishet",
-    category: "Chapter 6b: The story of Lord Ganesh",
+    category: "6b - The story of Lord Ganesh",
     swedish: { main: "vishet", alternatives: ["visdom"] },
     english: { main: "wisdom", alternatives: ["good judgment"] },
     multipleChoice: ["anger", "sorrow", "dirt", "dust", "surprise"],
     examples: [{ swedish: "Ganesha förknippas med vishet.", english: "Ganesha is associated with wisdom." }]
   },
-  // Chapter 7a: Can I help you?
+  // 7a - Can I help you?
   {
     id: "ett-jobb",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "ett jobb", alternatives: ["ett arbete"] },
     english: { main: "a job", alternatives: ["work", "employment"] },
     multipleChoice: ["a hobby", "a holiday", "a meeting", "a journey", "a message"],
@@ -950,7 +950,7 @@ export const vocabulary = [
   },
   {
     id: "att-ringa",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att ringa", alternatives: ["att ringa till"] },
     english: { main: "to phone", alternatives: ["to call", "to dial"] },
     multipleChoice: ["to write", "to visit", "to answer", "to send", "to meet"],
@@ -958,7 +958,7 @@ export const vocabulary = [
   },
   {
     id: "lokal",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "lokal", alternatives: ["på orten"] },
     english: { main: "local", alternatives: ["in the area"] },
     multipleChoice: ["foreign", "national", "international", "distant", "modern"],
@@ -966,7 +966,7 @@ export const vocabulary = [
   },
   {
     id: "en-telefonvaxel",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "en telefonväxel", alternatives: ["en växel"] },
     english: { main: "a switchboard", alternatives: [] },
     multipleChoice: ["a telephone number", "a telephone call", "a message", "a telephone box", "a receptionist"],
@@ -974,7 +974,7 @@ export const vocabulary = [
   },
   {
     id: "en-personalchef",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "en personalchef", alternatives: ["en personalansvarig"] },
     english: { main: "a personnel manager", alternatives: ["an HR manager", "a human resources manager"] },
     multipleChoice: ["a sales manager", "an office assistant", "a receptionist", "a company director", "a shop manager"],
@@ -982,7 +982,7 @@ export const vocabulary = [
   },
   {
     id: "vem-ringer",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "Vem är det som ringer?", alternatives: ["Vem ringer?"] },
     english: { main: "Who's calling?", alternatives: ["Who is speaking?"] },
     multipleChoice: ["Where are you calling from?", "Who are you looking for?", "Can I help you?", "What is your name?", "Who are you waiting for?"],
@@ -990,7 +990,7 @@ export const vocabulary = [
   },
   {
     id: "ta-ett-meddelande",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "Kan jag ta ett meddelande?", alternatives: ["Vill du att jag tar ett meddelande?"] },
     english: { main: "Can I take a message?", alternatives: ["Would you like me to take a message?"] },
     multipleChoice: ["Can I make a phone call?", "Can I send a letter?", "Can I ask a question?", "Can I leave now?", "Can I help you later?"],
@@ -998,7 +998,7 @@ export const vocabulary = [
   },
   {
     id: "meddela-henne",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "Jag ska meddela henne.", alternatives: ["Jag låter henne veta."] },
     english: { main: "I'll let her know.", alternatives: ["I'll tell her."] },
     multipleChoice: ["I'll call her back.", "I'll ask her.", "I'll help her.", "I'll wait for her.", "I'll send her a message."],
@@ -1006,7 +1006,7 @@ export const vocabulary = [
   },
   {
     id: "att-tycka-om",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att tycka om", alternatives: ["att gilla", "att vara förtjust i"] },
     english: { main: "to be fond of", alternatives: ["to like"] },
     multipleChoice: ["to be afraid of", "to be tired of", "to be worried about", "to be interested in", "to be allergic to"],
@@ -1014,7 +1014,7 @@ export const vocabulary = [
   },
   {
     id: "en-grasparv",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "en gråsparv", alternatives: [] },
     english: { main: "a house sparrow", alternatives: ["a sparrow"] },
     multipleChoice: ["a blackbird", "a pigeon", "a seagull", "a robin", "a woodpecker"],
@@ -1022,7 +1022,7 @@ export const vocabulary = [
   },
   {
     id: "skadad",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "skadad", alternatives: ["sårad"] },
     english: { main: "injured", alternatives: ["hurt", "wounded"] },
     multipleChoice: ["healthy", "strong", "safe", "tired", "frightened"],
@@ -1030,7 +1030,7 @@ export const vocabulary = [
   },
   {
     id: "allergisk-mot",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "allergisk mot", alternatives: [] },
     english: { main: "allergic to", alternatives: [] },
     multipleChoice: ["afraid of", "fond of", "interested in", "tired of", "worried about"],
@@ -1038,7 +1038,7 @@ export const vocabulary = [
   },
   {
     id: "radd-for",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "rädd för", alternatives: ["skrämd av"] },
     english: { main: "scared of", alternatives: ["afraid of", "frightened of"] },
     multipleChoice: ["fond of", "allergic to", "interested in", "proud of", "tired of"],
@@ -1046,7 +1046,7 @@ export const vocabulary = [
   },
   {
     id: "ett-smakryp",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "ett småkryp", alternatives: ["en insekt"] },
     english: { main: "a creepy-crawly", alternatives: ["a bug", "an insect"] },
     multipleChoice: ["a house sparrow", "a wild animal", "a pet", "a flower", "a butterfly"],
@@ -1054,7 +1054,7 @@ export const vocabulary = [
   },
   {
     id: "att-skicka",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att skicka", alternatives: ["att sända"] },
     english: { main: "to send", alternatives: ["to dispatch"] },
     multipleChoice: ["to receive", "to borrow", "to keep", "to lose", "to find"],
@@ -1062,7 +1062,7 @@ export const vocabulary = [
   },
   {
     id: "en-ansokan",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "en ansökan", alternatives: ["en jobbansökan"] },
     english: { main: "an application", alternatives: ["a job application"] },
     multipleChoice: ["an invitation", "an advertisement", "an agreement", "a message", "a recommendation"],
@@ -1070,7 +1070,7 @@ export const vocabulary = [
   },
   {
     id: "jag-hoppas-det",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "Jag hoppas det.", alternatives: [] },
     english: { main: "I hope so.", alternatives: [] },
     multipleChoice: ["I don't think so.", "I'm afraid not.", "I know that.", "I hope not.", "I suppose not."],
@@ -1078,7 +1078,7 @@ export const vocabulary = [
   },
   {
     id: "att-flyga",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att flyga", alternatives: [] },
     english: { main: "to fly", alternatives: [] },
     multipleChoice: ["to swim", "to run", "to climb", "to jump", "to crawl"],
@@ -1086,7 +1086,7 @@ export const vocabulary = [
   },
   {
     id: "att-se-fram-emot",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att se fram emot", alternatives: [] },
     english: { main: "to look forward to", alternatives: [] },
     multipleChoice: ["to be afraid of", "to think about", "to take care of", "to get tired of", "to worry about"],
@@ -1094,16 +1094,16 @@ export const vocabulary = [
   },
   {
     id: "att-halla-kontakten",
-    category: "Chapter 7a: Can I help you?",
+    category: "7a - Can I help you?",
     swedish: { main: "att hålla kontakten", alternatives: ["att hålla kontakt"] },
     english: { main: "to keep in touch", alternatives: ["to stay in touch"] },
     multipleChoice: ["to lose contact", "to make a phone call", "to get in trouble", "to take a message", "to meet someone"],
     examples: [{ swedish: "Vi måste hålla kontakten efter att du flyttar.", english: "We must keep in touch after you move." }]
   },
-  // Chapter 7b: The domino sparrow
+  // 7b - The domino sparrow
   {
     id: "en-dominobricka",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en dominobricka", alternatives: ["en domino"] },
     english: { main: "a domino", alternatives: [] },
     multipleChoice: ["a chess piece", "a playing card", "a puzzle", "a dice", "a board game"],
@@ -1111,7 +1111,7 @@ export const vocabulary = [
   },
   {
     id: "att-valta",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att välta", alternatives: ["att tippa"] },
     english: { main: "to topple", alternatives: ["to fall over", "to tip over"] },
     multipleChoice: ["to build", "to catch", "to repair", "to lift", "to hide"],
@@ -1119,7 +1119,7 @@ export const vocabulary = [
   },
   {
     id: "att-forstora",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att förstöra", alternatives: ["att ruinera"] },
     english: { main: "to spoil", alternatives: ["to ruin", "to destroy"] },
     multipleChoice: ["to create", "to protect", "to improve", "to repair", "to discover"],
@@ -1127,7 +1127,7 @@ export const vocabulary = [
   },
   {
     id: "nederlanderna",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "Nederländerna", alternatives: ["Holland"] },
     english: { main: "the Netherlands", alternatives: ["Holland"] },
     multipleChoice: ["Germany", "Belgium", "Denmark", "Switzerland", "Austria"],
@@ -1135,7 +1135,7 @@ export const vocabulary = [
   },
   {
     id: "enorm",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "enorm", alternatives: ["väldig", "jättestor"] },
     english: { main: "enormous", alternatives: ["huge", "immense"] },
     multipleChoice: ["tiny", "narrow", "ordinary", "shallow", "weak"],
@@ -1143,7 +1143,7 @@ export const vocabulary = [
   },
   {
     id: "att-stalla-upp",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att ställa upp", alternatives: ["att arrangera", "att placera"] },
     english: { main: "to set up", alternatives: ["to arrange", "to put up"] },
     multipleChoice: ["to take down", "to throw away", "to break apart", "to give away", "to look for"],
@@ -1151,7 +1151,7 @@ export const vocabulary = [
   },
   {
     id: "ett-monster",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "ett mönster", alternatives: ["en struktur", "en design"] },
     english: { main: "a pattern", alternatives: ["a design", "a sequence"] },
     multipleChoice: ["a mistake", "a question", "a problem", "a result", "a warning"],
@@ -1159,7 +1159,7 @@ export const vocabulary = [
   },
   {
     id: "klassisk",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "klassisk", alternatives: ["traditionell"] },
     english: { main: "classical", alternatives: ["traditional"] },
     multipleChoice: ["modern", "unusual", "temporary", "ordinary", "recent"],
@@ -1167,7 +1167,7 @@ export const vocabulary = [
   },
   {
     id: "arbete",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "arbete", alternatives: ["jobb", "syssla"] },
     english: { main: "work", alternatives: ["job", "labour"] },
     multipleChoice: ["holiday", "game", "mistake", "break", "journey"],
@@ -1175,7 +1175,7 @@ export const vocabulary = [
   },
   {
     id: "att-slappa-in",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att släppa in", alternatives: ["att låta komma in"] },
     english: { main: "to let in", alternatives: ["to allow in", "to admit"] },
     multipleChoice: ["to send away", "to lock out", "to turn off", "to throw out", "to give up"],
@@ -1183,7 +1183,7 @@ export const vocabulary = [
   },
   {
     id: "ny",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "ny", alternatives: ["färsk"] },
     english: { main: "new", alternatives: ["recent", "fresh"] },
     multipleChoice: ["old", "dirty", "broken", "used", "empty"],
@@ -1191,7 +1191,7 @@ export const vocabulary = [
   },
   {
     id: "att-fladdra",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att fladdra", alternatives: [] },
     english: { main: "to flutter", alternatives: [] },
     multipleChoice: ["to crawl", "to swim", "to sleep", "to dig", "to climb"],
@@ -1199,7 +1199,7 @@ export const vocabulary = [
   },
   {
     id: "flog",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "flög", alternatives: [] },
     english: { main: "flew", alternatives: [] },
     multipleChoice: ["flied", "flown", "glided", "swam", "launched"],
@@ -1207,7 +1207,7 @@ export const vocabulary = [
   },
   {
     id: "att-flaxa",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att flaxa", alternatives: ["att slå med vingarna"] },
     english: { main: "to flap", alternatives: ["to flutter"] },
     multipleChoice: ["to glide", "to dive", "to land", "to crawl", "to whistle"],
@@ -1215,7 +1215,7 @@ export const vocabulary = [
   },
   {
     id: "en-vinge",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en vinge", alternatives: [] },
     english: { main: "a wing", alternatives: [] },
     multipleChoice: ["a feather", "a tail", "a beak", "a claw", "a leg"],
@@ -1223,7 +1223,7 @@ export const vocabulary = [
   },
   {
     id: "en-efter-en",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en efter en", alternatives: ["en i taget"] },
     english: { main: "one after another", alternatives: ["one by one", "in succession"] },
     multipleChoice: ["all at once", "at the same time", "once in a while", "from time to time", "again and again"],
@@ -1231,7 +1231,7 @@ export const vocabulary = [
   },
   {
     id: "i-ett-nafs",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "på nolltid", alternatives: ["i ett nafs", "på ett ögonblick"] },
     english: { main: "in no time", alternatives: ["very quickly", "in a flash"] },
     multipleChoice: ["after a long time", "once a week", "very slowly", "from time to time", "at the last minute"],
@@ -1239,7 +1239,7 @@ export const vocabulary = [
   },
   {
     id: "en-sakerhetslucka",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en säkerhetslucka", alternatives: ["en brist i säkerheten"] },
     english: { main: "a security gap", alternatives: ["a security weakness", "a security flaw"] },
     multipleChoice: ["a safety rule", "a security guard", "a locked door", "a warning sign", "a safety measure"],
@@ -1247,7 +1247,7 @@ export const vocabulary = [
   },
   {
     id: "en-handelse",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en händelse", alternatives: ["en incident", "ett skeende"] },
     english: { main: "an event", alternatives: ["an incident", "an occurrence", "a happening"] },
     multipleChoice: ["a decision", "a promise", "a feeling", "a thought", "a question"],
@@ -1255,7 +1255,7 @@ export const vocabulary = [
   },
   {
     id: "att-få-panik",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att få panik", alternatives: ["att bli panikslagen"] },
     english: { main: "to panic", alternatives: ["to lose control"] },
     multipleChoice: ["to relax", "to celebrate", "to concentrate", "to laugh", "to hesitate"],
@@ -1263,7 +1263,7 @@ export const vocabulary = [
   },
   {
     id: "att-komma-undan",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att komma undan", alternatives: ["att fly", "att undkomma"] },
     english: { main: "to get away", alternatives: ["to escape", "to get free"] },
     multipleChoice: ["to give up", "to turn around", "to fall down", "to calm down", "to come back"],
@@ -1271,7 +1271,7 @@ export const vocabulary = [
   },
   {
     id: "kurragomma",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "kurragömma", alternatives: [] },
     english: { main: "hide-and-seek", alternatives: [] },
     multipleChoice: ["tag", "chess", "football", "a puzzle", "a board game"],
@@ -1279,7 +1279,7 @@ export const vocabulary = [
   },
   {
     id: "en-stund",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en stund", alternatives: ["ett tag"] },
     english: { main: "a while", alternatives: ["a short time", "a moment"] },
     multipleChoice: ["a year", "a decade", "a lifetime", "a century", "a week"],
@@ -1287,7 +1287,7 @@ export const vocabulary = [
   },
   {
     id: "till-slut",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "till slut", alternatives: ["slutligen", "äntligen"] },
     english: { main: "in the end", alternatives: ["eventually", "finally"] },
     multipleChoice: ["at first", "in the beginning", "meanwhile", "immediately", "at once"],
@@ -1295,7 +1295,7 @@ export const vocabulary = [
   },
   {
     id: "att-skjuta",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att skjuta", alternatives: ["att avfyra ett skott"] },
     english: { main: "to shoot", alternatives: ["to fire", "to launch"] },
     multipleChoice: ["to throw", "to catch", "to hide", "to drop", "to kick"],
@@ -1303,7 +1303,7 @@ export const vocabulary = [
   },
   {
     id: "ett-luftgevar",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "ett luftgevär", alternatives: [] },
     english: { main: "an air gun", alternatives: ["an air rifle"] },
     multipleChoice: ["a water pistol", "a hunting knife", "a fishing rod", "a bow", "a telescope"],
@@ -1311,7 +1311,7 @@ export const vocabulary = [
   },
   {
     id: "en-djurrattsgrupp",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en djurrättsgrupp", alternatives: ["en djurskyddsorganisation"] },
     english: { main: "an animal rights group", alternatives: ["an animal welfare organisation"] },
     multipleChoice: ["a sports club", "a political party", "a music group", "a travel agency", "a business association"],
@@ -1319,7 +1319,7 @@ export const vocabulary = [
   },
   {
     id: "tyskland",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "Tyskland", alternatives: [] },
     english: { main: "Germany", alternatives: [] },
     multipleChoice: ["France", "Italy", "Spain", "Austria", "Poland"],
@@ -1327,7 +1327,7 @@ export const vocabulary = [
   },
   {
     id: "att-protestera",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att protestera", alternatives: ["att invända"] },
     english: { main: "to protest", alternatives: ["to object", "to demonstrate"] },
     multipleChoice: ["to agree", "to accept", "to celebrate", "to support", "to approve"],
@@ -1335,7 +1335,7 @@ export const vocabulary = [
   },
   {
     id: "att-visa-sig-vara",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att visa sig vara", alternatives: ["att visa sig"] },
     english: { main: "to turn out to be", alternatives: ["to prove to be"] },
     multipleChoice: ["to pretend to be", "to want to be", "to try to become", "to refuse to be", "to seem to disappear"],
@@ -1343,7 +1343,7 @@ export const vocabulary = [
   },
   {
     id: "en-hotad-art",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "en hotad art", alternatives: ["en utrotningshotad art"] },
     english: { main: "an endangered species", alternatives: ["a threatened species"] },
     multipleChoice: ["a common species", "an extinct species", "a domestic animal", "a wild habitat", "a rare plant"],
@@ -1351,16 +1351,16 @@ export const vocabulary = [
   },
   {
     id: "att-fa-boter",
-    category: "Chapter 7b: The domino sparrow",
+    category: "7b - The domino sparrow",
     swedish: { main: "att få böter", alternatives: ["att bötfällas"] },
     english: { main: "to be fined", alternatives: ["to receive a fine"] },
     multipleChoice: ["to be arrested", "to be rewarded", "to be released", "to be promoted", "to be praised"],
     examples: [{ swedish: "Han fick böter för sitt agerande.", english: "He was fined for his actions." }]
   },
-  // Chapter 8a: The surprise
+  // 8a - The surprise
   {
     id: "en-angel",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "en ängel", alternatives: [] },
     english: { main: "an angel", alternatives: [] },
     multipleChoice: ["a devil", "a ghost", "a fairy", "a king", "a prince"],
@@ -1368,7 +1368,7 @@ export const vocabulary = [
   },
   {
     id: "en-brollopsdag",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "en bröllopsdag", alternatives: [] },
     english: { main: "a wedding anniversary", alternatives: ["a wedding day"] },
     multipleChoice: ["a birthday", "a wedding ceremony", "a honeymoon", "a wedding invitation", "a family reunion"],
@@ -1376,7 +1376,7 @@ export const vocabulary = [
   },
   {
     id: "att-kopa",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att köpa", alternatives: [] },
     english: { main: "to buy", alternatives: ["to purchase"] },
     multipleChoice: ["to sell", "to borrow", "to lend", "to return", "to exchange"],
@@ -1384,7 +1384,7 @@ export const vocabulary = [
   },
   {
     id: "att-kosta",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att kosta", alternatives: [] },
     english: { main: "to cost", alternatives: [] },
     multipleChoice: ["to earn", "to save", "to spend", "to borrow", "to waste"],
@@ -1392,7 +1392,7 @@ export const vocabulary = [
   },
   {
     id: "att-betala",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att betala", alternatives: [] },
     english: { main: "to pay", alternatives: [] },
     multipleChoice: ["to charge", "to borrow", "to lend", "to save", "to spend"],
@@ -1400,7 +1400,7 @@ export const vocabulary = [
   },
   {
     id: "att-gomma",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att gömma", alternatives: ["att dölja"] },
     english: { main: "to hide", alternatives: ["to conceal"] },
     multipleChoice: ["to find", "to show", "to reveal", "to lose", "to discover"],
@@ -1408,7 +1408,7 @@ export const vocabulary = [
   },
   {
     id: "kvallsmat",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "kvällsmat", alternatives: ["middag"] },
     english: { main: "supper", alternatives: ["dinner"] },
     multipleChoice: ["breakfast", "lunch", "dessert", "snack", "brunch"],
@@ -1416,7 +1416,7 @@ export const vocabulary = [
   },
   {
     id: "att-lasa-upp",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att låsa upp", alternatives: [] },
     english: { main: "to unlock", alternatives: [] },
     multipleChoice: ["to lock", "to close", "to shut", "to block", "to seal"],
@@ -1424,7 +1424,7 @@ export const vocabulary = [
   },
   {
     id: "absolut-inte",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "absolut inte", alternatives: ["verkligen inte"] },
     english: { main: "absolutely not", alternatives: ["certainly not", "definitely not"] },
     multipleChoice: ["of course", "probably not", "perhaps not", "certainly", "not yet"],
@@ -1432,7 +1432,7 @@ export const vocabulary = [
   },
   {
     id: "att-baka",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att baka", alternatives: [] },
     english: { main: "to bake", alternatives: [] },
     multipleChoice: ["to boil", "to fry", "to grill", "to roast", "to freeze"],
@@ -1440,7 +1440,7 @@ export const vocabulary = [
   },
   {
     id: "maten-ar-klar",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "maten är klar", alternatives: ["maten är färdig"] },
     english: { main: "the food is ready", alternatives: ["the food is prepared"] },
     multipleChoice: ["the food is here", "the food is late", "the food is now", "the food is almost", "the food is clear"],
@@ -1448,7 +1448,7 @@ export const vocabulary = [
   },
   {
     id: "hjalp-mig",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "hjälp mig", alternatives: [] },
     english: { main: "help me", alternatives: ["assist me", "give me a hand"] },
     multipleChoice: ["ignore me", "follow me", "find me", "call me", "wait for me"],
@@ -1456,7 +1456,7 @@ export const vocabulary = [
   },
   {
     id: "forresten",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "förresten", alternatives: ["för övrigt"] },
     english: { main: "by the way", alternatives: ["incidentally"] },
     multipleChoice: ["in the beginning", "right away", "at the same time", "instead", "for example"],
@@ -1464,7 +1464,7 @@ export const vocabulary = [
   },
   {
     id: "en-son",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "en son", alternatives: [] },
     english: { main: "a son", alternatives: [] },
     multipleChoice: ["a daughter", "a father", "a brother", "an uncle", "a nephew"],
@@ -1472,7 +1472,7 @@ export const vocabulary = [
   },
   {
     id: "att-varma-upp",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "att värma upp", alternatives: ["att värma"] },
     english: { main: "to reheat", alternatives: ["to heat", "to heat up"] },
     multipleChoice: ["to cool down", "to freeze", "to burn", "to dry", "to boil"],
@@ -1480,16 +1480,16 @@ export const vocabulary = [
   },
   {
     id: "vid-det-har-laget",
-    category: "Chapter 8a: The surprise",
+    category: "8a - The surprise",
     swedish: { main: "vid det här laget", alternatives: ["nu", "så här dags"] },
     english: { main: "by now", alternatives: ["at this point"] },
     multipleChoice: ["later on", "right away", "in the past", "next time", "once again"],
     examples: [{ swedish: "Vid det här laget borde han vara hemma.", english: "He should be home by now." }]
   },
-  // Chapter 8b: Enjoy your meal!
+  // 8b - Enjoy your meal!
   {
     id: "jag-ar-sugen-pa",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "jag är sugen på", alternatives: ["intresserad av"] },
     english: { main: "I'm keen on", alternatives: ["I'm interested in", "I'm fond of", "I fancy"] },
     multipleChoice: ["I'm afraid of", "I'm tired of", "I'm worried about", "I'm angry with", "I'm surprised by"],
@@ -1497,7 +1497,7 @@ export const vocabulary = [
   },
   {
     id: "att-aka-utomlands",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att åka utomlands", alternatives: ["att resa utomlands"] },
     english: { main: "to go abroad", alternatives: ["to travel abroad"] },
     multipleChoice: ["to stay at home", "to come back", "to move house", "to go shopping", "to travel locally"],
@@ -1505,7 +1505,7 @@ export const vocabulary = [
   },
   {
     id: "ett-far",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "ett får", alternatives: [] },
     english: { main: "a sheep", alternatives: [] },
     multipleChoice: ["a goat", "a horse", "a cow", "a pig", "a rabbit"],
@@ -1513,7 +1513,7 @@ export const vocabulary = [
   },
   {
     id: "en-mage",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en mage", alternatives: ["buken"] },
     english: { main: "a stomach", alternatives: ["a belly"] },
     multipleChoice: ["a liver", "a heart", "a throat", "a shoulder", "a knee"],
@@ -1521,7 +1521,7 @@ export const vocabulary = [
   },
   {
     id: "att-stoppa-i",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att stoppa i", alternatives: ["att proppa i", "att fylla"] },
     english: { main: "to stuff", alternatives: ["to fill", "to cram"] },
     multipleChoice: ["to empty", "to clean", "to cut", "to wash", "to remove"],
@@ -1529,7 +1529,7 @@ export const vocabulary = [
   },
   {
     id: "en-lever",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en lever", alternatives: [] },
     english: { main: "a liver", alternatives: [] },
     multipleChoice: ["a stomach", "a heart", "a kidney", "a lung", "a brain"],
@@ -1537,7 +1537,7 @@ export const vocabulary = [
   },
   {
     id: "ett-hjarta",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "ett hjärta", alternatives: [] },
     english: { main: "a heart", alternatives: [] },
     multipleChoice: ["a liver", "a stomach", "a lung", "a kidney", "a brain"],
@@ -1545,7 +1545,7 @@ export const vocabulary = [
   },
   {
     id: "sann",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "sann", alternatives: ["riktig", "verklig"] },
     english: { main: "true", alternatives: ["real", "genuine"] },
     multipleChoice: ["false", "strange", "wrong", "boring", "impossible"],
@@ -1553,7 +1553,7 @@ export const vocabulary = [
   },
   {
     id: "frankrike",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "Frankrike", alternatives: [] },
     english: { main: "France", alternatives: [] },
     multipleChoice: ["Spain", "Germany", "Italy", "China", "Japan"],
@@ -1561,7 +1561,7 @@ export const vocabulary = [
   },
   {
     id: "smor",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "smör", alternatives: [] },
     english: { main: "butter", alternatives: [] },
     multipleChoice: ["cheese", "cream", "milk", "yoghurt", "oil"],
@@ -1569,7 +1569,7 @@ export const vocabulary = [
   },
   {
     id: "en-skoldpadda",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en sköldpadda", alternatives: [] },
     english: { main: "a turtle", alternatives: ["a tortoise"] },
     multipleChoice: ["a crocodile", "a snake", "a frog", "a lizard", "a worm"],
@@ -1577,7 +1577,7 @@ export const vocabulary = [
   },
   {
     id: "mexikansk",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "mexikansk", alternatives: [] },
     english: { main: "Mexican", alternatives: [] },
     multipleChoice: ["Japanese", "Chinese", "French", "Italian", "Spanish"],
@@ -1585,7 +1585,7 @@ export const vocabulary = [
   },
   {
     id: "en-grashoppa",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en gräshoppa", alternatives: [] },
     english: { main: "a grasshopper", alternatives: [] },
     multipleChoice: ["a butterfly", "a spider", "a worm", "a beetle", "a fly"],
@@ -1593,7 +1593,7 @@ export const vocabulary = [
   },
   {
     id: "att-gilla",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att gilla", alternatives: ["att tycka om"] },
     english: { main: "to fancy", alternatives: ["to like"] },
     multipleChoice: ["to hate", "to avoid", "to forget", "to refuse", "to dislike"],
@@ -1601,7 +1601,7 @@ export const vocabulary = [
   },
   {
     id: "kina",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "Kina", alternatives: [] },
     english: { main: "China", alternatives: [] },
     multipleChoice: ["Japan", "France", "Mexico", "India", "Germany"],
@@ -1609,7 +1609,7 @@ export const vocabulary = [
   },
   {
     id: "dalig",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "dålig", alternatives: ["usel"] },
     english: { main: "bad", alternatives: ["poor", "terrible"] },
     multipleChoice: ["good", "excellent", "useful", "delicious", "wonderful"],
@@ -1617,7 +1617,7 @@ export const vocabulary = [
   },
   {
     id: "en-krokodil",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en krokodil", alternatives: [] },
     english: { main: "a crocodile", alternatives: ["an alligator"] },
     multipleChoice: ["a turtle", "a snake", "a lizard", "a grasshopper", "a frog"],
@@ -1625,7 +1625,7 @@ export const vocabulary = [
   },
   {
     id: "jag-ska",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "jag ska", alternatives: ["jag tänker"] },
     english: { main: "I'm going to", alternatives: ["I will", "I plan to"] },
     multipleChoice: ["I have been", "I used to", "I would like", "I must have", "I don't want to"],
@@ -1633,7 +1633,7 @@ export const vocabulary = [
   },
   {
     id: "allvarlig",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "allvarlig", alternatives: ["seriös"] },
     english: { main: "serious", alternatives: ["grave", "solemn"] },
     multipleChoice: ["funny", "careless", "silly", "relaxed", "cheerful"],
@@ -1641,7 +1641,7 @@ export const vocabulary = [
   },
   {
     id: "anvandbar",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "användbar", alternatives: ["praktisk", "nyttig"] },
     english: { main: "useful", alternatives: ["handy", "helpful"] },
     multipleChoice: ["useless", "dangerous", "expensive", "broken", "unusual"],
@@ -1649,7 +1649,7 @@ export const vocabulary = [
   },
   {
     id: "en-mask",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en mask", alternatives: [] },
     english: { main: "a worm", alternatives: ["a mask"] },
     multipleChoice: ["a grub", "a grasshopper", "a turtle", "a crocodile", "a butterfly"],
@@ -1657,7 +1657,7 @@ export const vocabulary = [
   },
   {
     id: "en-larv",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en larv", alternatives: [] },
     english: { main: "a grub", alternatives: ["a larva"] },
     multipleChoice: ["a worm", "a butterfly", "a grasshopper", "a spider", "a turtle"],
@@ -1665,7 +1665,7 @@ export const vocabulary = [
   },
   {
     id: "en-insekt",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en insekt", alternatives: ["en småkryp"] },
     english: { main: "a bug", alternatives: ["an insect"] },
     multipleChoice: ["a mammal", "a bird", "a fish", "a reptile", "an amphibian"],
@@ -1673,7 +1673,7 @@ export const vocabulary = [
   },
   {
     id: "saker",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "saker", alternatives: ["prylar", "grejer"] },
     english: { main: "stuff", alternatives: ["things", "belongings"] },
     multipleChoice: ["people", "animals", "places", "ideas", "feelings"],
@@ -1681,7 +1681,7 @@ export const vocabulary = [
   },
   {
     id: "inte-undra-pa",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "inte undra på", alternatives: ["det är inte konstigt"] },
     english: { main: "no wonder", alternatives: ["it's no surprise"] },
     multipleChoice: ["what a pity", "never mind", "by mistake", "in any case", "for example"],
@@ -1689,7 +1689,7 @@ export const vocabulary = [
   },
   {
     id: "giftig",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "giftig", alternatives: ["toxisk"] },
     english: { main: "poisonous", alternatives: ["toxic"] },
     multipleChoice: ["harmless", "healthy", "safe", "delicious", "fresh"],
@@ -1697,7 +1697,7 @@ export const vocabulary = [
   },
   {
     id: "japansk",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "japansk", alternatives: [] },
     english: { main: "Japanese", alternatives: [] },
     multipleChoice: ["Chinese", "Mexican", "French", "Italian", "German"],
@@ -1705,7 +1705,7 @@ export const vocabulary = [
   },
   {
     id: "en-enda",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en enda", alternatives: ["bara en"] },
     english: { main: "a single", alternatives: ["just one", "only one"] },
     multipleChoice: ["several", "many", "a few", "a couple of", "a lot of"],
@@ -1713,7 +1713,7 @@ export const vocabulary = [
   },
   {
     id: "ett-gift",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "ett gift", alternatives: ["ett dödligt ämne"] },
     english: { main: "a poison", alternatives: ["a toxin"] },
     multipleChoice: ["a medicine", "a vitamin", "a nutrient", "a flavour", "a spice"],
@@ -1721,7 +1721,7 @@ export const vocabulary = [
   },
   {
     id: "hur-man-tillagar-den",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "hur man tillagar den", alternatives: ["hur man gör i ordning den"] },
     english: { main: "how to prepare it", alternatives: ["how to cook it"] },
     multipleChoice: ["where to buy it", "when to eat it", "how to serve it", "what it tastes like", "how to store it"],
@@ -1729,7 +1729,7 @@ export const vocabulary = [
   },
   {
     id: "en-kock",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en kock", alternatives: [] },
     english: { main: "a chef", alternatives: ["a cook"] },
     multipleChoice: ["a waiter", "a farmer", "a baker", "a customer", "a butcher"],
@@ -1737,7 +1737,7 @@ export const vocabulary = [
   },
   {
     id: "att-behova",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att behöva", alternatives: ["att vara tvungen att"] },
     english: { main: "to have to", alternatives: ["to need", "to need to", "must"] },
     multipleChoice: ["to be allowed to", "to want to", "to prefer to", "to refuse to", "to decide to"],
@@ -1745,7 +1745,7 @@ export const vocabulary = [
   },
   {
     id: "en-licens",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en licens", alternatives: ["ett tillstånd"] },
     english: { main: "a licence", alternatives: ["a license", "a permit"] },
     multipleChoice: ["a recipe", "a menu", "a ticket", "a passport", "a receipt"],
@@ -1753,7 +1753,7 @@ export const vocabulary = [
   },
   {
     id: "att-testa",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att testa", alternatives: ["att prova", "att pröva"] },
     english: { main: "to try out", alternatives: ["to test", "to give it a try"] },
     multipleChoice: ["to avoid", "to refuse", "to forget", "to break", "to explain"],
@@ -1761,7 +1761,7 @@ export const vocabulary = [
   },
   {
     id: "en-huvudratt",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "en huvudrätt", alternatives: ["en varmrätt"] },
     english: { main: "a main course", alternatives: ["a main dish"] },
     multipleChoice: ["a starter", "a dessert", "a snack", "a side dish", "a drink"],
@@ -1769,7 +1769,7 @@ export const vocabulary = [
   },
   {
     id: "att-koka",
-    category: "Chapter 8b: Enjoy your meal!",
+    category: "8b - Enjoy your meal!",
     swedish: { main: "att koka", alternatives: ["att sjuda"] },
     english: { main: "to boil", alternatives: ["to cook"] },
     multipleChoice: ["to fry", "to grill", "to bake", "to roast", "to freeze"],
