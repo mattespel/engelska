@@ -333,7 +333,7 @@ export const vocabulary = [
     id: "ett-andetag",
     category: "5b - The kiss of life",
     swedish: { main: "ett andetag", alternatives: ["en inandning"] },
-    english: { main: "a breath", alternatives: ["breathing"] },
+    english: { main: "a breath", alternatives: [] },
     multipleChoice: ["a heartbeat", "a cough", "a movement", "a sound", "a whisper"],
     examples: [{ swedish: "Han tog ett djupt andetag.", english: "He took a deep breath." }]
   },
