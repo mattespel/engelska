@@ -28,8 +28,8 @@
       --text: #14212b;
       --muted: #5a6a77;
       --line: #d5dce2;
-      --now-line: #8a4fd6;
-      --long-line: #1fa75a;
+      --now-line: #3f9a63;
+      --long-line: #5a63c9;
       --faint: #c3ccd4;
       --accent: #1f5f8b;
       --accent-hover: #184b6e;
@@ -54,8 +54,8 @@
       --text: #e5edf2;
       --muted: #94a6b4;
       --line: #2a404f;
-      --now-line: #a855f7;
-      --long-line: #22c55e;
+      --now-line: #4aa872;
+      --long-line: #939df0;
       --faint: #3b5466;
       --accent: #6db3e0;
       --accent-hover: #8cc5ea;
@@ -151,39 +151,21 @@
     /* ---------- Startsida ---------- */
     .lede { color: var(--muted); margin: 8px 0 24px; }
 
-    .categories { border: 0; padding: 0; margin: 20px 0 0; }
+    .categories { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
 
-    .categories legend { font-weight: 600; font-size: 0.95rem; padding: 0 0 10px; }
-    .categories legend small { font-size: inherit; font-weight: 400; color: var(--muted); }
-
-    /* Framsteg för de markerade ordlistorna: två staplar, "just nu" och "långtid" */
-    .progress {
-      margin-bottom: 14px;
-      padding: 16px 18px 18px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-
-    .progress-meta {
+    /* Rubrik till vänster, "Markera alla" till höger på samma rad */
+    .categories legend {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-      margin-bottom: 12px;
+      gap: 12px;
+      width: 100%;
+      padding: 0 0 6px;
+      font-weight: 600;
       font-size: 0.95rem;
-      color: var(--muted);
     }
-
-    .legend { display: flex; gap: 20px; }
-    .legend b { margin-left: 6px; color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-    .dot, .key { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: var(--tone); }
-    .now  { --tone: var(--now-line); }
-    .long { --tone: var(--long-line); }
-
-    .track { display: grid; gap: 3px; padding: 5px; background: var(--sunken); border-radius: 10px; }
-    .track div { width: 0; height: 8px; border-radius: 4px; background: var(--tone); transition: width 0.4s; }
+    .categories legend small { font-size: inherit; font-weight: 400; color: var(--muted); }
+    .categories legend .text-button { margin: 0 -8px 0 0; flex: none; font-weight: 400; }
 
     .wordlists { display: grid; gap: 6px; }
 
@@ -205,16 +187,56 @@
     .wordlist .name { min-width: 0; overflow-wrap: anywhere; }
     .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
-    /* Signalstaplar: tre nivåer av behärskning */
-    .signal { display: flex; align-items: flex-end; gap: 2px; flex: none; height: 18px; margin-left: auto; }
+    /* Signalstaplar: två uppsättningar, "just nu" och "långtid" */
+    .signals { display: flex; align-items: flex-end; gap: 10px; flex: none; margin-left: auto; }
+    .signal { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
     .signal i { width: 5px; border-radius: 1px; background: var(--faint); }
     .signal i:nth-child(1) { height: 7px; }
     .signal i:nth-child(2) { height: 12px; }
     .signal i:nth-child(3) { height: 18px; }
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
-    .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
+    .signal.long i.on, .wordlist:has(input:checked) .signal.long i.on { background: var(--long-line); }
+    .signal.now i.on,  .wordlist:has(input:checked) .signal.now i.on  { background: var(--now-line); }
+
+    /* Förklaring under ordlistorna */
+    .legend { display: grid; gap: 6px; margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .legend p { margin: 0; }
+    .legend strong { color: var(--text); }
+    .key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+    .key.now  { background: var(--now-line); }
+    .key.long { background: var(--long-line); }
+
+    .info-button {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      margin-left: 4px;
+      vertical-align: -3px;
+      color: var(--muted);
+      border-radius: 50%;
+    }
+    .info-button:hover, .info-button[aria-expanded="true"] { color: var(--accent); }
+    .info-button svg { width: 18px; height: 18px; }
+    .info-text {
+      padding: 10px 14px;
+      color: var(--text);
+      background: var(--sunken);
+      border-radius: 10px;
+    }
 
     .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+    .note {
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: var(--correct-text);
+      background: var(--correct-bg);
+      border: 1px solid var(--correct-line);
+      border-radius: 10px;
+    }
 
     .message {
       min-height: 1.4em;
@@ -418,34 +440,33 @@
     <!-- Startsida / meny -->
     <section id="startScreen">
       <h1>Bygg upp ditt engelska ordförråd</h1>
-      <p class="lede">Välj vilka ordlistor du vill öva på längst ner och klicka sedan på en av de tre knapparna för att öva. Varje övningsomgång består av tio ord som väljs ut enligt hur bra du kan dem.</p>
+      <p class="lede">Välj vilka ordlistor du vill öva på och välj sedan hur du vill öva på dem.</p>
+
+      <p class="note" id="restNote" role="status" hidden></p>
 
       <div class="modes" id="modeList"></div>
-
-      <p class="hint">Ju svårare övningen är, desto bättre fastnar orden i minnet.</p>
 
       <p class="message" id="startMessage" role="alert"></p>
 
       <fieldset class="categories">
-        <legend>Ordlistor <small id="totalCount"></small></legend>
-
-        <section class="progress" aria-label="Framsteg för markerade ordlistor">
-          <div class="progress-meta">
-            <span id="selectedLabel"></span>
-            <span class="legend">
-              <span><i class="dot now"></i>Just nu<b id="nowValue"></b></span>
-              <span><i class="dot long"></i>Långtid<b id="longValue"></b></span>
-            </span>
-          </div>
-          <div class="track">
-            <div class="now" id="nowBar" role="progressbar" aria-label="Just nu" aria-valuemin="0" aria-valuemax="100"></div>
-            <div class="long" id="longBar" role="progressbar" aria-label="Långtid" aria-valuemin="0" aria-valuemax="100"></div>
-          </div>
-        </section>
-
+        <legend>
+          <span>Ordlistor <small id="totalCount"></small></span>
+          <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
+        </legend>
         <div class="wordlists" id="categoryList"></div>
-        <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
+
+      <div class="legend">
+      <p><span class="key now"></span><strong></strong>Hur bra orden sitter i minnet just nu.</p>
+      <p><span class="key long"></span><strong></strong>Hur bra orden sitter i långtidsminnet.
+        <button class="info-button" id="infoButton" type="button" aria-expanded="false" aria-controls="longInfo" aria-label="Så höjer du långtidsminnet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/></svg>
+        </button>
+      </p>
+      <p class="info-text" id="longInfo" hidden>
+        Långtidsstapeln går inte att höja genom att öva om och om igen under samma dag, utan höjs bara när du övar orden med några dagars mellanrum. Då stärks minnet mest!
+      </p>
+      </div>
     </section>
 
     <!-- Övning -->
@@ -508,6 +529,14 @@
   const DELAY_RECALL = 1000;
   const DELAY_TYPED_WRONG = 3500; // fel svar i Produktion: tid att läsa det rätta svaret
 
+  // true = i Igenkänning kan även synonymer/alternativ (se acceptedForms) vara
+  // det rätta alternativet, men bara för ord eleven redan kan (se
+  // showsSynonyms nedan). Alla godkända former räknas som rätt om de väljs.
+  // Felaktiga alternativ som råkar vara synonymer sorteras bort.
+  // false = bara huvudsvaret (english.main) är rätt, som tidigare.
+  const RECOGNITION_ACCEPTS_SYNONYMS = true;
+  const SYNONYM_MIN_STABILITY = 2; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
     { id: 'recall', name: 'Återkallning', desc: 'Tänk eller säg ditt svar högt.', level: 'medel' },
@@ -535,14 +564,14 @@
 
   // Största möjliga ökning av stabiliteten vid rätt svar. Skrivet svar är
   // starkare bevis för bestående kunskap än ett gissningsbart val.
-  const GAIN = { recognition: 2.0, recall: 3.0, production: 4.0 };
+  const GAIN = { recognition: 2.0, recall: 2.5, production: 3.0 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
   // kan ökningen inte räknas relativt tidigare minne. I stället får ordet en
   // startstabilitet som beror på hur starkt beviset var.
-  const FIRST_STABILITY = { recognition: 3.0, recall: 6.0, production: 9.0 };
-  const FIRST_ALMOST = 3.0;
+  const FIRST_STABILITY = { recognition: 2.0, recall: 2.5, production: 3.0 };
+  const FIRST_ALMOST = 2.0;
 
   // Urval av ord till en övningsomgång: ett viktat slumpurval där ord som bör
   // repeteras (se RECALL_HIGH) väger mycket tungt, nya ord lite och ord som kan
@@ -554,15 +583,17 @@
 
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
   // stabiliteten når så här många dagar (skala: logaritmisk).
-  const MASTERY_TARGET_DAYS = 60;
+  const MASTERY_TARGET_DAYS = 90;
 
   // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av ordens behärskning, 0–1)
-  const MASTERY_LEVELS = [0.1, 0.4, 0.75];
-  const LEVEL_LABELS = ['Ej påbörjad', 'Låg behärskning', 'Medelhög behärskning', 'Hög behärskning'];
+  const MASTERY_LEVELS = [0.2, 0.5, 0.8];
+  const NOW_LEVELS = [0.2, 0.5, 0.8];
+  const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
+  const LEVEL_LABELS = ['Inget långtidsminne', 'Svagt långtidsminne', 'Medel långtidsminne', 'Starkt långtidsminne'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
-  const RECALL_HIGH = 0.85;
+  const RECALL_HIGH = 0.75;
 
   // Ett ord som senast besvarades fel räknas som "inte kunnat", även precis efter
   // svaret: tidsberäkningen ensam skulle annars ge nästan 100 % direkt efter svaret.
@@ -627,6 +658,28 @@
   }
 
   const seenToday = (entry, now) => new Date(entry.lastSeen).toDateString() === new Date(now).toDateString();
+
+  // 'new'   = aldrig övat
+  // 'due'   = bör repeteras: sannolikheten att minnas är under gränsen, eller
+  //           ordet besvarades fel senast
+  // 'known' = kan just nu
+  // Indelningen används för notiserna på startsidan. Urvalet (weightOf nedan)
+  // använder samma gräns, så att det som räknas som "bör repeteras" också är
+  // det som väger tyngst.
+  function statusOf(word, now) {
+    const entry = progress[idOf(word)];
+    if (!entry) return 'new';
+    return recallNow(entry, now) < RECALL_HIGH ? 'due' : 'known';
+  }
+
+  // Synonymer visas i Igenkänning bara för ord som eleven kan ganska bra:
+  // ordet räknas som "kan just nu" och har en stabilitet över
+  // SYNONYM_MIN_STABILITY dagar. Annars kan synonymerna förvirra den som
+  // fortfarande lär sig ordet.
+  function showsSynonyms(word, now) {
+    const entry = progress[idOf(word)];
+    return Boolean(entry) && statusOf(word, now) === 'known' && entry.stability > SYNONYM_MIN_STABILITY;
+  }
 
   // Vikt i urvalet
   function weightOf(word, now) {
@@ -812,7 +865,10 @@
       label.className = 'wordlist';
       label.innerHTML =
         '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
-        '<span class="signal" role="img"><i></i><i></i><i></i></span>';
+        '<span class="signals">' +
+          '<span class="signal now" role="img"><i></i><i></i><i></i></span>' +
+          '<span class="signal long" role="img"><i></i><i></i><i></i></span>' +
+        '</span>';
       label.querySelector('input').value = category;
       label.querySelector('input').checked = chosen.has(category);
       label.querySelector('.name span').textContent = category;
@@ -822,50 +878,59 @@
 
     updateToggleLabel();
     updateMastery();
-    updateProgress();
+    updateTotalCount();
+    updateNotes();
   }
 
-  // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
-  // behärskning, där osedda ord räknas som 0) och tänder 0–3 signalstaplar
+  // Räknar om båda staplarna för varje ordlista (medelvärdet över orden,
+  // där osedda ord räknas som 0) och tänder 0–3 signalstaplar
   function updateMastery() {
+    const now = Date.now();
+
+    const setBars = (signal, level, text) => {
+      signal.querySelectorAll('i').forEach((bar, i) => bar.classList.toggle('on', i < level));
+      signal.setAttribute('aria-label', text);
+    };
+
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const list = label.querySelector('input').value;
       const words = vocabulary.filter(word => listOf(word) === list);
-      const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
-      const level = MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
-      const text = LEVEL_LABELS[level];
+      const average = measure =>
+        words.reduce((sum, word) => sum + measure(progress[idOf(word)]), 0) / words.length;
 
-      label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
-      label.querySelector('.signal').setAttribute('aria-label', text);
+      const nowAvg = average(entry => (entry ? recallNow(entry, now) : 0));
+      const longAvg = average(wordMastery);
+
+      const nowLevel = NOW_LEVELS.filter(limit => nowAvg >= limit).length;
+      const longLevel = MASTERY_LEVELS.filter(limit => longAvg >= limit).length;
+
+      setBars(label.querySelector('.signal.now'), nowLevel, `Just nu: ${NOW_LABELS[nowLevel]}`);
+      setBars(label.querySelector('.signal.long'), longLevel, `Långtid: ${LEVEL_LABELS[longLevel]}`);
     });
   }
 
-  // Räknar om framstegsstaplarna och antalet ord för de markerade ordlistorna.
-  // Båda är medelvärden över orden (osedda ord räknas som 0):
-  // - "just nu": sannolikheten att minnas ordet just nu
-  // - "långtid": ordets behärskning, det vill säga hur stabilt det sitter
-  function updateProgress() {
+  // Antal ord i de markerade ordlistorna, visas efter rubriken "Ordlistor"
+  function updateTotalCount() {
+    const chosen = new Set(selectedCategories());
+    const total = vocabulary.filter(word => chosen.has(listOf(word))).length;
+    $('totalCount').textContent = `(${total} ord totalt)`;
+  }
+
+  // Notis överst på startsidan: visas när alla ord i de markerade ordlistorna
+  // har setts och just nu har hög sannolikhet att kommas ihåg. Om det finns
+  // ordlistor som inte är markerade föreslås en ny ordlista, annars att fortsätta öva.
+  function updateNotes() {
     const chosen = new Set(selectedCategories());
     const words = vocabulary.filter(word => chosen.has(listOf(word)));
     const now = Date.now();
 
-    const average = measure => words.length
-      ? words.reduce((sum, word) => sum + measure(progress[idOf(word)]), 0) / words.length
-      : 0;
+    const allKnown = words.length > 0 && words.every(word => statusOf(word, now) === 'known');
+    const hasOtherLists = checkboxes().some(c => !c.checked);
 
-    const values = {
-      now: Math.round(average(entry => (entry ? recallNow(entry, now) : 0)) * 100),
-      long: Math.round(average(wordMastery) * 100)
-    };
-
-    $('totalCount').textContent = `(${words.length} ord totalt)`;
-    $('selectedLabel').textContent = `Markerade ordlistor (${chosen.size})`;
-
-    for (const [key, value] of Object.entries(values)) {
-      $(`${key}Value`).textContent = `${value}%`;
-      $(`${key}Bar`).style.width = `${value}%`;
-      $(`${key}Bar`).setAttribute('aria-valuenow', value);
-    }
+    $('restNote').hidden = !allKnown;
+    $('restNote').textContent =
+      'Du kan orden i de valda ordlistorna bra just nu. Kom tillbaka en annan dag för att befästa dem, ' +
+      (hasOtherLists ? 'eller välj en ny ordlista.' : 'eller fortsätt öva om du vill.');
   }
 
   function buildModes() {
@@ -879,7 +944,13 @@
     }));
   }
 
-  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateProgress(); };
+  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateTotalCount(); updateNotes(); };
+
+  $('infoButton').onclick = () => {
+    const open = $('longInfo').hidden;
+    $('longInfo').hidden = !open;
+    $('infoButton').setAttribute('aria-expanded', open);
+  };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
@@ -887,7 +958,8 @@
     saveSelection();
     setMessage('');
     updateToggleLabel();
-    updateProgress();
+    updateTotalCount();
+    updateNotes();
   };
 
   // ---------- Bedömning av skrivna svar ----------
@@ -1007,6 +1079,15 @@
   }
 
   // ---------- Förhörets gång ----------
+  // Felaktiga alternativ för Igenkänning. Med synonymer påslaget tas alla
+  // godkända former bort, så att ett rätt svar aldrig visas som fel alternativ.
+  function distractorsFor(word) {
+    const wrong = word.multipleChoice || [];
+    if (!RECOGNITION_ACCEPTS_SYNONYMS) return wrong;
+    const accepted = new Set(acceptedForms(word));
+    return wrong.filter(option => !accepted.has(option));
+  }
+
   function startSession(selectedMode) {
     clearTimeout(timer);
 
@@ -1023,7 +1104,7 @@
     // Viktat slumpurval: ord som bör repeteras väger mest
     const words = pickForSession(pool, SESSION_LENGTH);
     const incomplete = selectedMode === 'recognition' &&
-      words.find(word => (word.multipleChoice || []).length < 2);
+      words.find(word => distractorsFor(word).length < 2);
     if (incomplete) {
       return setMessage(`Glosan "${incomplete.swedish.main}" behöver minst två svarsalternativ i multipleChoice.`);
     }
@@ -1031,13 +1112,21 @@
     setMessage('');
     mode = selectedMode;
     document.body.dataset.mode = mode;
-    questions = words.map(word => ({
-      word,
-      correctAnswer: word.english.main,
-      options: mode === 'recognition'
-        ? shuffle([word.english.main, ...pick(word.multipleChoice, 2)])
-        : null
-    }));
+    const now = Date.now();
+    questions = words.map(word => {
+      // Med synonymer påslaget visas en slumpad godkänd form som rätt alternativ,
+      // men bara för ord som eleven redan kan (se showsSynonyms)
+      const correctAnswer = mode === 'recognition' && RECOGNITION_ACCEPTS_SYNONYMS && showsSynonyms(word, now)
+        ? pick(acceptedForms(word), 1)[0]
+        : word.english.main;
+      return {
+        word,
+        correctAnswer,
+        options: mode === 'recognition'
+          ? shuffle([correctAnswer, ...pick(distractorsFor(word), 2)])
+          : null
+      };
+    });
     index = 0;
     score = 0;
     results = [];
@@ -1053,7 +1142,7 @@
   function backToMenu() {
     clearTimeout(timer);
     updateMastery();
-    updateProgress();
+    updateNotes();
     show('startScreen');
   }
 
@@ -1115,13 +1204,14 @@
   }
 
   function chooseOption(choice) {
-    const { correctAnswer } = questions[index];
-    if (!submit(choice === correctAnswer ? 1 : 0)) return;
+    const { correctAnswer, word } = questions[index];
+    const accepted = RECOGNITION_ACCEPTS_SYNONYMS ? acceptedForms(word) : [correctAnswer];
+    if (!submit(accepted.includes(choice) ? 1 : 0)) return;
 
     document.querySelectorAll('.option').forEach(button => {
       const text = button.lastChild.textContent;
       button.disabled = true;
-      if (text === correctAnswer) button.classList.add('correct');
+      if (accepted.includes(text)) button.classList.add('correct');
       else if (text === choice) button.classList.add('incorrect');
     });
   }
