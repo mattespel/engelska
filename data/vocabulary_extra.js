@@ -216,9 +216,9 @@ export const vocabulary = [
     examples: [{ swedish: "Det är svårt att förlika ekonomisk tillväxt med miljöhänsyn.", english: "It is difficult to reconcile economic growth with environmental concerns." }]
   },
   {
-    id: "ett-vedermode",
+    id: "en-vedermoda",
     category: "Extra",
-    swedish: { main: "ett vedermöde", alternatives: ["en prövning", "en svårighet"] },
+    swedish: { main: "en vedermöda", alternatives: ["en prövning", "en svårighet"] },
     english: { main: "an ordeal", alternatives: ["a hardship", "an adversity"] },
     multipleChoice: ["a privilege", "an achievement", "a celebration", "an opportunity", "an advantage"],
     examples: [{ swedish: "Familjen genomled många vedermödor under kriget.", english: "The family endured many hardships during the war." }]
