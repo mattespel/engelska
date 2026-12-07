@@ -681,6 +681,271 @@ export const vocabulary = [
     english: { main: "a billion", alternatives: [] },
     multipleChoice: ["a million", "a thousand", "a hundred", "a trillion", "a dozen"],
     examples: [{ swedish: "Landet har över en miljard invånare.", english: "The country has over a billion inhabitants." }]
+  },
+  // Chapter 6b: The story of Lord Ganesh
+  {
+    id: "en-herre",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en herre", alternatives: ["en lord"] },
+    english: { main: "a lord", alternatives: ["a nobleman"] },
+    multipleChoice: ["a god", "a soldier", "a guard", "a creature", "a king"],
+    examples: [{ swedish: "Herren var mycket mäktig.", english: "The lord was very powerful." }]
+  },
+  {
+    id: "en-gud",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en gud", alternatives: [] },
+    english: { main: "a god", alternatives: [] },
+    multipleChoice: ["a goddess", "a soldier", "a guard", "a creature", "a lord"],
+    examples: [{ swedish: "Ganesha är en gud.", english: "Ganesha is a god." }]
+  },
+  {
+    id: "en-elefant",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en elefant", alternatives: [] },
+    english: { main: "an elephant", alternatives: [] },
+    multipleChoice: ["a creature", "a soldier", "a goddess", "a guard", "a god"],
+    examples: [{ swedish: "Elefanten hade en lång snabel.", english: "The elephant had a long trunk." }]
+  },
+  {
+    id: "en-gudinna",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en gudinna", alternatives: [] },
+    english: { main: "a goddess", alternatives: [] },
+    multipleChoice: ["a god", "a lord", "a soldier", "a creature", "a guard"],
+    examples: [{ swedish: "Gudinnan var Ganeshas mor.", english: "The goddess was Ganesha's mother." }]
+  },
+  {
+    id: "skulle",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "skulle", alternatives: ["hade tänkt att"] },
+    english: { main: "was going to", alternatives: ["would"] },
+    multipleChoice: ["was able to", "wanted to", "had to", "used to", "refused to"],
+    examples: [{ swedish: "Hon skulle ta ett bad.", english: "She was going to take a bath." }]
+  },
+  {
+    id: "ett-bad",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "ett bad", alternatives: [] },
+    english: { main: "a bath", alternatives: [] },
+    multipleChoice: ["a journey", "a guard", "a creature", "a soldier", "a story"],
+    examples: [{ swedish: "Hon ville ta ett bad.", english: "She wanted to take a bath." }]
+  },
+  {
+    id: "nagon",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "någon", alternatives: ["en person"] },
+    english: { main: "someone", alternatives: ["somebody"] },
+    multipleChoice: ["no one", "everyone", "something", "anywhere", "nothing"],
+    examples: [{ swedish: "Någon stod utanför dörren.", english: "Someone was standing outside the door." }]
+  },
+  {
+    id: "en-vakt",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en vakt", alternatives: ["en väktare"] },
+    english: { main: "a guard", alternatives: ["a watchman"] },
+    multipleChoice: ["a soldier", "a god", "a creature", "a lord", "a goddess"],
+    examples: [{ swedish: "Pojken var vakt vid dörren.", english: "The boy was a guard at the door." }]
+  },
+  {
+    id: "att-skapa",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att skapa", alternatives: ["att tillverka", "att frambringa"] },
+    english: { main: "to create", alternatives: ["to make", "to form"] },
+    multipleChoice: ["to destroy", "to obey", "to return", "to block", "to sprinkle"],
+    examples: [{ swedish: "Hon kunde skapa en varelse av lera.", english: "She could create a creature from clay." }]
+  },
+  {
+    id: "fran",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "från", alternatives: ["ur"] },
+    english: { main: "from", alternatives: ["out of"] },
+    multipleChoice: ["onto", "under", "beside", "through", "between"],
+    examples: [{ swedish: "Hon skapade en figur från damm.", english: "She created a figure from dust." }]
+  },
+  {
+    id: "smuts",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "smuts", alternatives: [] },
+    english: { main: "dirt", alternatives: ["soil"] },
+    multipleChoice: ["dust", "water", "anger", "sorrow", "wisdom"],
+    examples: [{ swedish: "Hon använde smuts för att skapa en figur.", english: "She used dirt to create a figure." }]
+  },
+  {
+    id: "ett-damm",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "damm", alternatives: [] },
+    english: { main: "dust", alternatives: [] },
+    multipleChoice: ["dirt", "water", "anger", "sorrow", "wisdom"],
+    examples: [{ swedish: "Det fanns damm på golvet.", english: "There was dust on the floor." }]
+  },
+  {
+    id: "att-stra",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att strö", alternatives: ["att sprinkla"] },
+    english: { main: "to sprinkle", alternatives: ["to scatter"] },
+    multipleChoice: ["to create", "to block", "to obey", "to return", "to cut off"],
+    examples: [{ swedish: "Hon strödde vatten över blommorna.", english: "She sprinkled water over the flowers." }]
+  },
+  {
+    id: "en-resa",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en resa", alternatives: ["en färd"] },
+    english: { main: "a journey", alternatives: ["a trip", "a voyage"] },
+    multipleChoice: ["a bath", "a guard", "a creature", "a soldier", "a goddess"],
+    examples: [{ swedish: "Deras resa var lång.", english: "Their journey was long." }]
+  },
+  {
+    id: "att-bli-overraskad",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "överraskad", alternatives: [] },
+    english: { main: "surprised", alternatives: [] },
+    multipleChoice: ["furious", "confused", "pleased", "angry", "sorrowful"],
+    examples: [{ swedish: "Han blev överraskad av vad han såg.", english: "He was surprised by what he saw." }]
+  },
+  {
+    id: "att-hindra",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att hindra", alternatives: ["att stoppa", "att förhindra"] },
+    english: { main: "to block", alternatives: ["to prevent", "to stop"] },
+    multipleChoice: ["to allow", "to create", "to obey", "to return", "to reply"],
+    examples: [{ swedish: "Pojken försökte hindra honom från att gå in.", english: "The boy tried to block him from entering." }]
+  },
+  {
+    id: "att-svara",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att svara", alternatives: ["att besvara"] },
+    english: { main: "to reply", alternatives: ["to answer", "to respond"] },
+    multipleChoice: ["to ask", "to obey", "to create", "to return", "to sprinkle"],
+    examples: [{ swedish: "Han svarade inte på frågan.", english: "He did not reply to the question." }]
+  },
+  {
+    id: "forbryllad",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "förvirrad", alternatives: ["förbryllad", "villrådig"] },
+    english: { main: "confused", alternatives: ["puzzled", "bewildered"] },
+    multipleChoice: ["furious", "pleased", "surprised", "sorrowful", "wise"],
+    examples: [{ swedish: "Han såg förvirrad ut.", english: "He looked confused." }]
+  },
+  {
+    id: "rasande",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "rasande", alternatives: ["vansinnig", "ursinnig"] },
+    english: { main: "furious", alternatives: ["enraged", "very angry"] },
+    multipleChoice: ["confused", "pleased", "surprised", "sorrowful", "wise"],
+    examples: [{ swedish: "Han blev rasande när han såg pojken.", english: "He became furious when he saw the boy." }]
+  },
+  {
+    id: "att-lyda",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att lyda", alternatives: ["att åtlyda", "att följa"] },
+    english: { main: "to obey", alternatives: ["to follow"] },
+    multipleChoice: ["to disobey", "to block", "to create", "to reply", "to return"],
+    examples: [{ swedish: "Soldaten vägrade att lyda ordern.", english: "The soldier refused to obey the order." }]
+  },
+  {
+    id: "att-skara-av",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att skära av", alternatives: ["att hugga av"] },
+    english: { main: "to cut off", alternatives: ["to chop off", "to sever"] },
+    multipleChoice: ["to put on", "to bring", "to create", "to sprinkle", "to obey"],
+    examples: [{ swedish: "Han hotade att skära av grenen.", english: "He threatened to cut off the branch." }]
+  },
+  {
+    id: "att-atervanda",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att återvända", alternatives: ["att komma tillbaka"] },
+    english: { main: "to return", alternatives: ["to come back", "to go back"] },
+    multipleChoice: ["to leave", "to block", "to obey", "to create", "to reply"],
+    examples: [{ swedish: "Han bestämde sig för att återvända.", english: "He decided to return." }]
+  },
+  {
+    id: "liggande",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "liggande", alternatives: ["som ligger"] },
+    english: { main: "lying", alternatives: ["reclining"] },
+    multipleChoice: ["standing", "sitting", "running", "walking", "kneeling"],
+    examples: [{ swedish: "Han låg liggande på marken.", english: "He was lying on the ground." }]
+  },
+  {
+    id: "en-sorg",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "sorg", alternatives: ["ledsenhet"] },
+    english: { main: "sorrow", alternatives: ["grief", "sadness"] },
+    multipleChoice: ["anger", "wisdom", "dirt", "dust", "joy"],
+    examples: [{ swedish: "Hon kände stor sorg.", english: "She felt great sorrow." }]
+  },
+  {
+    id: "en-ilska",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "ilska", alternatives: ["vrede"] },
+    english: { main: "anger", alternatives: ["rage", "fury"] },
+    multipleChoice: ["sorrow", "wisdom", "dust", "joy", "surprise"],
+    examples: [{ swedish: "Hans ilska växte.", english: "His anger grew." }]
+  },
+  {
+    id: "att-skicka",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att skicka", alternatives: ["att sända"] },
+    english: { main: "to send", alternatives: ["to dispatch"] },
+    multipleChoice: ["to bring", "to return", "to create", "to obey", "to reply"],
+    examples: [{ swedish: "Kungen skickade soldaterna.", english: "The king sent the soldiers." }]
+  },
+  {
+    id: "en-soldat",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en soldat", alternatives: ["en krigare"] },
+    english: { main: "a soldier", alternatives: ["a warrior"] },
+    multipleChoice: ["a guard", "a lord", "a god", "a creature", "a goddess"],
+    examples: [{ swedish: "En soldat kom till palatset.", english: "A soldier came to the palace." }]
+  },
+  {
+    id: "att-ta-med",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att ta med", alternatives: ["att föra med sig"] },
+    english: { main: "to bring", alternatives: ["to take along"] },
+    multipleChoice: ["to send", "to return", "to cut off", "to block", "to sprinkle"],
+    examples: [{ swedish: "Han skulle ta med sig elefanten.", english: "He was going to bring the elephant." }]
+  },
+  {
+    id: "en-varelse",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "en varelse", alternatives: ["en levande varelse"] },
+    english: { main: "a creature", alternatives: ["a being"] },
+    multipleChoice: ["a soldier", "a goddess", "a guard", "a lord", "a journey"],
+    examples: [{ swedish: "En märklig varelse stod framför dem.", english: "A strange creature stood in front of them." }]
+  },
+  {
+    id: "dess",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "dess", alternatives: ["sin"] },
+    english: { main: "its", alternatives: [] },
+    multipleChoice: ["his", "her", "their", "our", "your"],
+    examples: [{ swedish: "Elefanten lyfte på sitt huvud och rörde på sin snabel.", english: "The elephant lifted its head and moved its trunk." }]
+  },
+  {
+    id: "att-fasta-pa",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "att fästa", alternatives: ["att sätta fast", "att montera"] },
+    english: { main: "to fix", alternatives: ["to attach", "to fasten"] },
+    multipleChoice: ["to cut", "to take", "to bring", "to block", "to send"],
+    examples: [{ swedish: "De skulle fästa elefantens huvud på kroppen.", english: "They were going to fix the elephant's head onto the body." }]
+  },
+  {
+    id: "nojd",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "nöjd", alternatives: ["belåten", "tillfreds"] },
+    english: { main: "pleased", alternatives: ["satisfied", "content"] },
+    multipleChoice: ["furious", "confused", "surprised", "sorrowful", "angry"],
+    examples: [{ swedish: "Hon var nöjd med resultatet.", english: "She was pleased with the result." }]
+  },
+  {
+    id: "en-vishet",
+    category: "Chapter 6b: The story of Lord Ganesh",
+    swedish: { main: "vishet", alternatives: ["visdom"] },
+    english: { main: "wisdom", alternatives: ["good judgment"] },
+    multipleChoice: ["anger", "sorrow", "dirt", "dust", "surprise"],
+    examples: [{ swedish: "Ganesha förknippas med vishet.", english: "Ganesha is associated with wisdom." }]
   }
 
 ];
