@@ -153,10 +153,8 @@
 
     .categories { border: 0; padding: 0; margin: 20px 0 0; }
 
-    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-    .head h3 { margin: 0; font: 600 1rem var(--sans); }
-    .head h3 small { font-size: inherit; font-weight: 400; color: var(--muted); }
-    .head .text-button { margin: 0 -8px 0 0; font-size: 0.95rem; }
+    .categories legend { font-weight: 600; font-size: 0.95rem; padding: 0 0 10px; }
+    .categories legend small { font-size: inherit; font-weight: 400; color: var(--muted); }
 
     /* Framsteg för de markerade ordlistorna: två staplar, "just nu" och "långtid" */
     .progress {
@@ -187,15 +185,15 @@
     .track { display: grid; gap: 3px; padding: 5px; background: var(--sunken); border-radius: 10px; }
     .track div { width: 0; height: 8px; border-radius: 4px; background: var(--tone); transition: width 0.4s; }
 
-    .wordlists { display: grid; gap: 10px; }
+    .wordlists { display: grid; gap: 6px; }
 
     .wordlist {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
+      gap: 12px;
+      padding: 10px 14px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 10px;
       cursor: pointer;
       user-select: none;
     }
@@ -203,23 +201,18 @@
     .wordlist:hover { border-color: var(--muted); }
     .wordlist:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
     .wordlist:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wordlist input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; flex: none; }
+    .wordlist .name { min-width: 0; overflow-wrap: anywhere; }
+    .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
-    .wordlist input {
-      appearance: none;
-      display: grid;
-      place-items: center;
-      flex: none;
-      width: 30px;
-      height: 30px;
-      margin: 0;
-      border: 2px solid var(--faint);
-      border-radius: 8px;
-    }
-
-    .wordlist input:checked { background: var(--accent); border-color: var(--accent); }
-    .wordlist input:checked::after { content: "✓"; color: var(--on-accent); font-size: 1rem; line-height: 1; }
-    .wordlist .name { min-width: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
-    .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: inherit; white-space: nowrap; }
+    /* Signalstaplar: tre nivåer av behärskning */
+    .signal { display: flex; align-items: flex-end; gap: 2px; flex: none; height: 18px; margin-left: auto; }
+    .signal i { width: 5px; border-radius: 1px; background: var(--faint); }
+    .signal i:nth-child(1) { height: 7px; }
+    .signal i:nth-child(2) { height: 12px; }
+    .signal i:nth-child(3) { height: 18px; }
+    .wordlist:has(input:checked) .signal i { background: var(--surface); }
+    .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
 
     /* Förklaring av staplarna */
     .explain { display: grid; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
@@ -405,7 +398,7 @@
       .panel { padding: 24px 18px; }
       h1 { font-size: 1.7rem; }
       .word { font-size: 2.1rem; margin: 30px 0; }
-      .wordlist { gap: 12px; padding: 14px; }
+      .wordlist { gap: 8px; padding: 10px; }
       .score { font-size: 2.3rem; }
       .result-row { padding: 5px 10px; font-size: 0.9rem; }
     }
@@ -458,11 +451,8 @@
 
       <p class="message" id="startMessage" role="alert"></p>
 
-      <div class="categories" role="group" aria-labelledby="listsTitle">
-        <div class="head">
-          <h3 id="listsTitle">Ordlistor <small id="totalCount"></small></h3>
-          <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
-        </div>
+      <fieldset class="categories">
+        <legend>Ordlistor <small id="totalCount"></small></legend>
 
         <section class="progress" aria-label="Framsteg för markerade ordlistor">
           <div class="progress-meta">
@@ -479,7 +469,8 @@
         </section>
 
         <div class="wordlists" id="categoryList"></div>
-      </div>
+        <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
+      </fieldset>
 
       <div class="explain">
         <p><i class="key now"></i><strong>Just nu</strong> visar hur väl du kan orden i de markerade ordlistorna i dag.
@@ -487,6 +478,7 @@
         <p><i class="key long"></i><strong>Långtid</strong> visar hur stabilt orden sitter i långtidsminnet.
           Den går inte att höja genom att öva många timmar under en dag: övningen måste
           spridas ut över flera dagar eller veckor.</p>
+        <p>De små staplarna vid varje ordlista visar samma sak som <strong>Långtid</strong>, men bara för den ordlistan.</p>
       </div>
     </section>
 
@@ -597,6 +589,11 @@
   // Behärskning av en ordlista: ett ord räknas som helt behärskat när
   // stabiliteten når så här många dagar (skala: logaritmisk).
   const MASTERY_TARGET_DAYS = 60;
+
+  // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
+  // (medelvärdet av ordens behärskning, 0–1)
+  const MASTERY_LEVELS = [0.1, 0.4, 0.75];
+  const LEVEL_LABELS = ['Ej påbörjad', 'Låg behärskning', 'Medelhög behärskning', 'Hög behärskning'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
   const RECALL_HIGH = 0.85;
@@ -860,7 +857,9 @@
     $('categoryList').replaceChildren(...[...counts].map(([category, count]) => {
       const label = document.createElement('label');
       label.className = 'wordlist';
-      label.innerHTML = '<input type="checkbox"><span class="name"><span></span> <small></small></span>';
+      label.innerHTML =
+        '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
+        '<span class="signal" role="img"><i></i><i></i><i></i></span>';
       label.querySelector('input').value = category;
       label.querySelector('input').checked = chosen.has(category);
       label.querySelector('.name span').textContent = category;
@@ -869,11 +868,27 @@
     }));
 
     updateToggleLabel();
+    updateMastery();
     updateProgress();
     updateNotes();
   }
 
-// Räknar om framstegsstaplarna och antalet ord för de markerade ordlistorna.
+  // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
+  // behärskning, där osedda ord räknas som 0) och tänder 0–3 signalstaplar
+  function updateMastery() {
+    document.querySelectorAll('#categoryList .wordlist').forEach(label => {
+      const list = label.querySelector('input').value;
+      const words = vocabulary.filter(word => listOf(word) === list);
+      const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
+      const level = MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
+      const text = LEVEL_LABELS[level];
+
+      label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
+      label.querySelector('.signal').setAttribute('aria-label', text);
+    });
+  }
+
+  // Räknar om framstegsstaplarna och antalet ord för de markerade ordlistorna.
   // Båda är medelvärden över orden (osedda ord räknas som 0):
   // - "just nu": sannolikheten att minnas ordet just nu
   // - "långtid": ordets behärskning, det vill säga hur stabilt det sitter
@@ -1111,6 +1126,7 @@
 
   function backToMenu() {
     clearTimeout(timer);
+    updateMastery();
     updateProgress();
     updateNotes();
     show('startScreen');
