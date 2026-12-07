@@ -946,6 +946,168 @@ export const vocabulary = [
     english: { main: "wisdom", alternatives: ["good judgment"] },
     multipleChoice: ["anger", "sorrow", "dirt", "dust", "surprise"],
     examples: [{ swedish: "Ganesha förknippas med vishet.", english: "Ganesha is associated with wisdom." }]
+  },
+  // Chapter 7a: Can I help you?
+  {
+    id: "ett-jobb",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "ett jobb", alternatives: ["ett arbete"] },
+    english: { main: "a job", alternatives: ["work", "employment"] },
+    multipleChoice: ["a hobby", "a holiday", "a meeting", "a journey", "a message"],
+    examples: [{ swedish: "Jag söker ett nytt jobb.", english: "I'm looking for a new job." }]
+  },
+  {
+    id: "att-ringa",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att ringa", alternatives: ["att ringa till"] },
+    english: { main: "to phone", alternatives: ["to call", "to dial"] },
+    multipleChoice: ["to write", "to visit", "to answer", "to send", "to meet"],
+    examples: [{ swedish: "Jag ska ringa till personalchefen.", english: "I'm going to phone the personnel manager." }]
+  },
+  {
+    id: "lokal",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "lokal", alternatives: ["på orten"] },
+    english: { main: "local", alternatives: ["in the area"] },
+    multipleChoice: ["foreign", "national", "international", "distant", "modern"],
+    examples: [{ swedish: "Hon arbetar på en lokal tidning.", english: "She works for a local newspaper." }]
+  },
+  {
+    id: "en-telefonvaxel",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "en telefonväxel", alternatives: ["en växel"] },
+    english: { main: "a switchboard", alternatives: [] },
+    multipleChoice: ["a telephone number", "a telephone call", "a message", "a telephone box", "a receptionist"],
+    examples: [{ swedish: "Hon arbetar i företagets telefonväxel.", english: "She works at the company's switchboard." }]
+  },
+  {
+    id: "en-personalchef",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "en personalchef", alternatives: ["en personalansvarig"] },
+    english: { main: "a personnel manager", alternatives: ["an HR manager", "a human resources manager"] },
+    multipleChoice: ["a sales manager", "an office assistant", "a receptionist", "a company director", "a shop manager"],
+    examples: [{ swedish: "Jag skulle vilja prata med personalchefen.", english: "I would like to speak to the personnel manager." }]
+  },
+  {
+    id: "vem-ringer",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "Vem är det som ringer?", alternatives: ["Vem ringer?"] },
+    english: { main: "Who's calling?", alternatives: ["Who is speaking?"] },
+    multipleChoice: ["Where are you calling from?", "Who are you looking for?", "Can I help you?", "What is your name?", "Who are you waiting for?"],
+    examples: [{ swedish: "Ursäkta, vem är det som ringer?", english: "Excuse me, who's calling?" }]
+  },
+  {
+    id: "ta-ett-meddelande",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "Kan jag ta ett meddelande?", alternatives: ["Vill du att jag tar ett meddelande?"] },
+    english: { main: "Can I take a message?", alternatives: ["Would you like me to take a message?"] },
+    multipleChoice: ["Can I make a phone call?", "Can I send a letter?", "Can I ask a question?", "Can I leave now?", "Can I help you later?"],
+    examples: [{ swedish: "Hon är inte här just nu. Kan jag ta ett meddelande?", english: "She's not here right now. Can I take a message?" }]
+  },
+  {
+    id: "meddela-henne",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "Jag ska meddela henne.", alternatives: ["Jag låter henne veta."] },
+    english: { main: "I'll let her know.", alternatives: ["I'll tell her."] },
+    multipleChoice: ["I'll call her back.", "I'll ask her.", "I'll help her.", "I'll wait for her.", "I'll send her a message."],
+    examples: [{ swedish: "Jag ska meddela henne att du har ringt.", english: "I'll let her know that you called." }]
+  },
+  {
+    id: "att-tycka-om",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att tycka om", alternatives: ["att gilla", "att vara förtjust i"] },
+    english: { main: "to be fond of", alternatives: ["to like"] },
+    multipleChoice: ["to be afraid of", "to be tired of", "to be worried about", "to be interested in", "to be allergic to"],
+    examples: [{ swedish: "Hon tycker om fåglar.", english: "She is fond of birds." }]
+  },
+  {
+    id: "en-grasparv",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "en gråsparv", alternatives: [] },
+    english: { main: "a house sparrow", alternatives: ["a sparrow"] },
+    multipleChoice: ["a blackbird", "a pigeon", "a seagull", "a robin", "a woodpecker"],
+    examples: [{ swedish: "En gråsparv satt i trädet.", english: "A house sparrow was sitting in the tree." }]
+  },
+  {
+    id: "skadad",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "skadad", alternatives: ["sårad"] },
+    english: { main: "injured", alternatives: ["hurt", "wounded"] },
+    multipleChoice: ["healthy", "strong", "safe", "tired", "frightened"],
+    examples: [{ swedish: "Den skadade fågeln kunde inte flyga.", english: "The injured bird couldn't fly." }]
+  },
+  {
+    id: "allergisk-mot",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "allergisk mot", alternatives: [] },
+    english: { main: "allergic to", alternatives: [] },
+    multipleChoice: ["afraid of", "fond of", "interested in", "tired of", "worried about"],
+    examples: [{ swedish: "Jag är allergisk mot katter.", english: "I'm allergic to cats." }]
+  },
+  {
+    id: "radd-for",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "rädd för", alternatives: ["skrämd av"] },
+    english: { main: "scared of", alternatives: ["afraid of", "frightened of"] },
+    multipleChoice: ["fond of", "allergic to", "interested in", "proud of", "tired of"],
+    examples: [{ swedish: "Hon är rädd för småkryp.", english: "She's scared of creepy-crawlies." }]
+  },
+  {
+    id: "ett-smakryp",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "ett småkryp", alternatives: ["en insekt"] },
+    english: { main: "a creepy-crawly", alternatives: ["a bug", "an insect"] },
+    multipleChoice: ["a house sparrow", "a wild animal", "a pet", "a flower", "a butterfly"],
+    examples: [{ swedish: "Det satt ett småkryp på min arm.", english: "There was a creepy-crawly on my arm." }]
+  },
+  {
+    id: "att-skicka",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att skicka", alternatives: ["att sända"] },
+    english: { main: "to send", alternatives: ["to dispatch"] },
+    multipleChoice: ["to receive", "to borrow", "to keep", "to lose", "to find"],
+    examples: [{ swedish: "Jag ska skicka in min ansökan imorgon.", english: "I'm going to send in my application tomorrow." }]
+  },
+  {
+    id: "en-ansokan",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "en ansökan", alternatives: ["en jobbansökan"] },
+    english: { main: "an application", alternatives: ["a job application"] },
+    multipleChoice: ["an invitation", "an advertisement", "an agreement", "a message", "a recommendation"],
+    examples: [{ swedish: "Hon skickade in en ansökan om jobbet.", english: "She sent in an application for the job." }]
+  },
+  {
+    id: "jag-hoppas-det",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "Jag hoppas det.", alternatives: [] },
+    english: { main: "I hope so.", alternatives: [] },
+    multipleChoice: ["I don't think so.", "I'm afraid not.", "I know that.", "I hope not.", "I suppose not."],
+    examples: [{ swedish: "Tror du att hon kommer? Jag hoppas det.", english: "Do you think she'll come? I hope so." }]
+  },
+  {
+    id: "att-flyga",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att flyga", alternatives: [] },
+    english: { main: "to fly", alternatives: [] },
+    multipleChoice: ["to swim", "to run", "to climb", "to jump", "to crawl"],
+    examples: [{ swedish: "Fågeln har flugit iväg.", english: "The bird has flown away." }]
+  },
+  {
+    id: "att-se-fram-emot",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att se fram emot", alternatives: [] },
+    english: { main: "to look forward to", alternatives: [] },
+    multipleChoice: ["to be afraid of", "to think about", "to take care of", "to get tired of", "to worry about"],
+    examples: [{ swedish: "Jag ser fram emot att träffa dig.", english: "I look forward to seeing you." }]
+  },
+  {
+    id: "att-halla-kontakten",
+    category: "Chapter 7a: Can I help you?",
+    swedish: { main: "att hålla kontakten", alternatives: ["att hålla kontakt"] },
+    english: { main: "to keep in touch", alternatives: ["to stay in touch"] },
+    multipleChoice: ["to lose contact", "to make a phone call", "to get in trouble", "to take a message", "to meet someone"],
+    examples: [{ swedish: "Vi måste hålla kontakten efter att du flyttar.", english: "We must keep in touch after you move." }]
   }
+// Chapter 7b: The domino sparrow
 
 ];
