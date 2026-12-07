@@ -1107,7 +1107,278 @@ export const vocabulary = [
     english: { main: "to keep in touch", alternatives: ["to stay in touch"] },
     multipleChoice: ["to lose contact", "to make a phone call", "to get in trouble", "to take a message", "to meet someone"],
     examples: [{ swedish: "Vi måste hålla kontakten efter att du flyttar.", english: "We must keep in touch after you move." }]
+  },
+  // Chapter 7b: The domino sparrow
+  {
+    id: "en-dominobricka",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en dominobricka", alternatives: ["en domino"] },
+    english: { main: "a domino", alternatives: [] },
+    multipleChoice: ["a chess piece", "a playing card", "a puzzle", "a dice", "a board game"],
+    examples: [{ swedish: "Den första dominobrickan började välta.", english: "The first domino began to topple." }]
+  },
+  {
+    id: "att-valta",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att välta", alternatives: ["att tippa"] },
+    english: { main: "to topple", alternatives: ["to fall over", "to tip over"] },
+    multipleChoice: ["to build", "to catch", "to repair", "to lift", "to hide"],
+    examples: [{ swedish: "Den första brickan välte.", english: "The first tile toppled." }]
+  },
+  {
+    id: "att-vara-uppstalld",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att vara uppställd", alternatives: ["att vara placerad"] },
+    english: { main: "to be set up", alternatives: ["to be arranged", "to be in position"] },
+    multipleChoice: ["to be broken", "to be hidden", "to be removed", "to be destroyed", "to be forgotten"],
+    examples: [{ swedish: "Alla dominobrickor var uppställda.", english: "All the dominoes were set up." }]
+  },
+  {
+    id: "att-forstora",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att förstöra", alternatives: ["att ruinera"] },
+    english: { main: "to spoil", alternatives: ["to ruin", "to destroy"] },
+    multipleChoice: ["to create", "to protect", "to improve", "to repair", "to discover"],
+    examples: [{ swedish: "Fågeln förstörde hela mönstret.", english: "The bird spoiled the whole pattern." }]
+  },
+  {
+    id: "nederlanderna",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "Nederländerna", alternatives: ["Holland"] },
+    english: { main: "the Netherlands", alternatives: ["Holland"] },
+    multipleChoice: ["Germany", "Belgium", "Denmark", "Switzerland", "Austria"],
+    examples: [{ swedish: "Historien utspelade sig i Nederländerna.", english: "The story took place in the Netherlands." }]
+  },
+  {
+    id: "enorm",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "enorm", alternatives: ["väldig", "jättestor"] },
+    english: { main: "enormous", alternatives: ["huge", "immense"] },
+    multipleChoice: ["tiny", "narrow", "ordinary", "shallow", "weak"],
+    examples: [{ swedish: "Det var en enorm samling dominobrickor.", english: "It was an enormous collection of dominoes." }]
+  },
+  {
+    id: "att-stalla-upp",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att ställa upp", alternatives: ["att arrangera", "att placera"] },
+    english: { main: "to set up", alternatives: ["to arrange", "to put up"] },
+    multipleChoice: ["to take down", "to throw away", "to break apart", "to give away", "to look for"],
+    examples: [{ swedish: "De ställde upp tusentals dominobrickor.", english: "They set up thousands of dominoes." }]
+  },
+  {
+    id: "ett-monster",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "ett mönster", alternatives: ["en struktur", "en design"] },
+    english: { main: "a pattern", alternatives: ["a design", "a sequence"] },
+    multipleChoice: ["a mistake", "a question", "a problem", "a result", "a warning"],
+    examples: [{ swedish: "Dominobrickorna bildade ett vackert mönster.", english: "The dominoes formed a beautiful pattern." }]
+  },
+  {
+    id: "att-skapa",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att skapa", alternatives: ["att framställa", "att producera"] },
+    english: { main: "to produce", alternatives: ["to create", "to make"] },
+    multipleChoice: ["to destroy", "to borrow", "to lose", "to follow", "to prevent"],
+    examples: [{ swedish: "De skapade ett imponerande konstverk.", english: "They produced an impressive work of art." }]
+  },
+  {
+    id: "klassisk",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "klassisk", alternatives: ["traditionell"] },
+    english: { main: "classical", alternatives: ["traditional"] },
+    multipleChoice: ["modern", "unusual", "temporary", "ordinary", "recent"],
+    examples: [{ swedish: "De använde klassisk musik.", english: "They used classical music." }]
+  },
+  {
+    id: "ett-arbete",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "ett arbete", alternatives: ["ett jobb", "en syssla"] },
+    english: { main: "work", alternatives: ["a job", "labour"] },
+    multipleChoice: ["a holiday", "a game", "a mistake", "a break", "a journey"],
+    examples: [{ swedish: "Det tog mycket arbete att bygga upp allt.", english: "It took a lot of work to set everything up." }]
+  },
+  {
+    id: "att-slappa-in",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att släppa in", alternatives: ["att låta komma in"] },
+    english: { main: "to let in", alternatives: ["to allow in", "to admit"] },
+    multipleChoice: ["to send away", "to lock out", "to turn off", "to throw out", "to give up"],
+    examples: [{ swedish: "Någon råkade släppa in en fågel.", english: "Someone accidentally let a bird in." }]
+  },
+  {
+    id: "ny",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "ny", alternatives: ["färsk"] },
+    english: { main: "fresh", alternatives: ["new", "recent"] },
+    multipleChoice: ["old", "dirty", "broken", "used", "empty"],
+    examples: [{ swedish: "De behövde ny energi efter arbetet.", english: "They needed fresh energy after the work." }]
+  },
+  {
+    id: "att-fladdra",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att fladdra", alternatives: ["att flaxa"] },
+    english: { main: "to flutter", alternatives: ["to flap lightly"] },
+    multipleChoice: ["to crawl", "to swim", "to sleep", "to dig", "to climb"],
+    examples: [{ swedish: "Sparven fladdrade med vingarna.", english: "The sparrow fluttered its wings." }]
+  },
+  {
+    id: "att-flyga",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att flyga", alternatives: [] },
+    english: { main: "to fly", alternatives: [] },
+    multipleChoice: ["to run", "to jump", "to crawl", "to swim", "to climb"],
+    examples: [{ swedish: "Sparven flög genom rummet.", english: "The sparrow flew through the room." }]
+  },
+  {
+    id: "att-flaxa",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att flaxa", alternatives: ["att slå med vingarna"] },
+    english: { main: "to flap", alternatives: ["to beat one's wings"] },
+    multipleChoice: ["to glide", "to dive", "to land", "to crawl", "to whistle"],
+    examples: [{ swedish: "Fågeln flaxade med vingarna.", english: "The bird flapped its wings." }]
+  },
+  {
+    id: "en-vinge",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en vinge", alternatives: [] },
+    english: { main: "a wing", alternatives: [] },
+    multipleChoice: ["a feather", "a tail", "a beak", "a claw", "a leg"],
+    examples: [{ swedish: "Fågeln hade en skadad vinge.", english: "The bird had a damaged wing." }]
+  },
+  {
+    id: "en-efter-en",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en efter en", alternatives: ["en i taget"] },
+    english: { main: "one after another", alternatives: ["one by one", "in succession"] },
+    multipleChoice: ["all at once", "at the same time", "once in a while", "from time to time", "again and again"],
+    examples: [{ swedish: "Dominobrickorna föll en efter en.", english: "The dominoes fell one after another." }]
+  },
+  {
+    id: "i-ett-nafs",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "i ett nafs", alternatives: ["på nolltid", "på ett ögonblick"] },
+    english: { main: "in no time", alternatives: ["very quickly", "in a flash"] },
+    multipleChoice: ["after a long time", "once a week", "very slowly", "from time to time", "at the last minute"],
+    examples: [{ swedish: "Allt var över i ett nafs.", english: "It was all over in no time." }]
+  },
+  {
+    id: "en-sakerhetslucka",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en säkerhetslucka", alternatives: ["en brist i säkerheten"] },
+    english: { main: "a security gap", alternatives: ["a security weakness", "a security flaw"] },
+    multipleChoice: ["a safety rule", "a security guard", "a locked door", "a warning sign", "a safety measure"],
+    examples: [{ swedish: "En säkerhetslucka gjorde att fågeln kunde komma in.", english: "A security gap allowed the bird to get in." }]
+  },
+  {
+    id: "en-handelse",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en händelse", alternatives: ["en incident", "ett skeende"] },
+    english: { main: "an event", alternatives: ["an incident", "an occurrence"] },
+    multipleChoice: ["a decision", "a promise", "a feeling", "a thought", "a question"],
+    examples: [{ swedish: "Det var en märklig händelse.", english: "It was a strange event." }]
+  },
+  {
+    id: "att-få-panik",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att få panik", alternatives: ["att bli panikslagen"] },
+    english: { main: "to panic", alternatives: ["to become frightened", "to lose control"] },
+    multipleChoice: ["to relax", "to celebrate", "to concentrate", "to laugh", "to hesitate"],
+    examples: [{ swedish: "De fick panik när fågeln flög in.", english: "They panicked when the bird flew in." }]
+  },
+  {
+    id: "att-komma-undan",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att komma undan", alternatives: ["att fly", "att undkomma"] },
+    english: { main: "to get away", alternatives: ["to escape", "to get free"] },
+    multipleChoice: ["to give up", "to turn around", "to fall down", "to calm down", "to come back"],
+    examples: [{ swedish: "Fågeln lyckades komma undan.", english: "The bird managed to get away." }]
+  },
+  {
+    id: "kurragomma",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "kurragömma", alternatives: [] },
+    english: { main: "hide-and-seek", alternatives: [] },
+    multipleChoice: ["tag", "chess", "football", "a puzzle", "a board game"],
+    examples: [{ swedish: "Barnen lekte kurragömma.", english: "The children played hide-and-seek." }]
+  },
+  {
+    id: "en-stund",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en stund", alternatives: ["ett tag"] },
+    english: { main: "a while", alternatives: ["a short time", "a moment"] },
+    multipleChoice: ["a year", "a decade", "a lifetime", "a century", "a week"],
+    examples: [{ swedish: "De väntade en stund.", english: "They waited for a while." }]
+  },
+  {
+    id: "till-slut",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "till slut", alternatives: ["slutligen", "äntligen"] },
+    english: { main: "in the end", alternatives: ["eventually", "finally"] },
+    multipleChoice: ["at first", "in the beginning", "meanwhile", "immediately", "at once"],
+    examples: [{ swedish: "Till slut hittade de fågeln.", english: "In the end, they found the bird." }]
+  },
+  {
+    id: "att-skjuta",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att skjuta", alternatives: ["att avfyra ett skott"] },
+    english: { main: "to shoot", alternatives: ["to fire"] },
+    multipleChoice: ["to throw", "to catch", "to hide", "to drop", "to kick"],
+    examples: [{ swedish: "Han sköt mot ett mål.", english: "He shot at a target." }]
+  },
+  {
+    id: "ett-luftgevar",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "ett luftgevär", alternatives: [] },
+    english: { main: "an air gun", alternatives: ["an air rifle"] },
+    multipleChoice: ["a water pistol", "a hunting knife", "a fishing rod", "a bow", "a telescope"],
+    examples: [{ swedish: "Han hade ett luftgevär.", english: "He had an air gun." }]
+  },
+  {
+    id: "en-djurrattsgrupp",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en djurrättsgrupp", alternatives: ["en djurskyddsorganisation"] },
+    english: { main: "an animal rights group", alternatives: ["an animal welfare organisation"] },
+    multipleChoice: ["a sports club", "a political party", "a music group", "a travel agency", "a business association"],
+    examples: [{ swedish: "En djurrättsgrupp protesterade mot händelsen.", english: "An animal rights group protested against the event." }]
+  },
+  {
+    id: "tyskland",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "Tyskland", alternatives: [] },
+    english: { main: "Germany", alternatives: [] },
+    multipleChoice: ["France", "Italy", "Spain", "Austria", "Poland"],
+    examples: [{ swedish: "Han kom från Tyskland.", english: "He came from Germany." }]
+  },
+  {
+    id: "att-protestera",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att protestera", alternatives: ["att invända"] },
+    english: { main: "to protest", alternatives: ["to object", "to demonstrate"] },
+    multipleChoice: ["to agree", "to accept", "to celebrate", "to support", "to approve"],
+    examples: [{ swedish: "Många människor protesterade mot beslutet.", english: "Many people protested against the decision." }]
+  },
+  {
+    id: "att-visa-sig-vara",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att visa sig vara", alternatives: ["att visa sig"] },
+    english: { main: "to turn out to be", alternatives: ["to prove to be"] },
+    multipleChoice: ["to pretend to be", "to want to be", "to try to become", "to refuse to be", "to seem to disappear"],
+    examples: [{ swedish: "Det visade sig vara ett misstag.", english: "It turned out to be a mistake." }]
+  },
+  {
+    id: "en-hotad-art",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "en hotad art", alternatives: ["en utrotningshotad art"] },
+    english: { main: "an endangered species", alternatives: ["a threatened species"] },
+    multipleChoice: ["a common species", "an extinct species", "a domestic animal", "a wild habitat", "a rare plant"],
+    examples: [{ swedish: "Sparven tillhörde en hotad art.", english: "The sparrow belonged to an endangered species." }]
+  },
+  {
+    id: "att-fa-boter",
+    category: "Chapter 7b: The domino sparrow",
+    swedish: { main: "att få böter", alternatives: ["att bötfällas"] },
+    english: { main: "to be fined", alternatives: ["to receive a fine"] },
+    multipleChoice: ["to be arrested", "to be rewarded", "to be released", "to be promoted", "to be praised"],
+    examples: [{ swedish: "Han fick böter för sitt agerande.", english: "He was fined for his actions." }]
   }
-// Chapter 7b: The domino sparrow
-
 ];
