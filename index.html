@@ -28,6 +28,7 @@
       --text: #14212b;
       --muted: #5a6a77;
       --line: #d5dce2;
+      --now-line: #8a5cc2;
       --faint: #c3ccd4;
       --accent: #1f5f8b;
       --accent-hover: #184b6e;
@@ -52,6 +53,7 @@
       --text: #e5edf2;
       --muted: #94a6b4;
       --line: #2a404f;
+      --now-line: #b794e8;
       --faint: #3b5466;
       --accent: #6db3e0;
       --accent-hover: #8cc5ea;
@@ -171,14 +173,24 @@
     .wordlist .name { min-width: 0; overflow-wrap: anywhere; }
     .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
-    /* Signalstaplar: tre nivåer av behärskning */
-    .signal { display: flex; align-items: flex-end; gap: 2px; flex: none; height: 18px; margin-left: auto; }
+    /* Signalstaplar: två uppsättningar, "just nu" och "långtid" */
+    .signals { display: flex; align-items: flex-end; gap: 10px; flex: none; margin-left: auto; }
+    .signal { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
     .signal i { width: 5px; border-radius: 1px; background: var(--faint); }
     .signal i:nth-child(1) { height: 7px; }
     .signal i:nth-child(2) { height: 12px; }
     .signal i:nth-child(3) { height: 18px; }
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
-    .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
+    .signal.long i.on, .wordlist:has(input:checked) .signal.long i.on { background: var(--correct-line); }
+    .signal.now i.on,  .wordlist:has(input:checked) .signal.now i.on  { background: var(--now-line); }
+    
+    /* Förklaring under ordlistorna */
+    .legend { display: grid; gap: 6px; margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .legend p { margin: 0; }
+    .legend strong { color: var(--text); }
+    .key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
+    .key.now  { background: var(--now-line); }
+    .key.long { background: var(--correct-line); }
 
     .note.due { color: var(--due-text); background: var(--due-bg); border-color: var(--due-line); }
 
@@ -417,11 +429,13 @@
         <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
 
-      <p class="hint">
-        Staplarna visar hur stabilt orden sitter i långtidsminnet, inte hur bra du kan dem just nu.
-        De går inte att höja genom att öva många timmar under en dag: övningen måste spridas ut
-        över flera dagar eller veckor.
-      </p>
+      <div class="legend">
+      <p><span class="key now"></span><strong>Just nu:</strong> hur väl du kan orden i dag.
+        Staplarna sjunker när tiden går, tills du repeterar orden igen.</p>
+      <p><span class="key long"></span><strong>Långtid:</strong> hur stabilt orden sitter i långtidsminnet.
+        Staplarna går inte att höja genom att öva många timmar under en dag: övningen måste
+        spridas ut över flera dagar eller veckor.</p>
+      </div>
     </section>
 
     <!-- Övning -->
@@ -535,6 +549,10 @@
   // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av ordens behärskning, 0–1)
   const MASTERY_LEVELS = [0.1, 0.4, 0.75];
+  // Signalstaplar för "just nu": nedre gränser för 1, 2 och 3 staplar
+  // (medelvärdet av sannolikheten att minnas orden just nu, 0–1)
+  const NOW_LEVELS = [0.2, 0.5, 0.85];
+  const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
   const LEVEL_LABELS = ['Ej påbörjad', 'Låg behärskning', 'Medelhög behärskning', 'Hög behärskning'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
@@ -800,8 +818,11 @@
       const label = document.createElement('label');
       label.className = 'wordlist';
       label.innerHTML =
-        '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
-        '<span class="signal" role="img"><i></i><i></i><i></i></span>';
+  '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
+  '<span class="signals">' +
+    '<span class="signal now" role="img"><i></i><i></i><i></i></span>' +
+    '<span class="signal long" role="img"><i></i><i></i><i></i></span>' +
+  '</span>';
       label.querySelector('input').value = category;
       label.querySelector('input').checked = chosen.has(category);
       label.querySelector('.name span').textContent = category;
@@ -817,16 +838,29 @@
 
   // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
   // behärskning, där osedda ord räknas som 0) och tänder 0–3 signalstaplar
+  // Räknar om båda staplarna för varje ordlista (osedda ord räknas som 0)
   function updateMastery() {
+    const now = Date.now();
+  
+    const setBars = (signal, level, text) => {
+      signal.querySelectorAll('i').forEach((bar, i) => bar.classList.toggle('on', i < level));
+      signal.setAttribute('aria-label', text);
+    };
+  
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const list = label.querySelector('input').value;
       const words = vocabulary.filter(word => listOf(word) === list);
-      const total = words.reduce((sum, word) => sum + wordMastery(progress[idOf(word)]), 0);
-      const level = MASTERY_LEVELS.filter(limit => total / words.length >= limit).length;
-      const text = LEVEL_LABELS[level];
-
-      label.querySelectorAll('.signal i').forEach((bar, i) => bar.classList.toggle('on', i < level));
-      label.querySelector('.signal').setAttribute('aria-label', text);
+      const average = measure =>
+        words.reduce((sum, word) => sum + measure(progress[idOf(word)]), 0) / words.length;
+  
+      const nowAvg = average(entry => (entry ? recallNow(entry, now) : 0));
+      const longAvg = average(wordMastery);
+  
+      const nowLevel = NOW_LEVELS.filter(limit => nowAvg >= limit).length;
+      const longLevel = MASTERY_LEVELS.filter(limit => longAvg >= limit).length;
+  
+      setBars(label.querySelector('.signal.now'), nowLevel, `Just nu: ${NOW_LABELS[nowLevel]}`);
+      setBars(label.querySelector('.signal.long'), longLevel, `Långtid: ${LEVEL_LABELS[longLevel]}`);
     });
   }
 
