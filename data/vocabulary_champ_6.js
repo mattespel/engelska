@@ -884,14 +884,6 @@ export const vocabulary = [
     examples: [{ swedish: "Hans ilska växte.", english: "His anger grew." }]
   },
   {
-    id: "att-skicka",
-    category: "Chapter 6b: The story of Lord Ganesh",
-    swedish: { main: "att skicka", alternatives: ["att sända"] },
-    english: { main: "to send", alternatives: ["to dispatch"] },
-    multipleChoice: ["to bring", "to return", "to create", "to obey", "to reply"],
-    examples: [{ swedish: "Kungen skickade soldaterna.", english: "The king sent the soldiers." }]
-  },
-  {
     id: "en-soldat",
     category: "Chapter 6b: The story of Lord Ganesh",
     swedish: { main: "en soldat", alternatives: ["en krigare"] },
@@ -1164,14 +1156,6 @@ export const vocabulary = [
     english: { main: "a pattern", alternatives: ["a design", "a sequence"] },
     multipleChoice: ["a mistake", "a question", "a problem", "a result", "a warning"],
     examples: [{ swedish: "Dominobrickorna bildade ett vackert mönster.", english: "The dominoes formed a beautiful pattern." }]
-  },
-  {
-    id: "att-skapa",
-    category: "Chapter 7b: The domino sparrow",
-    swedish: { main: "att skapa", alternatives: ["att framställa", "att producera"] },
-    english: { main: "to produce", alternatives: ["to create", "to make"] },
-    multipleChoice: ["to destroy", "to borrow", "to lose", "to follow", "to prevent"],
-    examples: [{ swedish: "De skapade ett imponerande konstverk.", english: "They produced an impressive work of art." }]
   },
   {
     id: "klassisk",
@@ -1520,14 +1504,6 @@ export const vocabulary = [
     examples: [{ swedish: "Vi vill åka utomlands i sommar.", english: "We want to go abroad this summer." }]
   },
   {
-    id: "en-resa",
-    category: "Chapter 8b: Enjoy your meal!",
-    swedish: { main: "en resa", alternatives: ["en tur", "en utflykt"] },
-    english: { main: "a trip", alternatives: ["a journey", "an excursion"] },
-    multipleChoice: ["a meal", "a country", "a ticket", "a hotel", "a passport"],
-    examples: [{ swedish: "Vi gjorde en resa till Frankrike.", english: "We took a trip to France." }]
-  },
-  {
     id: "ett-far",
     category: "Chapter 8b: Enjoy your meal!",
     swedish: { main: "ett får", alternatives: [] },
@@ -1739,7 +1715,7 @@ export const vocabulary = [
     id: "ett-gift",
     category: "Chapter 8b: Enjoy your meal!",
     swedish: { main: "ett gift", alternatives: ["ett dödligt ämne"] },
-    english: { main: "poison", alternatives: ["a toxin"] },
+    english: { main: "a poison", alternatives: ["a toxin"] },
     multipleChoice: ["a medicine", "a vitamin", "a nutrient", "a flavour", "a spice"],
     examples: [{ swedish: "Giftet kan vara mycket farligt.", english: "The poison can be very dangerous." }]
   },
@@ -1763,7 +1739,7 @@ export const vocabulary = [
     id: "att-behova",
     category: "Chapter 8b: Enjoy your meal!",
     swedish: { main: "att behöva", alternatives: ["att vara tvungen att"] },
-    english: { main: "to have to", alternatives: ["to need to", "must"] },
+    english: { main: "to have to", alternatives: ["to need", "to need to", "must"] },
     multipleChoice: ["to be allowed to", "to want to", "to prefer to", "to refuse to", "to decide to"],
     examples: [{ swedish: "Jag måste laga mat idag.", english: "I have to cook today." }]
   },
@@ -1795,7 +1771,7 @@ export const vocabulary = [
     id: "att-koka",
     category: "Chapter 8b: Enjoy your meal!",
     swedish: { main: "att koka", alternatives: ["att sjuda"] },
-    english: { main: "to boil", alternatives: ["to cook in boiling water"] },
+    english: { main: "to boil", alternatives: ["to cook"] },
     multipleChoice: ["to fry", "to grill", "to bake", "to roast", "to freeze"],
     examples: [{ swedish: "Du måste koka potatisen i tjugo minuter.", english: "You have to boil the potatoes for twenty minutes." }]
   }
