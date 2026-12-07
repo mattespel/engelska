@@ -214,25 +214,7 @@
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
     .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--correct-line); }
 
-    /* Förklaring av staplarna */
-    .explain { display: grid; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 0.85rem; }
-    .explain p { margin: 0; }
-    .explain strong { color: var(--text); }
-    .explain .key { margin-right: 6px; }
-
-    .note.due { color: var(--due-text); background: var(--due-bg); border-color: var(--due-line); }
-
     .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
-
-    .note {
-      margin: 0 0 20px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      color: var(--correct-text);
-      background: var(--correct-bg);
-      border: 1px solid var(--correct-line);
-      border-radius: 10px;
-    }
 
     .message {
       min-height: 1.4em;
@@ -438,13 +420,6 @@
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Välj vilka ordlistor du vill öva på längst ner och klicka sedan på en av de tre knapparna för att öva. Varje övningsomgång består av tio ord som väljs ut enligt hur bra du kan dem.</p>
 
-      <p class="note" id="restNote" role="status" hidden>
-        Du kan orden i de valda ordlistorna bra just nu. Kom tillbaka en annan dag
-        för att befästa dem, eller fortsätt öva om du vill.
-      </p>
-
-      <p class="note due" id="dueNote" role="status" hidden></p>
-
       <div class="modes" id="modeList"></div>
 
       <p class="hint">Ju svårare övningen är, desto bättre fastnar orden i minnet.</p>
@@ -471,15 +446,6 @@
         <div class="wordlists" id="categoryList"></div>
         <button class="text-button" id="toggleCategories" type="button">Avmarkera alla</button>
       </fieldset>
-
-      <div class="explain">
-        <p><i class="key now"></i><strong>Just nu</strong> visar hur väl du kan orden i de markerade ordlistorna i dag.
-          Stapeln sjunker när tiden går, tills du repeterar orden igen.</p>
-        <p><i class="key long"></i><strong>Långtid</strong> visar hur stabilt orden sitter i långtidsminnet.
-          Den går inte att höja genom att öva många timmar under en dag: övningen måste
-          spridas ut över flera dagar eller veckor.</p>
-        <p>De små staplarna vid varje ordlista visar samma sak som <strong>Långtid</strong>, men bara för den ordlistan.</p>
-      </div>
     </section>
 
     <!-- Övning -->
@@ -661,19 +627,6 @@
   }
 
   const seenToday = (entry, now) => new Date(entry.lastSeen).toDateString() === new Date(now).toDateString();
-
-  // 'new'   = aldrig övat
-  // 'due'   = bör repeteras: sannolikheten att minnas är under gränsen, eller
-  //           ordet besvarades fel senast
-  // 'known' = kan just nu
-  // Indelningen används för notiserna på startsidan. Urvalet (weightOf nedan)
-  // använder samma gräns, så att det som räknas som "bör repeteras" också är
-  // det som väger tyngst.
-  function statusOf(word, now) {
-    const entry = progress[idOf(word)];
-    if (!entry) return 'new';
-    return recallNow(entry, now) < RECALL_HIGH ? 'due' : 'known';
-  }
 
   // Vikt i urvalet
   function weightOf(word, now) {
@@ -870,7 +823,6 @@
     updateToggleLabel();
     updateMastery();
     updateProgress();
-    updateNotes();
   }
 
   // Räknar om hur väl varje ordlista behärskas (medelvärdet av ordens
@@ -916,31 +868,6 @@
     }
   }
 
-  // Notiser överst på startsidan, för de markerade ordlistorna:
-  // - grön: alla ord har setts och har just nu hög sannolikhet att kommas ihåg
-  // - blå: så många sedda ord har sjunkit under gränsen och bör övas
-  // Osedda ord räknas inte som "att repetera", bara som nya.
-  function updateNotes() {
-    const chosen = new Set(selectedCategories());
-    const words = vocabulary.filter(word => chosen.has(listOf(word)));
-    const now = Date.now();
-
-    let known = 0;
-    let due = 0;
-    for (const word of words) {
-      const status = statusOf(word, now);
-      if (status === 'known') known++;
-      else if (status === 'due') due++;
-    }
-
-    $('restNote').hidden = !words.length || known !== words.length;
-    $('dueNote').hidden = due === 0;
-    if (due) {
-      $('dueNote').textContent =
-        `Just nu finns det ∼${due} ord från de valda ordlistorna som du bör repetera.`;
-    }
-  }
-
   function buildModes() {
     $('modeList').replaceChildren(...MODES.map(({ id, name, desc, level }) => {
       const button = document.createElement('button');
@@ -952,7 +879,7 @@
     }));
   }
 
-  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateProgress(); updateNotes(); };
+  $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateProgress(); };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
@@ -961,7 +888,6 @@
     setMessage('');
     updateToggleLabel();
     updateProgress();
-    updateNotes();
   };
 
   // ---------- Bedömning av skrivna svar ----------
@@ -1128,7 +1054,6 @@
     clearTimeout(timer);
     updateMastery();
     updateProgress();
-    updateNotes();
     show('startScreen');
   }
 
