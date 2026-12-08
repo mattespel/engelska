@@ -510,7 +510,7 @@ export const vocabulary = [
     id: "en-tredjedel",
     category: "6a - Colourful India",
     swedish: { main: "en tredjedel", alternatives: [] },
-    english: { main: "a third", alternatives: ["one third"] },
+    english: { main: "a third", alternatives: ["one third"], exact: true },
     multipleChoice: ["a quarter", "a half", "a fifth", "a tenth", "a whole"],
     examples: [{ swedish: "En tredjedel av landet består av berg.", english: "A third of the country consists of mountains." }]
   },
@@ -574,7 +574,7 @@ export const vocabulary = [
     id: "hinduer",
     category: "6a - Colourful India",
     swedish: { main: "hinduer", alternatives: ["anhängare av hinduismen"] },
-    english: { main: "Hindus", alternatives: [] },
+    english: { main: "Hindus", alternatives: [], caseSensitive: true },
     multipleChoice: ["Buddhists", "Christians", "Muslims", "Jews", "Sikhs"],
     examples: [{ swedish: "Många hinduer betraktar kon som helig.", english: "Many Hindus consider the cow sacred." }]
   },
@@ -654,7 +654,7 @@ export const vocabulary = [
     id: "brittiskt-styre",
     category: "6a - Colourful India",
     swedish: { main: "brittiskt styre", alternatives: [] },
-    english: { main: "British rule", alternatives: [] },
+    english: { main: "British rule", alternatives: [], caseSensitive: true },
     multipleChoice: ["British holiday", "British tradition", "British journey", "British festival", "British temple"],
     examples: [{ swedish: "Landet levde länge under brittiskt styre.", english: "The country lived under British rule for a long time." }]
   },
@@ -1129,7 +1129,7 @@ export const vocabulary = [
     id: "nederlanderna",
     category: "7b - The domino sparrow",
     swedish: { main: "Nederländerna", alternatives: ["Holland"] },
-    english: { main: "the Netherlands", alternatives: ["Holland"] },
+    english: { main: "the Netherlands", alternatives: ["Holland"], caseSensitive: true },
     multipleChoice: ["Germany", "Belgium", "Denmark", "Switzerland", "Austria"],
     examples: [{ swedish: "Historien utspelade sig i Nederländerna.", english: "The story took place in the Netherlands." }]
   },
@@ -1321,7 +1321,7 @@ export const vocabulary = [
     id: "tyskland",
     category: "7b - The domino sparrow",
     swedish: { main: "Tyskland", alternatives: [] },
-    english: { main: "Germany", alternatives: [] },
+    english: { main: "Germany", alternatives: [], caseSensitive: true },
     multipleChoice: ["France", "Italy", "Spain", "Austria", "Poland"],
     examples: [{ swedish: "Han kom från Tyskland.", english: "He came from Germany." }]
   },
@@ -1555,7 +1555,7 @@ export const vocabulary = [
     id: "frankrike",
     category: "8b - Enjoy your meal!",
     swedish: { main: "Frankrike", alternatives: [] },
-    english: { main: "France", alternatives: [] },
+    english: { main: "France", alternatives: [], caseSensitive: true },
     multipleChoice: ["Spain", "Germany", "Italy", "China", "Japan"],
     examples: [{ swedish: "Frankrike är känt för sin mat.", english: "France is famous for its food." }]
   },
@@ -1603,7 +1603,7 @@ export const vocabulary = [
     id: "kina",
     category: "8b - Enjoy your meal!",
     swedish: { main: "Kina", alternatives: [] },
-    english: { main: "China", alternatives: [] },
+    english: { main: "China", alternatives: [], caseSensitive: true },
     multipleChoice: ["Japan", "France", "Mexico", "India", "Germany"],
     examples: [{ swedish: "Hon kommer från Kina.", english: "She comes from China." }]
   },
