@@ -421,11 +421,11 @@
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Välj vilka ordlistor du vill öva på och välj sedan hur du vill öva på dem.</p>
 
-      <p class="note" id="restNote" role="status" hidden></p>
-
       <div class="modes" id="modeList"></div>
 
       <p class="message" id="startMessage" role="alert"></p>
+
+      <p class="note" id="restNote" role="status" hidden></p>
 
       <fieldset class="categories">
         <legend>
@@ -506,7 +506,7 @@
   // Felaktiga alternativ som råkar vara synonymer sorteras bort.
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
-  const SYNONYM_MIN_STABILITY = 10; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+  const SYNONYM_MIN_STABILITY = 14; // dagar: så stabilt måste ordet vara för att synonymer ska visas
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
@@ -535,7 +535,7 @@
 
   // Största möjliga ökning av stabiliteten vid rätt svar. Skrivet svar är
   // starkare bevis för bestående kunskap än ett gissningsbart val.
-  const GAIN = { recognition: 2.0, recall: 2.5, production: 3.0 };
+  const GAIN = { recognition: 2.5, recall: 3.0, production: 3.5 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
@@ -554,7 +554,7 @@
 
   // Minnesstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av sannolikheten att minnas orden just nu, 0–1)
-  const NOW_LEVELS = [0.35, 0.65, 0.95];
+  const NOW_LEVELS = [0.30, 0.60, 0.90];
   const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
