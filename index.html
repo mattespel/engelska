@@ -837,6 +837,14 @@
     updateNotes();
   }
 
+  // Medelvärdet av sannolikheten att minnas orden just nu (osedda ord räknas som 0)
+  function memoryOf(words, now) {
+    return words.reduce((sum, word) => {
+      const entry = progress[idOf(word)];
+      return sum + (entry ? recallNow(entry, now) : 0);
+    }, 0) / words.length;
+  }
+
   // Räknar om minnesstapeln för varje ordlista (medelvärdet över orden av
   // sannolikheten att minnas dem just nu, där osedda ord räknas som 0) och
   // tänder 0–3 staplar
@@ -846,10 +854,7 @@
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const list = label.querySelector('input').value;
       const words = vocabulary.filter(word => listOf(word) === list);
-      const average = words.reduce((sum, word) => {
-        const entry = progress[idOf(word)];
-        return sum + (entry ? recallNow(entry, now) : 0);
-      }, 0) / words.length;
+      const average = memoryOf(words, now);
 
       const level = NOW_LEVELS.filter(limit => average >= limit).length;
       const signal = label.querySelector('.signal');
@@ -866,14 +871,18 @@
   }
 
   // Notis överst på startsidan: visas när alla ord i de markerade ordlistorna
-  // har setts och just nu har hög sannolikhet att kommas ihåg. Om det finns
+  // har setts och just nu har hög sannolikhet att kommas ihåg, och varje markerad
+  // ordlista dessutom har full minnesstapel (tre staplar). Om det finns
   // ordlistor som inte är markerade föreslås en ny ordlista, annars att fortsätta öva.
   function updateNotes() {
-    const chosen = new Set(selectedCategories());
-    const words = vocabulary.filter(word => chosen.has(listOf(word)));
+    const chosen = selectedCategories();
     const now = Date.now();
+    const fullBars = NOW_LEVELS[NOW_LEVELS.length - 1];
 
-    const allKnown = words.length > 0 && words.every(word => statusOf(word, now) === 'known');
+    const allKnown = chosen.length > 0 && chosen.every(list => {
+      const words = vocabulary.filter(word => listOf(word) === list);
+      return words.every(word => statusOf(word, now) === 'known') && memoryOf(words, now) >= fullBars;
+    });
     const hasOtherLists = checkboxes().some(c => !c.checked);
 
     $('restNote').hidden = !allKnown;
