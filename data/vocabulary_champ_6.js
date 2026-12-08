@@ -1001,7 +1001,7 @@ export const vocabulary = [
     category: "7a - Can I help you?",
     swedish: { main: "Jag ska meddela henne.", alternatives: ["Jag låter henne veta."] },
     english: { main: "I'll let her know.", alternatives: ["I'll tell her."] },
-    multipleChoice: ["I'll call her back.", "I'll ask her.", "I'll help her.", "I'll wait for her.", "I'll send her a message."],
+    multipleChoice: ["I'll call her back.", "I'll reach her.", "I'll help her.", "I'll wait for her.", "I'll send for her."],
     examples: [{ swedish: "Jag ska meddela henne att du har ringt.", english: "I'll let her know that you called." }]
   },
   {
@@ -1017,7 +1017,7 @@ export const vocabulary = [
     category: "7a - Can I help you?",
     swedish: { main: "en gråsparv", alternatives: [] },
     english: { main: "a house sparrow", alternatives: ["a sparrow"] },
-    multipleChoice: ["a blackbird", "a pigeon", "a seagull", "a robin", "a woodpecker"],
+    multipleChoice: ["a blackbird", "a pigeon", "a tree sparrow", "a robin", "a woodpecker"],
     examples: [{ swedish: "En gråsparv satt i trädet.", english: "A house sparrow was sitting in the tree." }]
   },
   {
