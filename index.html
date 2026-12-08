@@ -29,7 +29,6 @@
       --muted: #5a6a77;
       --line: #d5dce2;
       --now-line: #3f9a63;
-      --long-line: #5a63c9;
       --faint: #c3ccd4;
       --accent: #1f5f8b;
       --accent-hover: #184b6e;
@@ -55,7 +54,6 @@
       --muted: #94a6b4;
       --line: #2a404f;
       --now-line: #4aa872;
-      --long-line: #939df0;
       --faint: #3b5466;
       --accent: #6db3e0;
       --accent-hover: #8cc5ea;
@@ -187,44 +185,20 @@
     .wordlist .name { min-width: 0; overflow-wrap: anywhere; }
     .wordlist .name small { margin-left: 2px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
-    /* Signalstaplar: två uppsättningar, "just nu" och "långtid" */
-    .signals { display: flex; align-items: flex-end; gap: 10px; flex: none; margin-left: auto; }
+    /* Minnesstaplar: tre staplar som tänds efter hur bra orden sitter just nu */
+    .signals { display: flex; align-items: flex-end; flex: none; margin-left: auto; }
     .signal { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
     .signal i { width: 5px; border-radius: 1px; background: var(--faint); }
     .signal i:nth-child(1) { height: 7px; }
     .signal i:nth-child(2) { height: 12px; }
     .signal i:nth-child(3) { height: 18px; }
     .wordlist:has(input:checked) .signal i { background: var(--surface); }
-    .signal.long i.on, .wordlist:has(input:checked) .signal.long i.on { background: var(--long-line); }
-    .signal.now i.on,  .wordlist:has(input:checked) .signal.now i.on  { background: var(--now-line); }
+    .signal i.on, .wordlist:has(input:checked) .signal i.on { background: var(--now-line); }
 
     /* Förklaring under ordlistorna */
-    .legend { display: grid; gap: 6px; margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .legend { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; text-align: right; }
     .legend p { margin: 0; }
-    .legend strong { color: var(--text); }
-    .key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; }
-    .key.now  { background: var(--now-line); }
-    .key.long { background: var(--long-line); }
-
-    .info-button {
-      display: inline-grid;
-      place-items: center;
-      width: 18px;
-      height: 18px;
-      padding: 0;
-      margin-left: 4px;
-      vertical-align: -3px;
-      color: var(--muted);
-      border-radius: 50%;
-    }
-    .info-button:hover, .info-button[aria-expanded="true"] { color: var(--accent); }
-    .info-button svg { width: 18px; height: 18px; }
-    .info-text {
-      padding: 10px 14px;
-      color: var(--text);
-      background: var(--sunken);
-      border-radius: 10px;
-    }
+    .key { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--now-line); }
 
     .hint { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
 
@@ -262,6 +236,11 @@
     }
 
     .mode:hover { background: var(--sunken-hover); border-color: var(--accent); }
+    .mode > span { flex: 1; min-width: 0; }
+    .mode .play { width: 30px; height: 30px; flex: none; color: var(--accent); }
+    .mode .play circle { fill: currentColor; }
+    .mode .play path { fill: var(--on-accent); }
+    .mode:hover .play { color: var(--accent-hover); }
     .mode strong { display: block; font-size: 1.05rem; }
     .mode em { display: block; font-style: normal; color: var(--muted); font-size: 0.9rem; }
     .mode small { flex: none; color: var(--muted); opacity: 0.8; font-size: 0.82rem; }
@@ -457,15 +436,7 @@
       </fieldset>
 
       <div class="legend">
-      <p><span class="key now"></span><strong></strong>Hur bra orden sitter i minnet just nu.</p>
-      <p><span class="key long"></span><strong></strong>Hur bra orden sitter i långtidsminnet.
-        <button class="info-button" id="infoButton" type="button" aria-expanded="false" aria-controls="longInfo" aria-label="Så höjer du långtidsminnet">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/></svg>
-        </button>
-      </p>
-      <p class="info-text" id="longInfo" hidden>
-        Långtidsstapeln går inte att höja genom att öva om och om igen under samma dag, utan höjs bara när du övar orden med några dagars mellanrum. Då stärks minnet mest!
-      </p>
+        <p><span class="key"></span>Minne</p>
       </div>
     </section>
 
@@ -535,7 +506,7 @@
   // Felaktiga alternativ som råkar vara synonymer sorteras bort.
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
-  const SYNONYM_MIN_STABILITY = 2; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+  const SYNONYM_MIN_STABILITY = 10; // dagar: så stabilt måste ordet vara för att synonymer ska visas
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
@@ -581,16 +552,10 @@
   const WEIGHT_FLOOR = 0.02;      // ord som kan bra
   const SEEN_TODAY_FACTOR = 0.1;
 
-  // Behärskning av en ordlista: ett ord räknas som helt behärskat när
-  // stabiliteten når så här många dagar (skala: logaritmisk).
-  const MASTERY_TARGET_DAYS = 90;
-
-  // Signalstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
-  // (medelvärdet av ordens behärskning, 0–1)
-  const MASTERY_LEVELS = [0.2, 0.5, 0.8];
-  const NOW_LEVELS = [0.2, 0.5, 0.8];
+  // Minnesstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
+  // (medelvärdet av sannolikheten att minnas orden just nu, 0–1)
+  const NOW_LEVELS = [0.35, 0.65, 0.95];
   const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
-  const LEVEL_LABELS = ['Inget långtidsminne', 'Svagt långtidsminne', 'Medel långtidsminne', 'Starkt långtidsminne'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
   const RECALL_HIGH = 0.75;
@@ -703,13 +668,6 @@
         .slice(0, count)
         .map(item => item.word)
     );
-  }
-
-  // 0 (osett eller stabilitet 1 dag) till 1 (stabilitet minst MASTERY_TARGET_DAYS)
-  function wordMastery(entry) {
-    if (!entry) return 0;
-    const m = Math.log(entry.stability) / Math.log(MASTERY_TARGET_DAYS);
-    return Math.min(1, Math.max(0, m));
   }
 
   // ---------- Tillstånd och hjälpfunktioner ----------
@@ -865,10 +823,7 @@
       label.className = 'wordlist';
       label.innerHTML =
         '<input type="checkbox"><span class="name"><span></span> <small></small></span>' +
-        '<span class="signals">' +
-          '<span class="signal now" role="img"><i></i><i></i><i></i></span>' +
-          '<span class="signal long" role="img"><i></i><i></i><i></i></span>' +
-        '</span>';
+        '<span class="signals"><span class="signal" role="img"><i></i><i></i><i></i></span></span>';
       label.querySelector('input').value = category;
       label.querySelector('input').checked = chosen.has(category);
       label.querySelector('.name span').textContent = category;
@@ -877,35 +832,29 @@
     }));
 
     updateToggleLabel();
-    updateMastery();
+    updateMemory();
     updateTotalCount();
     updateNotes();
   }
 
-  // Räknar om båda staplarna för varje ordlista (medelvärdet över orden,
-  // där osedda ord räknas som 0) och tänder 0–3 signalstaplar
-  function updateMastery() {
+  // Räknar om minnesstapeln för varje ordlista (medelvärdet över orden av
+  // sannolikheten att minnas dem just nu, där osedda ord räknas som 0) och
+  // tänder 0–3 staplar
+  function updateMemory() {
     const now = Date.now();
-
-    const setBars = (signal, level, text) => {
-      signal.querySelectorAll('i').forEach((bar, i) => bar.classList.toggle('on', i < level));
-      signal.setAttribute('aria-label', text);
-    };
 
     document.querySelectorAll('#categoryList .wordlist').forEach(label => {
       const list = label.querySelector('input').value;
       const words = vocabulary.filter(word => listOf(word) === list);
-      const average = measure =>
-        words.reduce((sum, word) => sum + measure(progress[idOf(word)]), 0) / words.length;
+      const average = words.reduce((sum, word) => {
+        const entry = progress[idOf(word)];
+        return sum + (entry ? recallNow(entry, now) : 0);
+      }, 0) / words.length;
 
-      const nowAvg = average(entry => (entry ? recallNow(entry, now) : 0));
-      const longAvg = average(wordMastery);
-
-      const nowLevel = NOW_LEVELS.filter(limit => nowAvg >= limit).length;
-      const longLevel = MASTERY_LEVELS.filter(limit => longAvg >= limit).length;
-
-      setBars(label.querySelector('.signal.now'), nowLevel, `Just nu: ${NOW_LABELS[nowLevel]}`);
-      setBars(label.querySelector('.signal.long'), longLevel, `Långtid: ${LEVEL_LABELS[longLevel]}`);
+      const level = NOW_LEVELS.filter(limit => average >= limit).length;
+      const signal = label.querySelector('.signal');
+      signal.querySelectorAll('i').forEach((bar, i) => bar.classList.toggle('on', i < level));
+      signal.setAttribute('aria-label', `Minne: ${NOW_LABELS[level]}`);
     });
   }
 
@@ -938,19 +887,15 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'mode';
-      button.innerHTML = `<span><strong>${name}</strong><em>${desc}</em></span><small>${level}</small>`;
+      button.innerHTML =
+        '<svg class="play" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M9.5 7.2v9.6l8-4.8z"/></svg>' +
+        `<span><strong>${name}</strong><em>${desc}</em></span><small>${level}</small>`;
       button.onclick = () => startSession(id);
       return button;
     }));
   }
 
   $('categoryList').onchange = () => { saveSelection(); setMessage(''); updateToggleLabel(); updateTotalCount(); updateNotes(); };
-
-  $('infoButton').onclick = () => {
-    const open = $('longInfo').hidden;
-    $('longInfo').hidden = !open;
-    $('infoButton').setAttribute('aria-expanded', open);
-  };
 
   $('toggleCategories').onclick = () => {
     const check = !checkboxes().every(c => c.checked);
@@ -965,11 +910,13 @@
   // ---------- Bedömning av skrivna svar ----------
   const LEADING_WORDS = new Set(['to', 'a', 'an', 'the']);
 
-  // Gemener, enhetliga apostrofer, utan skiljetecken sist och utan inledande "to", "a", "an" eller "the"
-  function normalize(text) {
+  // Gemener, enhetliga apostrofer, utan skiljetecken sist och utan inledande "to", "a", "an" eller "the".
+  // Med keepLeading = true behålls det inledande ordet (för glosor som "a third").
+  // Med keepCase = true behålls versaler och gemener (för caseSensitive-glosor).
+  function normalize(text, keepLeading = false, keepCase = false) {
     // Snygga apostrofer (’ från telefoner) räknas som vanliga '
-    const words = text.trim().toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.!?,;]+$/, '').split(/\s+/);
-    if (words.length > 1 && LEADING_WORDS.has(words[0])) words.shift();
+    const words = (keepCase ? text.trim() : text.trim().toLowerCase()).replace(/[’‘`´]/g, "'").replace(/[.!?,;]+$/, '').split(/\s+/);
+    if (!keepLeading && words.length > 1 && LEADING_WORDS.has(words[0])) words.shift();
     return words.join(' ');
   }
 
@@ -1047,35 +994,57 @@
   addContraction("let's", 'let us');
 
   // Originaltexten och alla möjliga fullständiga former av en (redan normaliserad) text
-  function expandContractions(text) {
+  // Med keepCase får den utskrivna formen inledande versal om sammandragningen hade det ("I'm" → "I am")
+  function expandContractions(text, keepCase = false) {
     let results = [[]];
     for (const token of text.split(' ')) {
       const [, word, tail] = token.match(/^(.*?)([.,;:!?]*)$/);
-      const options = (CONTRACTIONS.get(word) ?? [word]).map(option => option + tail);
+      const found = CONTRACTIONS.get(word.toLowerCase());
+      const capital = keepCase && found && /^[A-Z]/.test(word);
+      const options = (found ?? [word]).map(option =>
+        (capital ? option[0].toUpperCase() + option.slice(1) : option) + tail);
       results = results.flatMap(parts => options.map(option => [...parts, option]));
     }
     // Originaltexten ingår också, så att en glömd apostrof ("dont") räknas som ett stavfel
     return [...new Set([text, ...results.map(parts => parts.join(' '))])];
   }
 
-  // Poäng: 1 = rätt, 0.5 = nästan rätt (stavfel), 0 = fel
+  // Poäng: 1 = rätt, 0.5 = nästan rätt (stavfel, eller bara fel versaler för
+  // caseSensitive-glosor), 0 = fel
   function gradeTyped(typed, word) {
-    const typedForms = expandContractions(normalize(typed));
+    // Glosor markerade med exact: true (i english-objektet eller på glosan) kräver
+    // det inledande ordet, till exempel "a third". Annars är to/a/an/the valfria.
+    const keep = Boolean(word.english.exact ?? word.exact);
+    // Glosor markerade med caseSensitive: true kräver rätt versaler/gemener
+    // (till exempel "British"). Fel versaler ger "nästan rätt".
+    const caseSensitive = Boolean(word.english.caseSensitive ?? word.caseSensitive);
+
+    const typedForms = expandContractions(normalize(typed, keep));
+    const typedCased = caseSensitive ? expandContractions(normalize(typed, keep, true), true) : [];
     let best = null;
+    let caseOnly = null;
 
     for (const form of acceptedForms(word)) {
-      for (const formNorm of expandContractions(normalize(form))) {
+      const formCased = caseSensitive ? expandContractions(normalize(form, keep, true), true) : [];
+
+      for (const formNorm of expandContractions(normalize(form, keep))) {
         for (const typedNorm of typedForms) {
           const distance = editDistance(typedNorm, formNorm);
 
-          if (distance === 0) return { points: 1, match: form };
-          if (distance <= allowedTypos(formNorm.length) && (!best || distance < best.distance)) {
+          if (distance === 0) {
+            if (!caseSensitive || typedCased.some(t => formCased.includes(t))) {
+              return { points: 1, match: form };
+            }
+            caseOnly ??= { match: form };
+          } else if (distance <= allowedTypos(formNorm.length) && (!best || distance < best.distance)) {
             best = { distance, match: form };
           }
         }
       }
     }
-    return { points: best ? 0.5 : 0, match: best?.match };
+
+    const almost = caseOnly ?? best;
+    return { points: almost ? 0.5 : 0, match: almost?.match };
   }
 
   // ---------- Förhörets gång ----------
@@ -1141,7 +1110,7 @@
 
   function backToMenu() {
     clearTimeout(timer);
-    updateMastery();
+    updateMemory();
     updateNotes();
     show('startScreen');
   }
