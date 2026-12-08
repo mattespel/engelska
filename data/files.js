@@ -5,5 +5,5 @@
 // category: 'Chapter 5a: Harvey', och inte av vilken fil glosan ligger i.
 export default [
   'vocabulary_champ_6.js',
-  'vocabulary_extra.js'
+  //'vocabulary_extra.js'
 ];
