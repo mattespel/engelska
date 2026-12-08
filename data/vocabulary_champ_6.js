@@ -1775,10 +1775,315 @@ export const vocabulary = [
     multipleChoice: ["to fry", "to grill", "to bake", "to roast", "to freeze"],
     examples: [{ swedish: "Du måste koka potatisen i tjugo minuter.", english: "You have to boil the potatoes for twenty minutes." }]
   },
-  // 9a - Things to do in Sydney
+  // Chapter 9a: Down under
+  {
+    id: "australien",
+    category: "9a - Down under",
+    swedish: { main: "Australien", alternatives: [] },
+    english: { main: "down under", alternatives: ["Australia"] },
+    multipleChoice: ["up north", "overseas", "back home", "out west", "down south"],
+    examples: [{ swedish: "Många drömmer om att resa till Australien.", english: "Many people dream of travelling down under." }]
+  },
+  {
+    id: "vildmark",
+    category: "9a - Down under",
+    swedish: { main: "vildmark", alternatives: ["buskmark", "obygd"] },
+    english: { main: "bushland", alternatives: ["wilderness", "the outback"] },
+    multipleChoice: ["farmland", "coastline", "suburb", "harbour", "highway"],
+    examples: [{ swedish: "Stora delar av Australien består av vildmark.", english: "Large parts of Australia consist of bushland." }]
+  },
+  {
+    id: "tva-ganger",
+    category: "9a - Down under",
+    swedish: { main: "två gånger", alternatives: ["dubbelt"] },
+    english: { main: "twice", alternatives: ["two times"] },
+    multipleChoice: ["once", "half", "never", "seldom", "always"],
+    examples: [{ swedish: "Landet är mer än två gånger så stort som Indien.", english: "The country is more than twice the size of India." }]
+  },
+  {
+    id: "sodra",
+    category: "9a - Down under",
+    swedish: { main: "södra", alternatives: ["sydliga"] },
+    english: { main: "southern", alternatives: [] },
+    multipleChoice: ["northern", "eastern", "western", "central", "coastal"],
+    examples: [{ swedish: "Australien ligger på det södra halvklotet.", english: "Australia is located in the southern hemisphere." }]
+  },
+  {
+    id: "ett-jordklot",
+    category: "9a - Down under",
+    swedish: { main: "ett jordklot", alternatives: ["en glob", "jorden"] },
+    english: { main: "a globe", alternatives: ["a world"] },
+    multipleChoice: ["a map", "a continent", "an island", "an ocean", "a compass"],
+    examples: [{ swedish: "Titta på ett jordklot så ser du hur långt bort det ligger.", english: "Look at a globe and you will see how far away it is." }]
+  },
+  {
+    id: "pa-aratal",
+    category: "9a - Down under",
+    swedish: { main: "på åratal", alternatives: ["i åratal", "under många år"] },
+    english: { main: "for years", alternatives: ["for ages"] },
+    multipleChoice: ["for days", "right now", "next week", "in time", "at once"],
+    examples: [{ swedish: "Ibland regnar det inte i öknen på åratal.", english: "Sometimes it does not rain in the desert for years." }]
+  },
+  {
+    id: "norra",
+    category: "9a - Down under",
+    swedish: { main: "norra", alternatives: ["nordliga"] },
+    english: { main: "northern", alternatives: [] },
+    multipleChoice: ["southern", "eastern", "western", "inner", "outer"],
+    examples: [{ swedish: "Det är mycket varmt i norra Australien.", english: "It is very hot in northern Australia." }]
+  },
+  {
+    id: "en-majoritet",
+    category: "9a - Down under",
+    swedish: { main: "en majoritet", alternatives: ["ett flertal"] },
+    english: { main: "a majority", alternatives: [] },
+    multipleChoice: ["a minority", "a quarter", "a limit", "a crowd", "a pair"],
+    examples: [{ swedish: "En majoritet av befolkningen bor nära kusten.", english: "A majority of the population lives near the coast." }]
+  },
+  {
+    id: "en-australier",
+    category: "9a - Down under",
+    swedish: { main: "en australier", alternatives: ["en australiensare"] },
+    english: { main: "an Australian", alternatives: ["an Aussie"], caseSensitive:true },
+    multipleChoice: ["an Asian", "a European", "an American", "a Brit", "a foreigner"],
+    examples: [{ swedish: "En australier är ofta van vid varmt väder.", english: "An Australian is often used to warm weather." }]
+  },
+  {
+    id: "en-urinvanares",
+    category: "9a - Down under",
+    swedish: { main: "en aborigin", alternatives: ["en urinvånare"] },
+    english: { main: "an Aboriginal", alternatives: ["an Aborigine", "an indigenous person"], caseSensitive:true },
+    multipleChoice: ["an immigrant", "a settler", "a prisoner", "a tourist", "a pioneer"],
+    examples: [{ swedish: "Som urinvånare har han en djup kunskap om naturen.", english: "As an Aboriginal, he has a deep knowledge of nature." }]
+  },
+  {
+    id: "en-immigrant",
+    category: "9a - Down under",
+    swedish: { main: "en invandrare", alternatives: ["en immigrant"] },
+    english: { main: "an immigrant", alternatives: ["an alien"] },
+    multipleChoice: ["a citizen", "a native", "a prisoner", "a guard", "a guide"],
+    examples: [{ swedish: "Hennes farfar kom till landet som immigrant.", english: "Her grandfather came to the country as an immigrant." }]
+  },
+  {
+    id: "fullstandigt",
+    category: "9a - Down under",
+    swedish: { main: "fullständigt", alternatives: ["helt", "total"] },
+    english: { main: "completely", alternatives: ["totally", "entirely"] },
+    multipleChoice: ["partly", "barely", "hardly", "rarely", "slowly"],
+    examples: [{ swedish: "Landskapet förändrades fullständigt.", english: "The landscape changed completely." }]
+  },
+  {
+    id: "att-do-av",
+    category: "9a - Down under",
+    swedish: { main: "att dö av", alternatives: ["att avlida av"] },
+    english: { main: "to die from", alternatives: ["to die of"] },
+    multipleChoice: ["to recover from", "to suffer with", "to survive in", "to escape from", "to live on"],
+    examples: [{ swedish: "Många dog av nya sjukdomar som européerna förde med sig.", english: "Many people died from new diseases brought by the Europeans." }]
+  },
+  {
+    id: "en-sjukdom",
+    category: "9a - Down under",
+    swedish: { main: "en sjukdom", alternatives: ["en åkomma"] },
+    english: { main: "a disease", alternatives: ["an illness", "a sickness"] },
+    multipleChoice: ["a cure", "a medicine", "an injury", "a treatment", "a symptom"],
+    examples: [{ swedish: "Det var en farlig sjukdom som spred sig snabbt.", english: "It was a dangerous disease that spread quickly." }]
+  },
+  {
+    id: "att-finnas",
+    category: "9a - Down under",
+    swedish: { main: "att finnas", alternatives: ["att existera"] },
+    english: { main: "to exist", alternatives: [] },
+    multipleChoice: ["to disappear", "to vanish", "to pretend", "to arrive", "to leave"],
+    examples: [{ swedish: "De här djuren finns inte någon annanstans i världen.", english: "These animals do not exist anywhere else in the world." }]
+  },
+  {
+    id: "en-kastare",
+    category: "9a - Down under",
+    swedish: { main: "en kastare", alternatives: [] },
+    english: { main: "a thrower", alternatives: [] },
+    multipleChoice: ["a catcher", "a runner", "a hunter", "a climber", "a swimmer"],
+    examples: [{ swedish: "De använde ett redskap som fungerar som en kastare för spjut.", english: "They used a tool that acts as a thrower for spears." }]
+  },
+  {
+    id: "en-brottsling",
+    category: "9a - Down under",
+    swedish: { main: "en brottsling", alternatives: ["en förbrytare", "en kriminell"] },
+    english: { main: "a criminal", alternatives: ["an offender"] },
+    multipleChoice: ["a judge", "a lawyer", "a witness", "a victim", "a police officer"],
+    examples: [{ swedish: "Storbritannien skickade en brottsling på ett skepp till Australien.", english: "Britain sent a criminal on a ship to Australia." }]
+  },
+  {
+    id: "att-gora-sig-av-med",
+    category: "9a - Down under",
+    swedish: { main: "att göra sig av med", alternatives: ["att bli kvitt"] },
+    english: { main: "to get rid of", alternatives: ["to dispose of"] },
+    multipleChoice: ["to hold on to", "to look after", "to search for", "to pick up", "to bring back"],
+    examples: [{ swedish: "De ville göra sig av med fångarna från de överfulla fängelserna.", english: "They wanted to get rid of the prisoners from the crowded prisons." }]
+  },
+  {
+    id: "en-mordare",
+    category: "9a - Down under",
+    swedish: { main: "en mördare", alternatives: [] },
+    english: { main: "a murderer", alternatives: ["a killer"] },
+    multipleChoice: ["a thief", "a guard", "a prisoner", "a detective", "a suspect"],
+    examples: [{ swedish: "Inte varje fånge var en farlig mördare.", english: "Not every prisoner was a dangerous murderer." }]
+  },
+  {
+    id: "enkel",
+    category: "9a - Down under",
+    swedish: { main: "enkel", alternatives: ["simpel", "lätt"] },
+    english: { main: "simple", alternatives: ["easy"] },
+    multipleChoice: ["complicated", "difficult", "serious", "expensive", "modern"],
+    examples: [{ swedish: "Många dömdes för ett mycket enkelt brott.", english: "Many were convicted of a very simple crime." }]
+  },
+  {
+    id: "ett-brott",
+    category: "9a - Down under",
+    swedish: { main: "ett brott", alternatives: [] },
+    english: { main: "a crime", alternatives: ["an offence"] },
+    multipleChoice: ["a law", "a punishment", "a rule", "a trial", "a mistake"],
+    examples: [{ swedish: "Att stjäla mat räknades som ett allvarligt brott.", english: "Stealing food was considered a serious crime." }]
+  },
+  {
+    id: "en-limpa",
+    category: "9a - Down under",
+    swedish: { main: "en limpa", alternatives: ["ett bröd"] },
+    english: { main: "a loaf", alternatives: ["a loaf of bread"] },
+    multipleChoice: ["a slice", "a crumb", "a cake", "a meal", "a plate"],
+    examples: [{ swedish: "Han blev straffad för att ha stulit en limpa bröd.", english: "He was punished for stealing a loaf of bread." }]
+  },
+  {
+    id: "att-leda",
+    category: "9a - Down under",
+    swedish: { main: "att leda", alternatives: ["att föra", "att styra"] },
+    english: { main: "to lead", alternatives: ["to guide"] },
+    multipleChoice: ["to follow", "to stop", "to wait", "to block", "to lose"],
+    examples: [{ swedish: "Detta kunde leda till ett hårt straff.", english: "This could lead to a harsh punishment." }]
+  },
+  {
+    id: "utvisning",
+    category: "9a - Down under",
+    swedish: { main: "utvisning", alternatives: ["deportation"] },
+    english: { main: "deportation", alternatives: ["expulsion", "penalty"] },
+    multipleChoice: ["immigration", "invitation", "celebration", "education", "vacation"],
+    examples: [{ swedish: "Straffet för småbrott var ofta utvisning till Australien.", english: "The punishment for petty crimes was often deportation to Australia." }]
+  },
+  {
+    id: "att-harstamma",
+    category: "9a - Down under",
+    swedish: { main: "att härstamma", alternatives: ["att komma ifrån"] },
+    english: { main: "to originate", alternatives: ["to come from"] },
+    multipleChoice: ["to disappear", "to travel", "to settle", "to separate", "to end"],
+    examples: [{ swedish: "Många australier härstammar från Storbritannien och Irland.", english: "Many Australians originate from Britain and Ireland." }]
+  },
+  {
+    id: "nufortiden",
+    category: "9a - Down under",
+    swedish: { main: "nuförtiden", alternatives: ["numera", "i dag"] },
+    english: { main: "nowadays", alternatives: ["today", "these days"] },
+    multipleChoice: ["long ago", "yesterday", "soon", "never", "suddenly"],
+    examples: [{ swedish: "Nuförtiden kommer invandrare från hela världen.", english: "Nowadays, immigrants come from all over the world." }]
+  },
+  {
+    id: "asien",
+    category: "9a - Down under",
+    swedish: { main: "Asien", alternatives: [] },
+    english: { main: "Asia", alternatives: [], caseSensitive:true },
+    multipleChoice: ["Europe", "Africa", "America", "Antarctica", "Australia"],
+    examples: [{ swedish: "Många nya invånare har flyttat dit från Asien.", english: "Many new residents have moved there from Asia." }]
+  },
+  {
+    id: "mangkulturell",
+    category: "9a - Down under",
+    swedish: { main: "mångkulturell", alternatives: [] },
+    english: { main: "multicultural", alternatives: [] },
+    multipleChoice: ["traditional", "isolated", "historical", "national", "identical"],
+    examples: [{ swedish: "Australien är i dag ett mycket mångkulturellt samhälle.", english: "Australia is a very multicultural society today." }]
+  },
+  {
+    id: "unik-for",
+    category: "9a - Down under",
+    swedish: { main: "unik för", alternatives: ["säregen för"] },
+    english: { main: "unique to", alternatives: [] },
+    multipleChoice: ["common in", "similar to", "afraid of", "famous for", "far from"],
+    examples: [{ swedish: "Kängurun och koalan är djur som är unika för Australien.", english: "The kangaroo and the koala are animals unique to Australia." }]
+  },
+  {
+    id: "att-odla",
+    category: "9a - Down under",
+    swedish: { main: "att odla", alternatives: ["att växa"] },
+    english: { main: "to grow", alternatives: ["to cultivate", "to farm"] },
+    multipleChoice: ["to harvest", "to pick", "to cut", "to destroy", "to buy"],
+    examples: [{ swedish: "Bönderna försöker odla grödor i den torra jorden.", english: "The farmers try to grow crops in the dry soil." }]
+  },
+  {
+    id: "mansklighet",
+    category: "9a - Down under",
+    swedish: { main: "mänsklighet", alternatives: [] },
+    english: { main: "mankind", alternatives: ["humanity", "humankind"] },
+    multipleChoice: ["nature", "wildlife", "animals", "machines", "spirits"],
+    examples: [{ swedish: "Dessa djur levde isolerade från människan i miljontals år.", english: "These animals lived isolated from man for millions of years." }]
+  },
+  {
+    id: "att-ge",
+    category: "9a - Down under",
+    swedish: { main: "att ge", alternatives: ["att framställa", "att producera"] },
+    english: { main: "to produce", alternatives: ["to yield", "to provide", "to give"] },
+    multipleChoice: ["to consume", "to waste", "to import", "to remove", "to hide"],
+    examples: [{ swedish: "Fåren i Australien ger mycket fin ull.", english: "The sheep in Australia produce very fine wool." }]
+  },
+  {
+    id: "en-fjardedel",
+    category: "9a - Down under",
+    swedish: { main: "en fjärdedel", alternatives: ["en kvart"] },
+    english: { main: "a quarter", alternatives: ["a fourth"], exact:true },
+    multipleChoice: ["a half", "a third", "a dozen", "a pair", "a hundred"],
+    examples: [{ swedish: "Landet står för ungefär en fjärdedel av världens ull.", english: "The country accounts for about a quarter of the world's wool." }]
+  },
+  {
+    id: "ull",
+    category: "9a - Down under",
+    swedish: { main: "ull", alternatives: ["fårull"] },
+    english: { main: "wool", alternatives: [] },
+    multipleChoice: ["cotton", "silk", "leather", "linen", "fur"],
+    examples: [{ swedish: "En varm tröja av ull är skön på vintern.", english: "A warm sweater made of wool is nice in winter." }]
+  },
+  {
+    id: "en-fange",
+    category: "9a - Down under",
+    swedish: { main: "en fånge", alternatives: ["en straffånge"] },
+    english: { main: "a prisoner", alternatives: ["a convict", "an inmate"] },
+    multipleChoice: ["a guard", "a judge", "a sailor", "a captain", "a settler"],
+    examples: [{ swedish: "Varje fånge tvingades arbeta hårt med att bygga vägar.", english: "Every prisoner was forced to work hard building roads." }]
+  },
+  {
+    id: "en-groda",
+    category: "9a - Down under",
+    swedish: { main: "en gröda", alternatives: ["en skörd"] },
+    english: { main: "a crop", alternatives: ["a harvest"] },
+    multipleChoice: ["a weed", "a forest", "a desert", "a flower", "a stone"],
+    examples: [{ swedish: "Vete är en viktig gröda för australiska bönder.", english: "Wheat is an important crop for Australian farmers." }]
+  },
+  {
+    id: "pa-jorden",
+    category: "9a - Down under",
+    swedish: { main: "på jorden", alternatives: ["i världen"] },
+    english: { main: "on Earth", alternatives: ["in the world"] },
+    multipleChoice: ["in space", "under water", "on Mars", "in the sky", "underground"],
+    examples: [{ swedish: "Stora barriärrevet är det största korallrevet på jorden.", english: "The Great Barrier Reef is the largest coral reef on Earth." }]
+  },
+  {
+    id: "att-snorkla",
+    category: "9a - Down under",
+    swedish: { main: "att snorkla", alternatives: [] },
+    english: { main: "to snorkel", alternatives: [] },
+    multipleChoice: ["to surf", "to sail", "to hike", "to climb", "to ski"],
+    examples: [{ swedish: "Turister älskar att snorkla bland de färgglada fiskarna.", english: "Tourists love to snorkel among the colourful fish." }]
+  },
+  // 9b - Things to do in Sydney
   {
     id: "skonhet",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "skönhet", alternatives: ["vackerhet"] },
     english: { main: "beauty", alternatives: ["loveliness"] },
     multipleChoice: ["danger", "silence", "strength", "wisdom", "speed"],
@@ -1786,7 +2091,7 @@ export const vocabulary = [
   },
   {
     id: "en-hamn",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en hamn", alternatives: [] },
     english: { main: "a harbour", alternatives: ["a port"] },
     multipleChoice: ["a beach", "an island", "a bridge", "a valley", "a mountain"],
@@ -1794,7 +2099,7 @@ export const vocabulary = [
   },
   {
     id: "en-bro",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en bro", alternatives: [] },
     english: { main: "a bridge", alternatives: [] },
     multipleChoice: ["a tunnel", "a tower", "a road", "a harbour", "a wall"],
@@ -1802,7 +2107,7 @@ export const vocabulary = [
   },
   {
     id: "en-upplevelse",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en upplevelse", alternatives: ["en erfarenhet"] },
     english: { main: "an experience", alternatives: ["an adventure"] },
     multipleChoice: ["a memory", "a mistake", "a decision", "an explanation", "a promise"],
@@ -1810,7 +2115,7 @@ export const vocabulary = [
   },
   {
     id: "en-segelbat",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en segelbåt", alternatives: [] },
     english: { main: "a sailing boat", alternatives: ["a sailboat"] },
     multipleChoice: ["a ferry", "a submarine", "a cruise boat", "a canoe", "a raft"],
@@ -1818,7 +2123,7 @@ export const vocabulary = [
   },
   {
     id: "en-passagerarbat",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en passagerarbåt", alternatives: ["en kryssningsbåt"] },
     english: { main: "a cruise boat", alternatives: ["a passenger boat", "a cruise ship"] },
     multipleChoice: ["a fishing boat", "a ferry", "a sailing boat", "a lifeboat", "a speedboat"],
@@ -1826,7 +2131,7 @@ export const vocabulary = [
   },
   {
     id: "en-farja",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en färja", alternatives: [] },
     english: { main: "a ferry", alternatives: [] },
     multipleChoice: ["a train", "a harbour", "a sailing boat", "a bicycle", "a truck"],
@@ -1834,7 +2139,7 @@ export const vocabulary = [
   },
   {
     id: "fantastisk",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "fantastisk", alternatives: ["häpnadsväckande", "otrolig"] },
     english: { main: "stunning", alternatives: ["amazing", "gorgeous", "breathtaking", "fantastic"] },
     multipleChoice: ["boring", "ordinary", "terrible", "crowded", "noisy"],
@@ -1842,7 +2147,7 @@ export const vocabulary = [
   },
   {
     id: "utsikt-over",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "utsikt över", alternatives: ["vy över"] },
     english: { main: "view of", alternatives: ["sight of"] },
     multipleChoice: ["distance from", "way to", "part of", "reason for", "side of"],
@@ -1850,7 +2155,7 @@ export const vocabulary = [
   },
   {
     id: "erfaren",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "erfaren", alternatives: ["van"] },
     english: { main: "experienced", alternatives: ["skilled"] },
     multipleChoice: ["nervous", "young", "careless", "exhausted", "curious"],
@@ -1858,7 +2163,7 @@ export const vocabulary = [
   },
   {
     id: "en-ledare",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en ledare", alternatives: ["en guide"] },
     english: { main: "a leader", alternatives: ["a guide"] },
     multipleChoice: ["a follower", "a tourist", "a stranger", "a passenger", "a neighbour"],
@@ -1866,7 +2171,7 @@ export const vocabulary = [
   },
   {
     id: "att-forse",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "att förse", alternatives: ["att tillhandahålla", "att ge"] },
     english: { main: "to provide", alternatives: ["to supply"] },
     multipleChoice: ["to borrow", "to steal", "to refuse", "to hide", "to forget"],
@@ -1874,7 +2179,7 @@ export const vocabulary = [
   },
   {
     id: "utrustning",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "utrustning", alternatives: [] },
     english: { main: "equipment", alternatives: ["gear"] },
     multipleChoice: ["furniture", "luggage", "clothing", "weather", "traffic"],
@@ -1882,7 +2187,7 @@ export const vocabulary = [
   },
   {
     id: "los",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "lös", alternatives: ["löst sittande"] },
     english: { main: "loose", alternatives: [] },
     multipleChoice: ["tight", "heavy", "broken", "sharp", "wet"],
@@ -1890,7 +2195,7 @@ export const vocabulary = [
   },
   {
     id: "vad-hander-om",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "vad händer om", alternatives: ["tänk om"] },
     english: { main: "what if", alternatives: ["what happens if"] },
     multipleChoice: ["even though", "as soon as", "in case", "no matter", "because of"],
@@ -1898,7 +2203,7 @@ export const vocabulary = [
   },
   {
     id: "att-tappa",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "att tappa", alternatives: ["att släppa"] },
     english: { main: "to drop", alternatives: ["to lose"] },
     multipleChoice: ["to catch", "to lift", "to throw", "to hold", "to push"],
@@ -1906,7 +2211,7 @@ export const vocabulary = [
   },
   {
     id: "dig-sjalv",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "dig själv", alternatives: ["er själva"] },
     english: { main: "yourself", alternatives: [] },
     multipleChoice: ["myself", "himself", "themselves", "ourselves", "herself"],
@@ -1914,7 +2219,7 @@ export const vocabulary = [
   },
   {
     id: "att-bevisa",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "att bevisa", alternatives: ["att visa"] },
     english: { main: "to prove", alternatives: ["to show", "to demonstrate"] },
     multipleChoice: ["to guess", "to doubt", "to pretend", "to hide", "to deny"],
@@ -1922,7 +2227,7 @@ export const vocabulary = [
   },
   {
     id: "fardig",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "färdig", alternatives: ["klar", "gjord"] },
     english: { main: "done", alternatives: ["finished", "completed"] },
     multipleChoice: ["started", "broken", "lost", "empty", "wrong"],
@@ -1930,7 +2235,7 @@ export const vocabulary = [
   },
   {
     id: "ett-dopp",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "ett dopp", alternatives: ["en kort simtur"] },
     english: { main: "a dip", alternatives: ["a quick swim"] },
     multipleChoice: ["a walk", "a nap", "a climb", "a meal", "a ride"],
@@ -1938,7 +2243,7 @@ export const vocabulary = [
   },
   {
     id: "en-pool",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en pool", alternatives: ["en bassäng"] },
     english: { main: "a pool", alternatives: ["a swimming pool"] },
     multipleChoice: ["a lake", "a river", "a beach", "a wave", "a harbour"],
@@ -1946,7 +2251,7 @@ export const vocabulary = [
   },
   {
     id: "att-paddla",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "att paddla", alternatives: [] },
     english: { main: "to paddle", alternatives: ["to row"] },
     multipleChoice: ["to dive", "to surf", "to sail", "to float", "to sink"],
@@ -1954,7 +2259,7 @@ export const vocabulary = [
   },
   {
     id: "en-skejtare",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en skejtare", alternatives: ["en skateboardåkare"] },
     english: { main: "a skater", alternatives: ["a skateboarder"] },
     multipleChoice: ["a swimmer", "a cyclist", "a runner", "a climber", "a driver"],
@@ -1962,7 +2267,7 @@ export const vocabulary = [
   },
   {
     id: "en-inlineakare",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en rullskridskoåkare", alternatives: ["en inlineåkare"] },
     english: { main: "a rollerblader", alternatives: ["an inline skater"] },
     multipleChoice: ["a surfer", "a sailor", "a hiker", "a skater", "a jogger"],
@@ -1970,7 +2275,7 @@ export const vocabulary = [
   },
   {
     id: "kust",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "kust-", alternatives: ["kustnära"] },
     english: { main: "coastal", alternatives: [] },
     multipleChoice: ["inland", "urban", "mountainous", "underground", "tropical"],
@@ -1978,7 +2283,7 @@ export const vocabulary = [
   },
   {
     id: "en-dryg-timme",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en dryg timme", alternatives: ["hel", "bra"] },
     english: { main: "a good hour", alternatives: ["a full hour"] },
     multipleChoice: ["a short hour", "a half hour", "almost an hour", "a quick hour", "a bit over an hour"],
@@ -1986,7 +2291,7 @@ export const vocabulary = [
   },
   {
     id: "brant",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "brant", alternatives: [] },
     english: { main: "steep", alternatives: [] },
     multipleChoice: ["flat", "wide", "smooth", "straight", "shallow"],
@@ -1994,7 +2299,7 @@ export const vocabulary = [
   },
   {
     id: "trappor",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "trappor", alternatives: ["trappsteg"] },
     english: { main: "stairs", alternatives: ["steps"] },
     multipleChoice: ["doors", "windows", "floors", "roofs", "walls"],
@@ -2002,7 +2307,7 @@ export const vocabulary = [
   },
   {
     id: "den-enda",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "den enda", alternatives: ["det enda"] },
     english: { main: "the only one", alternatives: [] },
     multipleChoice: ["the first one", "the last one", "the other one", "the best one", "the next one"],
@@ -2010,7 +2315,7 @@ export const vocabulary = [
   },
   {
     id: "en-sydneybo",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "en Sydneybo", alternatives: [] },
     english: { main: "a Sydneysider", alternatives: [], caseSensitive: true },
     multipleChoice: ["a Londoner", "a New Yorker", "a tourist", "a foreigner", "a villager"],
@@ -2018,7 +2323,7 @@ export const vocabulary = [
   },
   {
     id: "jattestor",
-    category: "9a - Things to do in Sydney",
+    category: "9b - Things to do in Sydney",
     swedish: { main: "jättestor", alternatives: ["enorm", "gigantisk"] },
     english: { main: "giant", alternatives: ["huge", "enormous", "gigantic"] },
     multipleChoice: ["tiny", "narrow", "short", "thin", "weak"],
