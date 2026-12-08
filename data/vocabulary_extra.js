@@ -59,7 +59,7 @@ export const vocabulary = [
     id: "ett-forbehall",
     category: "Extra",
     swedish: { main: "ett förbehåll", alternatives: ["ett villkor", "en reservation"] },
-    english: { main: "a reservation", alternatives: ["a qualification", "a proviso"] },
+    english: { main: "a reservation", alternatives: ["a qualification", "a proviso", "a condition"] },
     multipleChoice: ["a guarantee", "an agreement", "a conclusion", "an advantage", "an explanation"],
     examples: [{ swedish: "Jag accepterar förslaget med ett viktigt förbehåll.", english: "I accept the proposal with one important reservation." }]
   },
@@ -86,14 +86,6 @@ export const vocabulary = [
     english: { main: "to reconcile", alternatives: ["to make peace", "to come to terms"] },
     multipleChoice: ["to compete", "to separate", "to accuse", "to disagree", "to challenge"],
     examples: [{ swedish: "Efter flera år lyckades de förlikas.", english: "After several years, they managed to reconcile." }]
-  },
-  {
-    id: "ett-forehavande",
-    category: "Extra",
-    swedish: { main: "ett företagande", alternatives: ["ett förehavande", "ett projekt"] },
-    english: { main: "an undertaking", alternatives: ["an enterprise", "a venture"] },
-    multipleChoice: ["an obstacle", "a coincidence", "a failure", "a restriction", "a consequence"],
-    examples: [{ swedish: "Det var ett riskfyllt förehavande.", english: "It was a risky undertaking." }]
   },
   {
     id: "att-undanroja",
@@ -128,44 +120,12 @@ export const vocabulary = [
     examples: [{ swedish: "Formuleringen innehöll en besvärande tvetydighet.", english: "The wording contained a troubling ambiguity." }]
   },
   {
-    id: "att-bemota",
-    category: "Extra",
-    swedish: { main: "att bemöta", alternatives: ["att hantera", "att svara på"] },
-    english: { main: "to address", alternatives: ["to counter", "to respond to", "to meet"] },
-    multipleChoice: ["to ignore", "to overlook", "to postpone", "to conceal", "to withdraw"],
-    examples: [{ swedish: "Hon bemötte kritiken med sakliga argument.", english: "She addressed the criticism with factual arguments." }]
-  },
-  {
-    id: "ett-efterspel",
-    category: "Extra",
-    swedish: { main: "ett efterspel", alternatives: ["en följd", "en efterföljande utveckling"] },
-    english: { main: "an aftermath", alternatives: ["a consequence", "a sequel"] },
-    multipleChoice: ["a beginning", "a preparation", "an introduction", "a prediction", "an intention"],
-    examples: [{ swedish: "Beslutet fick ett oväntat politiskt efterspel.", english: "The decision had an unexpected political aftermath." }]
-  },
-  {
     id: "att-framharda",
     category: "Extra",
     swedish: { main: "att framhärda", alternatives: ["att envisas", "att stå fast vid"] },
     english: { main: "to persist", alternatives: ["to persevere", "to insist"] },
     multipleChoice: ["to surrender", "to hesitate", "to withdraw", "to abandon", "to retreat"],
     examples: [{ swedish: "Trots motgångarna fortsatte hon att framhärda.", english: "Despite the setbacks, she continued to persevere." }]
-  },
-  {
-    id: "tillforlitlig",
-    category: "Extra",
-    swedish: { main: "tillförlitlig", alternatives: ["pålitlig", "trovärdig"] },
-    english: { main: "reliable", alternatives: ["dependable", "trustworthy"] },
-    multipleChoice: ["unpredictable", "deceptive", "inaccurate", "unreliable", "questionable"],
-    examples: [{ swedish: "Vi behöver en tillförlitlig informationskälla.", english: "We need a reliable source of information." }]
-  },
-  {
-    id: "att-vederlagga",
-    category: "Extra",
-    swedish: { main: "att vederlägga", alternatives: ["att motbevisa", "att falsifiera"] },
-    english: { main: "to refute", alternatives: ["to disprove", "to rebut"] },
-    multipleChoice: ["to confirm", "to support", "to establish", "to assume", "to acknowledge"],
-    examples: [{ swedish: "Forskaren lyckades vederlägga den tidigare teorin.", english: "The researcher managed to refute the previous theory." }]
   },
   {
     id: "besynnerlig",
@@ -184,14 +144,6 @@ export const vocabulary = [
     examples: [{ swedish: "Resan bidrog till att vidga hennes perspektiv.", english: "The journey helped broaden her perspective." }]
   },
   {
-    id: "ett-forodande",
-    category: "Extra",
-    swedish: { main: "ett förödande", alternatives: ["en förödande konsekvens", "en katastrofal följd"] },
-    english: { main: "a devastating effect", alternatives: ["a ruinous consequence", "a catastrophic impact"] },
-    multipleChoice: ["a beneficial effect", "a minor inconvenience", "a positive outcome", "a temporary advantage", "a fortunate event"],
-    examples: [{ swedish: "Beslutet fick förödande konsekvenser för ekonomin.", english: "The decision had devastating consequences for the economy." }]
-  },
-  {
     id: "att-astadkomma",
     category: "Extra",
     swedish: { main: "att åstadkomma", alternatives: ["att uppnå", "att frambringa"] },
@@ -200,28 +152,12 @@ export const vocabulary = [
     examples: [{ swedish: "Reformen lyckades åstadkomma en genomgripande förändring.", english: "The reform managed to bring about a far-reaching change." }]
   },
   {
-    id: "omtvistad",
+    id: "kontroversiell",
     category: "Extra",
-    swedish: { main: "omtvistad", alternatives: ["kontroversiell", "bestridd"] },
+    swedish: { main: "kontroversiell", alternatives: ["omtvistad", "bestridd"] },
     english: { main: "controversial", alternatives: ["disputed", "contentious"] },
     multipleChoice: ["unquestionable", "undisputed", "uncontroversial", "universally accepted", "indisputable"],
     examples: [{ swedish: "Det är en omtvistad fråga inom forskarvärlden.", english: "It is a disputed issue within the research community." }]
-  },
-  {
-    id: "att-forlika",
-    category: "Extra",
-    swedish: { main: "att förlika", alternatives: ["att förena", "att bringa i samklang"] },
-    english: { main: "to reconcile", alternatives: ["to harmonize", "to make compatible"] },
-    multipleChoice: ["to separate", "to contradict", "to undermine", "to oppose", "to differentiate"],
-    examples: [{ swedish: "Det är svårt att förlika ekonomisk tillväxt med miljöhänsyn.", english: "It is difficult to reconcile economic growth with environmental concerns." }]
-  },
-  {
-    id: "en-vedermoda",
-    category: "Extra",
-    swedish: { main: "en vedermöda", alternatives: ["en prövning", "en svårighet"] },
-    english: { main: "an ordeal", alternatives: ["a hardship", "an adversity"] },
-    multipleChoice: ["a privilege", "an achievement", "a celebration", "an opportunity", "an advantage"],
-    examples: [{ swedish: "Familjen genomled många vedermödor under kriget.", english: "The family endured many hardships during the war." }]
   },
   {
     id: "att-tillmotesga",
@@ -240,30 +176,6 @@ export const vocabulary = [
     examples: [{ swedish: "Vi måste undersöka materialets beskaffenhet.", english: "We must examine the nature of the material." }]
   },
   {
-    id: "att-fororda",
-    category: "Extra",
-    swedish: { main: "att förringa", alternatives: ["att bagatellisera", "att förminska"] },
-    english: { main: "to belittle", alternatives: ["to downplay", "to trivialize"] },
-    multipleChoice: ["to emphasize", "to exaggerate", "to magnify", "to acknowledge", "to highlight"],
-    examples: [{ swedish: "Det vore fel att förringa problemets omfattning.", english: "It would be wrong to downplay the scale of the problem." }]
-  },
-  {
-    id: "ett-tillkortakommande",
-    category: "Extra",
-    swedish: { main: "ett tillkortakommande", alternatives: ["en brist", "en svaghet", "en otillräcklighet"] },
-    english: { main: "a shortcoming", alternatives: ["a deficiency", "a failing"] },
-    multipleChoice: ["an accomplishment", "an advantage", "a strength", "an achievement", "a virtue"],
-    examples: [{ swedish: "Han erkände sina egna tillkortakommanden.", english: "He acknowledged his own shortcomings." }]
-  },
-  {
-    id: "att-besudla",
-    category: "Extra",
-    swedish: { main: "att besudla", alternatives: ["att smutsa ner", "att vanhelga"] },
-    english: { main: "to defile", alternatives: ["to sully", "to tarnish"] },
-    multipleChoice: ["to purify", "to honor", "to restore", "to preserve", "to cleanse"],
-    examples: [{ swedish: "Han anklagades för att ha besudlat organisationens rykte.", english: "He was accused of having tarnished the organization's reputation." }]
-  },
-  {
     id: "synnerligen",
     category: "Extra",
     swedish: { main: "synnerligen", alternatives: ["ytterst", "i högsta grad"] },
@@ -272,51 +184,11 @@ export const vocabulary = [
     examples: [{ swedish: "Det är en synnerligen komplicerad fråga.", english: "It is an exceedingly complicated issue." }]
   },
   {
-    id: "att-efterleva",
-    category: "Extra",
-    swedish: { main: "att efterleva", alternatives: ["att följa", "att rätta sig efter"] },
-    english: { main: "to comply with", alternatives: ["to abide by", "to adhere to"] },
-    multipleChoice: ["to violate", "to disregard", "to challenge", "to undermine", "to abolish"],
-    examples: [{ swedish: "Alla företag måste efterleva gällande bestämmelser.", english: "All companies must comply with current regulations." }]
-  },
-  {
-    id: "ett-vidlyftig",
-    category: "Extra",
-    swedish: { main: "vidlyftig", alternatives: ["omständlig", "omfattande", "utförlig"] },
-    english: { main: "elaborate", alternatives: ["lengthy", "extensive", "verbose"] },
-    multipleChoice: ["concise", "brief", "straightforward", "limited", "simplistic"],
-    examples: [{ swedish: "Han gav en vidlyftig redogörelse för händelseförloppet.", english: "He gave a lengthy account of the sequence of events." }]
-  },
-  {
-    id: "att-astadkomma",
-    category: "Extra",
-    swedish: { main: "att ådagalägga", alternatives: ["att påvisa", "att demonstrera"] },
-    english: { main: "to demonstrate", alternatives: ["to manifest", "to substantiate"] },
-    multipleChoice: ["to conceal", "to obscure", "to contradict", "to suppress", "to speculate"],
-    examples: [{ swedish: "Undersökningen ådagalade allvarliga brister i systemet.", english: "The investigation demonstrated serious deficiencies in the system." }]
-  },
-  {
     id: "obehindrad",
     category: "Extra",
     swedish: { main: "obehindrad", alternatives: ["ohämmad", "fri", "obestridd"] },
-    english: { main: "unimpeded", alternatives: ["unrestricted", "unhindered"] },
+    english: { main: "unimpeded", alternatives: ["unrestricted", "unhindered", "unobstructed"] },
     multipleChoice: ["restricted", "obstructed", "limited", "constrained", "interrupted"],
     examples: [{ swedish: "Utvecklingen fortsatte nästan obehindrat.", english: "Development continued almost unhindered." }]
   },
-  {
-    id: "ett-gangse",
-    category: "Extra",
-    swedish: { main: "gängse", alternatives: ["vedertagen", "allmänt förekommande"] },
-    english: { main: "customary", alternatives: ["prevailing", "conventional", "common"] },
-    multipleChoice: ["unusual", "exceptional", "unprecedented", "unconventional", "rare"],
-    examples: [{ swedish: "Detta är den gängse uppfattningen bland experter.", english: "This is the prevailing opinion among experts." }]
-  },
-  {
-    id: "att-besudla",
-    category: "Extra",
-    swedish: { main: "att tillvita", alternatives: ["att tillskriva", "att beskylla"] },
-    english: { main: "to impute", alternatives: ["to attribute", "to ascribe"] },
-    multipleChoice: ["to absolve", "to exonerate", "to excuse", "to acquit", "to forgive"],
-    examples: [{ swedish: "Man kan inte tillvita honom onda avsikter utan bevis.", english: "One cannot impute malicious intentions to him without evidence." }]
-  }
 ];
