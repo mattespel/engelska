@@ -1774,5 +1774,254 @@ export const vocabulary = [
     english: { main: "to boil", alternatives: ["to cook"] },
     multipleChoice: ["to fry", "to grill", "to bake", "to roast", "to freeze"],
     examples: [{ swedish: "Du måste koka potatisen i tjugo minuter.", english: "You have to boil the potatoes for twenty minutes." }]
+  },
+  // 9a - Things to do in Sydney
+  {
+    id: "skonhet",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "skönhet", alternatives: ["vackerhet"] },
+    english: { main: "beauty", alternatives: ["loveliness"] },
+    multipleChoice: ["danger", "silence", "strength", "wisdom", "speed"],
+    examples: [{ swedish: "Naturens skönhet i Australien är otrolig.", english: "The beauty of nature in Australia is incredible." }]
+  },
+  {
+    id: "en-hamn",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en hamn", alternatives: [] },
+    english: { main: "a harbour", alternatives: ["a port"] },
+    multipleChoice: ["a beach", "an island", "a bridge", "a valley", "a mountain"],
+    examples: [{ swedish: "Båtarna ligger förtöjda i en hamn.", english: "The boats are moored in a harbour." }]
+  },
+  {
+    id: "en-bro",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en bro", alternatives: [] },
+    english: { main: "a bridge", alternatives: [] },
+    multipleChoice: ["a tunnel", "a tower", "a road", "a harbour", "a wall"],
+    examples: [{ swedish: "Sydney Harbour Bridge är en mycket känd bro.", english: "The Sydney Harbour Bridge is a very famous bridge." }]
+  },
+  {
+    id: "en-upplevelse",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en upplevelse", alternatives: ["en erfarenhet"] },
+    english: { main: "an experience", alternatives: ["an adventure"] },
+    multipleChoice: ["a memory", "a mistake", "a decision", "an explanation", "a promise"],
+    examples: [{ swedish: "Att klättra upp på bron var en fantastisk upplevelse.", english: "Climbing the bridge was an amazing experience." }]
+  },
+  {
+    id: "en-segelbat",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en segelbåt", alternatives: [] },
+    english: { main: "a sailing boat", alternatives: ["a sailboat"] },
+    multipleChoice: ["a ferry", "a submarine", "a cruise boat", "a canoe", "a raft"],
+    examples: [{ swedish: "Vi såg en vit segelbåt ute på vattnet.", english: "We saw a white sailing boat out on the water." }]
+  },
+  {
+    id: "en-passagerarbat",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en passagerarbåt", alternatives: ["en kryssningsbåt"] },
+    english: { main: "a cruise boat", alternatives: ["a passenger boat", "a cruise ship"] },
+    multipleChoice: ["a fishing boat", "a ferry", "a sailing boat", "a lifeboat", "a speedboat"],
+    examples: [{ swedish: "Turisterna åkte med en passagerarbåt runt viken.", english: "The tourists took a cruise boat around the bay." }]
+  },
+  {
+    id: "en-farja",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en färja", alternatives: [] },
+    english: { main: "a ferry", alternatives: [] },
+    multipleChoice: ["a train", "a harbour", "a sailing boat", "a bicycle", "a truck"],
+    examples: [{ swedish: "Man kan ta en färja över till Manly Beach.", english: "You can take a ferry over to Manly Beach." }]
+  },
+  {
+    id: "fantastisk",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "fantastisk", alternatives: ["häpnadsväckande", "otrolig"] },
+    english: { main: "stunning", alternatives: ["amazing", "gorgeous", "breathtaking", "fantastic"] },
+    multipleChoice: ["boring", "ordinary", "terrible", "crowded", "noisy"],
+    examples: [{ swedish: "Utsikten från toppen är helt fantastisk.", english: "The view from the top is completely stunning." }]
+  },
+  {
+    id: "utsikt-over",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "utsikt över", alternatives: ["vy över"] },
+    english: { main: "view of", alternatives: ["sight of"] },
+    multipleChoice: ["distance from", "way to", "part of", "reason for", "side of"],
+    examples: [{ swedish: "Vi hade en fin utsikt över operahuset.", english: "We had a great view of the Opera House." }]
+  },
+  {
+    id: "erfaren",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "erfaren", alternatives: ["van"] },
+    english: { main: "experienced", alternatives: ["skilled"] },
+    multipleChoice: ["nervous", "young", "careless", "exhausted", "curious"],
+    examples: [{ swedish: "Gruppen leddes av en mycket erfaren guide.", english: "The group was led by a very experienced guide." }]
+  },
+  {
+    id: "en-ledare",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en ledare", alternatives: ["en guide"] },
+    english: { main: "a leader", alternatives: ["a guide"] },
+    multipleChoice: ["a follower", "a tourist", "a stranger", "a passenger", "a neighbour"],
+    examples: [{ swedish: "Lyssna noga på vad er ledare säger.", english: "Listen carefully to what your leader says." }]
+  },
+  {
+    id: "att-forse",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "att förse", alternatives: ["att tillhandahålla", "att ge"] },
+    english: { main: "to provide", alternatives: ["to supply"] },
+    multipleChoice: ["to borrow", "to steal", "to refuse", "to hide", "to forget"],
+    examples: [{ swedish: "De kommer att förse oss med allt vi behöver.", english: "They will provide us with everything we need." }]
+  },
+  {
+    id: "utrustning",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "utrustning", alternatives: [] },
+    english: { main: "equipment", alternatives: ["gear"] },
+    multipleChoice: ["furniture", "luggage", "clothing", "weather", "traffic"],
+    examples: [{ swedish: "Kontrollera all utrustning innan ni börjar klättra.", english: "Check all the equipment before you start climbing." }]
+  },
+  {
+    id: "los",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "lös", alternatives: ["löst sittande"] },
+    english: { main: "loose", alternatives: [] },
+    multipleChoice: ["tight", "heavy", "broken", "sharp", "wet"],
+    examples: [{ swedish: "Du får inte ta med dig några lösa föremål.", english: "You are not allowed to bring any loose items." }]
+  },
+  {
+    id: "vad-hander-om",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "vad händer om", alternatives: ["tänk om"] },
+    english: { main: "what if", alternatives: ["what happens if"] },
+    multipleChoice: ["even though", "as soon as", "in case", "no matter", "because of"],
+    examples: [{ swedish: "Vad händer om det börjar regna under turen?", english: "What if it starts raining during the tour?" }]
+  },
+  {
+    id: "att-tappa",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "att tappa", alternatives: ["att släppa"] },
+    english: { main: "to drop", alternatives: ["to lose"] },
+    multipleChoice: ["to catch", "to lift", "to throw", "to hold", "to push"],
+    examples: [{ swedish: "Var försiktig så att du inte råkar tappa din kamera.", english: "Be careful not to accidentally drop your camera." }]
+  },
+  {
+    id: "dig-sjalv",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "dig själv", alternatives: ["er själva"] },
+    english: { main: "yourself", alternatives: [] },
+    multipleChoice: ["myself", "himself", "themselves", "ourselves", "herself"],
+    examples: [{ swedish: "Du måste spänna fast dig själv ordentligt.", english: "You have to strap yourself in properly." }]
+  },
+  {
+    id: "att-bevisa",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "att bevisa", alternatives: ["att visa"] },
+    english: { main: "to prove", alternatives: ["to show", "to demonstrate"] },
+    multipleChoice: ["to guess", "to doubt", "to pretend", "to hide", "to deny"],
+    examples: [{ swedish: "Du får ett diplom för att bevisa att du har klarat det.", english: "You get a certificate to prove that you have done it." }]
+  },
+  {
+    id: "fardig",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "färdig", alternatives: ["klar", "gjord"] },
+    english: { main: "done", alternatives: ["finished", "completed"] },
+    multipleChoice: ["started", "broken", "lost", "empty", "wrong"],
+    examples: [{ swedish: "När du är färdig kan du ta en simtur.", english: "When you are done, you can go for a swim." }]
+  },
+  {
+    id: "ett-dopp",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "ett dopp", alternatives: ["en kort simtur"] },
+    english: { main: "a dip", alternatives: ["a quick swim"] },
+    multipleChoice: ["a walk", "a nap", "a climb", "a meal", "a ride"],
+    examples: [{ swedish: "Vi tog ett snabbt dopp i havet.", english: "We took a quick dip in the ocean." }]
+  },
+  {
+    id: "en-pool",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en pool", alternatives: ["en bassäng"] },
+    english: { main: "a pool", alternatives: ["a swimming pool"] },
+    multipleChoice: ["a lake", "a river", "a beach", "a wave", "a harbour"],
+    examples: [{ swedish: "Det finns en berömd pool precis vid klipporna.", english: "There is a famous pool right by the cliffs." }]
+  },
+  {
+    id: "att-paddla",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "att paddla", alternatives: [] },
+    english: { main: "to paddle", alternatives: ["to row"] },
+    multipleChoice: ["to dive", "to surf", "to sail", "to float", "to sink"],
+    examples: [{ swedish: "Det är populärt att paddla kajak här.", english: "It is popular to paddle a kayak here." }]
+  },
+  {
+    id: "en-skejtare",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en skejtare", alternatives: ["en skateboardåkare"] },
+    english: { main: "a skater", alternatives: ["a skateboarder"] },
+    multipleChoice: ["a swimmer", "a cyclist", "a runner", "a climber", "a driver"],
+    examples: [{ swedish: "En skejtare gjorde ett trick vid strandpromenaden.", english: "A skater did a trick by the boardwalk." }]
+  },
+  {
+    id: "en-inlineakare",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en rullskridskoåkare", alternatives: ["en inlineåkare"] },
+    english: { main: "a rollerblader", alternatives: ["an inline skater"] },
+    multipleChoice: ["a surfer", "a sailor", "a hiker", "a skater", "a jogger"],
+    examples: [{ swedish: "En inlineåkare susade förbi oss på gångvägen.", english: "A rollerblader zoomed past us on the footpath." }]
+  },
+  {
+    id: "kust",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "kust-", alternatives: ["kustnära"] },
+    english: { main: "coastal", alternatives: [] },
+    multipleChoice: ["inland", "urban", "mountainous", "underground", "tropical"],
+    examples: [{ swedish: "Det finns en vacker kustvandring mellan stränderna.", english: "There is a beautiful coastal walk between the beaches." }]
+  },
+  {
+    id: "en-dryg-timme",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en dryg timme", alternatives: ["hel", "bra"] },
+    english: { main: "a good hour", alternatives: ["a full hour"] },
+    multipleChoice: ["a short hour", "a half hour", "almost an hour", "a quick hour", "a bit over an hour"],
+    examples: [{ swedish: "Promenaden tar en dryg timme.", english: "The walk takes a good hour." }]
+  },
+  {
+    id: "brant",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "brant", alternatives: [] },
+    english: { main: "steep", alternatives: [] },
+    multipleChoice: ["flat", "wide", "smooth", "straight", "shallow"],
+    examples: [{ swedish: "Stigen uppför klippan är ganska brant.", english: "The path up the cliff is quite steep." }]
+  },
+  {
+    id: "trappor",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "trappor", alternatives: ["trappsteg"] },
+    english: { main: "stairs", alternatives: ["steps"] },
+    multipleChoice: ["doors", "windows", "floors", "roofs", "walls"],
+    examples: [{ swedish: "Det finns många branta trappor längs vägen.", english: "There are many steep stairs along the way." }]
+  },
+  {
+    id: "den-enda",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "den enda", alternatives: ["det enda"] },
+    english: { main: "the only one", alternatives: [] },
+    multipleChoice: ["the first one", "the last one", "the other one", "the best one", "the next one"],
+    examples: [{ swedish: "Den här bron är den enda som man får klättra på.", english: "This bridge is the only one that you are allowed to climb." }]
+  },
+  {
+    id: "en-sydneybo",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "en Sydneybo", alternatives: [] },
+    english: { main: "a Sydneysider", alternatives: [], caseSensitive: true },
+    multipleChoice: ["a Londoner", "a New Yorker", "a tourist", "a foreigner", "a villager"],
+    examples: [{ swedish: "Som en äkta Sydneybo älskar han att surfa.", english: "Like a true Sydneysider, he loves to surf." }]
+  },
+  {
+    id: "jattestor",
+    category: "9a - Things to do in Sydney",
+    swedish: { main: "jättestor", alternatives: ["enorm", "gigantisk"] },
+    english: { main: "giant", alternatives: ["huge", "enormous", "gigantic"] },
+    multipleChoice: ["tiny", "narrow", "short", "thin", "weak"],
+    examples: [{ swedish: "De har en jättestor utomhusbio vid vattnet.", english: "They have a giant outdoor cinema by the water." }]
   }
 ];
