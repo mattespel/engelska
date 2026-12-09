@@ -574,6 +574,10 @@
   // starkare bevis för bestående kunskap än ett gissningsbart val.
   const GAIN = { recognition: 2.5, recall: 3.0, production: 3.5 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
+  // Minsta ökning av stabiliteten vid rätt svar (0,10 = +10 %), även när ordet
+  // övas om direkt och nästan inget hade glömts. Cramming ger alltså en liten
+  // nytta, men utspridd repetition ger fortfarande klart mest.
+  const MIN_GAIN = 0.10;
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
   // kan ökningen inte räknas relativt tidigare minne. I stället får ordet en
@@ -676,11 +680,12 @@
       entry.lapses++;
       entry.failed = true;
     } else {
-      // Ökningen skalas efter hur mycket som faktiskt hade glömts. Att öva om
-      // samma ord direkt efter ett rätt svar ger därför nästan ingenting.
+      // Ökningen skalas efter hur mycket som faktiskt hade glömts, men aldrig
+      // under MIN_GAIN. Att öva om samma ord direkt ger därför en liten ökning.
       const r = recallProbability(entry, now);
       const g = points === 1 ? GAIN[mode] : ALMOST_GAIN;
-      entry.stability = Math.min(MAX_STABILITY, entry.stability * (1 + (g - 1) * (1 - r)));
+      const factor = 1 + Math.max(MIN_GAIN, (g - 1) * (1 - r));
+      entry.stability = Math.min(MAX_STABILITY, entry.stability * factor);
       entry.reps++;
       delete entry.failed;
     }
@@ -692,7 +697,7 @@
 
   // Skriver en rad i konsolen efter varje svar: sannolikheten att minnas ordet
   // just före svaret (R) och hur stabiliteten ändrats (gammal → ny).
-  //   rätt/nästan rätt: S_new = S_old [1 + (G − 1)(1 − R)]
+  //   rätt/nästan rätt: S_new = S_old × [1 + max(MIN_GAIN, (G − 1)(1 − R))]  
   //   fel:              S_new = max(MIN_STABILITY, S_old × LAPSE_FACTOR)
   // before är en kopia av ordets post före svaret (null vid första mötet).
   function logStability(id, before, after, points, mode, now) {
