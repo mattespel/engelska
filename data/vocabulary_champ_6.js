@@ -831,7 +831,7 @@ export const vocabulary = [
     id: "rasande",
     category: "6b - The story of Lord Ganesh",
     swedish: { main: "rasande", alternatives: ["vansinnig", "ursinnig"] },
-    english: { main: "furious", alternatives: ["enraged", "very angry"] },
+    english: { main: "furious", alternatives: ["enraged", "mad", "frantic"] },
     multipleChoice: ["confused", "pleased", "surprised", "sorrowful", "wise"],
     examples: [{ swedish: "Han blev rasande när han såg pojken.", english: "He became furious when he saw the boy." }]
   },
@@ -2093,7 +2093,7 @@ export const vocabulary = [
     id: "skonhet",
     category: "9b - Things to do in Sydney",
     swedish: { main: "skönhet", alternatives: ["vackerhet"] },
-    english: { main: "beauty", alternatives: ["loveliness"] },
+    english: { main: "beauty", alternatives: ["elegance", "loveliness"] },
     multipleChoice: ["danger", "silence", "strength", "wisdom", "speed"],
     examples: [{ swedish: "Naturens skönhet i Australien är otrolig.", english: "The beauty of nature in Australia is incredible." }]
   },
