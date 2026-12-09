@@ -358,6 +358,24 @@
 
     :is(.option):is(.correct, .incorrect) kbd { border-color: currentColor; color: inherit; }
 
+    /* ---------- Export (visas bara när EXPORT_ENABLED är true) ---------- */
+    .export { display: grid; gap: 12px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .export h2 { font-size: 1.1rem; }
+    .field { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+    .field input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      font: inherit;
+      font-weight: 400;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+    }
+    .export-actions { display: flex; gap: 8px; }
+    .export-actions button { flex: 1; }
+
     /* ---------- Resultat ---------- */
     #menuButton { display: block; width: auto; margin: 0 auto; padding: 13px 36px; }
     #resultsScreen :is(h2, .score) { text-align: center; }
@@ -368,6 +386,7 @@
     .result-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       padding: 6px 12px;
       font-size: 0.95rem;
@@ -421,11 +440,11 @@
       <h1>Bygg upp ditt engelska ordförråd</h1>
       <p class="lede">Välj vilka ordlistor du vill öva på och välj sedan hur du vill öva på dem.</p>
 
+      <p class="note" id="restNote" role="status" hidden></p>
+
       <div class="modes" id="modeList"></div>
 
       <p class="message" id="startMessage" role="alert"></p>
-
-      <p class="note" id="restNote" role="status" hidden></p>
 
       <fieldset class="categories">
         <legend>
@@ -437,6 +456,17 @@
 
       <div class="legend">
         <p><span class="key"></span>Minne</p>
+      </div>
+
+      <div class="export" id="exportPanel" hidden>
+        <h2>Exportera data</h2>
+        <label class="field">Deltagar-ID
+          <input id="participantId" type="text" autocomplete="off" spellcheck="false" placeholder="till exempel K7-03">
+        </label>
+        <div class="export-actions">
+          <button class="secondary" id="exportWords" type="button">Ordframsteg (CSV)</button>
+          <button class="secondary" id="exportSessions" type="button">Förhör (CSV)</button>
+        </div>
       </div>
     </section>
 
@@ -495,6 +525,10 @@
 
   // ---------- Inställningar ----------
   const SESSION_LENGTH = 10;
+  // Sätt till true den dag datan ska exporteras. Då visas exportpanelen längst
+  // ner på startsidan. Loggningen sker hela tiden oavsett vad detta är satt till.
+  const EXPORT_ENABLED = false;
+  const APP_VERSION = '1.0'; // skrivs i exporten, så att data från olika versioner kan skiljas åt
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
   const DELAY_RECALL = 1000;
@@ -506,7 +540,7 @@
   // Felaktiga alternativ som råkar vara synonymer sorteras bort.
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
-  const SYNONYM_MIN_STABILITY = 14; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+  const SYNONYM_MIN_STABILITY = 20; // dagar: så stabilt måste ordet vara för att synonymer ska visas
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
@@ -525,7 +559,9 @@
   // Varje ord har en "stabilitet": antal dagar tills sannolikheten att minnas
   // ordet har sjunkit till 50 %. Sannolikheten just nu räknas ut vid behov:
   //   recall = 0,5 ^ (dagar sedan senast / stabilitet)
-  // Därför behöver inget "förfall" sparas, bara { stability, lastSeen, reps, lapses }.
+  // Därför behöver inget "förfall" sparas, bara { stability, lastSeen, reps, lapses }
+  // samt, för uppföljning, firstSeen (första mötet) och days (antal olika dagar
+  // ordet övats; för framsteg sparade före detta tillägg är det en nedre gräns).
   const STORAGE_KEY = 'vocabProgress.v1';
 
   const MS_PER_DAY = 86_400_000;
@@ -535,7 +571,7 @@
 
   // Största möjliga ökning av stabiliteten vid rätt svar. Skrivet svar är
   // starkare bevis för bestående kunskap än ett gissningsbart val.
-  const GAIN = { recognition: 2.5, recall: 3.0, production: 3.5 };
+  const GAIN = { recognition: 2.0, recall: 2.5, production: 3.0 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
@@ -554,7 +590,7 @@
 
   // Minnesstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av sannolikheten att minnas orden just nu, 0–1)
-  const NOW_LEVELS = [0.30, 0.60, 0.90];
+  const NOW_LEVELS = [0.35, 0.65, 0.95];
   const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
@@ -584,6 +620,35 @@
 
   const progress = loadProgress();
 
+  // Förhörslogg: en rad per förhör (även avbrutna), för uppföljning av hur och
+  // hur mycket eleven övat. Sparas separat från framstegen.
+  const SESSIONS_KEY = 'vocabSessions.v1';
+  const MAX_LOGGED_SESSIONS = 5000;
+
+  function loadSessions() {
+    try {
+      const data = JSON.parse(localStorage.getItem(SESSIONS_KEY));
+      return Array.isArray(data) ? data : [];
+    } catch { return []; }
+  }
+
+  function logSession(completed) {
+    if (sessionLogged || !results.length) return;
+    sessionLogged = true;
+    const sessions = loadSessions();
+    sessions.push({
+      start: sessionStart,
+      end: Date.now(),
+      mode,
+      lists: sessionLists,
+      answered: results.length,
+      score,
+      length: SESSION_LENGTH,
+      completed
+    });
+    try { localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions.slice(-MAX_LOGGED_SESSIONS))); } catch {}
+  }
+
   function recallProbability(entry, now) {
     const days = Math.max(0, (now - entry.lastSeen) / MS_PER_DAY);
     return 0.5 ** (days / entry.stability);
@@ -600,9 +665,9 @@
   function updateEntry(entry, points, mode, now) {
     // Första mötet: fast startstabilitet i stället för relativ ökning
     if (!entry) {
-      if (points === 1) return { stability: FIRST_STABILITY[mode], lastSeen: now, reps: 1, lapses: 0 };
-      if (points === 0.5) return { stability: FIRST_ALMOST, lastSeen: now, reps: 1, lapses: 0 };
-      return { stability: MIN_STABILITY, lastSeen: now, reps: 0, lapses: 1, failed: true };
+      if (points === 1) return { stability: FIRST_STABILITY[mode], lastSeen: now, firstSeen: now, days: 1, reps: 1, lapses: 0 };
+      if (points === 0.5) return { stability: FIRST_ALMOST, lastSeen: now, firstSeen: now, days: 1, reps: 1, lapses: 0 };
+      return { stability: MIN_STABILITY, lastSeen: now, firstSeen: now, days: 1, reps: 0, lapses: 1, failed: true };
     }
 
     if (points === 0) {
@@ -618,6 +683,8 @@
       entry.reps++;
       delete entry.failed;
     }
+    // Räkna olika övningsdagar (jämförs med förra gången innan lastSeen skrivs över)
+    entry.days = (entry.days ?? 1) + (seenToday(entry, now) ? 0 : 1);
     entry.lastSeen = now;
     return entry;
   }
@@ -672,6 +739,7 @@
 
   // ---------- Tillstånd och hjälpfunktioner ----------
   let mode, questions, index, score, results, answered, timer;
+  let sessionStart, sessionLogged = true, sessionLists = [];
 
   const $ = id => document.getElementById(id);
   const show = name => {
@@ -1108,6 +1176,9 @@
     index = 0;
     score = 0;
     results = [];
+    sessionStart = Date.now();
+    sessionLogged = false;
+    sessionLists = [...chosen];
 
     // En historikpost för förhöret gör att webbläsarens bakåtknapp och svepgest
     // tar eleven tillbaka till startsidan i stället för ut ur appen
@@ -1119,6 +1190,7 @@
 
   function backToMenu() {
     clearTimeout(timer);
+    if (!$('quizScreen').hidden) logSession(false); // avbrutet förhör
     updateMemory();
     updateNotes();
     show('startScreen');
@@ -1254,6 +1326,7 @@
 
   // ---------- Resultat ----------
   function showResults() {
+    logSession(true);
     show('resultsScreen');
     playSound('verycorrect');
 
@@ -1273,6 +1346,74 @@
     }));
   }
 
+  // ---------- Export av data ----------
+  // Två CSV-filer som laddas ner med varsin knapp; inget visas i appen. Båda har
+  // deltagar-ID och appversion i varje rad, och tider i UTC.
+  const PARTICIPANT_KEY = 'participantId';
+
+  try { $('participantId').value = localStorage.getItem(PARTICIPANT_KEY) ?? ''; } catch {}
+  $('participantId').oninput = () => {
+    try { localStorage.setItem(PARTICIPANT_KEY, $('participantId').value.trim()); } catch {}
+  };
+
+  const participant = () => $('participantId').value.trim();
+  const isoOrEmpty = ms => (Number.isFinite(ms) ? new Date(ms).toISOString() : '');
+
+  // CSV med kommatecken som skiljetecken och punkt som decimaltecken.
+  // BOM först så att Excel läser å, ä och ö rätt.
+  const toCsv = lines => {
+    const cell = value => `"${String(value).replace(/"/g, '""')}"`;
+    return '\uFEFF' + lines.map(line => line.map(cell).join(',')).join('\n');
+  };
+
+  function downloadCsv(text, name) {
+    // Deltagar-ID i filnamnet gör det lätt att hålla ihop filer från flera elever
+    const suffix = participant().replace(/[^\w-]+/g, '_');
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = suffix ? `${name}_${suffix}.csv` : `${name}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Ord: stabilitet (dagar tills sannolikheten att minnas är 50 %), repetitioner
+  // (rätta svar), misstag (fel svar), första/senaste mötet och antal övningsdagar.
+  // Sorterat efter stabilitet, högst först.
+  function wordsCsv() {
+    const lines = [['participant_id', 'app_version', 'word_id', 'swedish', 'english', 'word_list',
+      'stability_days', 'reps', 'lapses', 'first_seen_utc', 'last_seen_utc', 'practice_days']];
+
+    vocabulary
+      .flatMap(word => {
+        const entry = progress[idOf(word)];
+        return entry ? [{ word, entry }] : [];
+      })
+      .sort((a, b) => b.entry.stability - a.entry.stability)
+      .forEach(({ word, entry }) => {
+        lines.push([participant(), APP_VERSION, idOf(word), word.swedish.main, word.english.main, listOf(word),
+          Math.round(entry.stability * 100) / 100, entry.reps ?? 0, entry.lapses ?? 0,
+          isoOrEmpty(entry.firstSeen), isoOrEmpty(entry.lastSeen), entry.days ?? '']);
+      });
+    return toCsv(lines);
+  }
+
+  // Förhör: en rad per förhör (även avbrutna), äldsta först
+  function sessionsCsv() {
+    const lines = [['participant_id', 'app_version', 'start_utc', 'end_utc', 'duration_s', 'mode',
+      'word_lists', 'answered', 'score', 'session_length', 'completed']];
+
+    for (const row of loadSessions().sort((a, b) => a.start - b.start)) {
+      lines.push([participant(), APP_VERSION, isoOrEmpty(row.start), isoOrEmpty(row.end),
+        Math.round((row.end - row.start) / 1000), row.mode, (row.lists ?? []).join(' | '),
+        row.answered, row.score, row.length, row.completed ? 1 : 0]);
+    }
+    return toCsv(lines);
+  }
+
+  $('exportWords').onclick = () => downloadCsv(wordsCsv(), 'ordframsteg');
+  $('exportSessions').onclick = () => downloadCsv(sessionsCsv(), 'forhor');
+
   // ---------- Händelser och start ----------
   // Knapparna går bakåt i historiken (och tar bort förhörets historikpost), så att
   // bakåtknappen inte senare hamnar på en post utan innehåll
@@ -1285,6 +1426,9 @@
   addEventListener('popstate', () => {
     if ($('startScreen').hidden) backToMenu();
   });
+  // Stängs fliken mitt i ett förhör loggas det som avbrutet
+  addEventListener('pagehide', () => { if (!$('quizScreen').hidden) logSession(false); });
+
   $('revealButton').onclick = () => setRevealed(true);
   $('gradeRight').onclick = () => grade(1);
   $('gradeWrong').onclick = () => grade(0);
@@ -1342,6 +1486,7 @@
     }
   };
 
+  $('exportPanel').hidden = !EXPORT_ENABLED;
   buildCategories();
   buildModes();
   updateThemeLabel();
