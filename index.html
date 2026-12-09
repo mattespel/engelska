@@ -298,6 +298,17 @@
       border-radius: 6px;
     }
 
+    /* Tips under svarsalternativen (visas bara ibland, se maybeShowSynonymTip) */
+    .tip {
+      margin: 14px 0 0;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: var(--muted);
+      background: var(--accent-soft);
+      border-radius: 10px;
+    }
+
     /* Text och knappar ligger i samma ruta, så rutan ändrar inte storlek när svaret visas */
     .stack { display: grid; }
     .stack > * { grid-area: 1 / 1; }
@@ -518,6 +529,9 @@
     </section>
 
   </main>
+
+  <!-- Tips under övningsrutan (inte inuti den) -->
+  <p class="tip" id="synonymTip" role="status" hidden>När du kan ett ord bra kan det börja dyka upp synonymer till det.</p>
 </div>
 
 <script type="module">
@@ -542,6 +556,11 @@
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
   const SYNONYM_MIN_STABILITY = 10; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+
+  // Tips om synonymer i Igenkänning: visas första gången en synonym dyker upp,
+  // och på nytt om det gått mer än så här många dagar sedan det senast visades.
+  const SYNONYM_TIP_KEY = 'synonymTipShown';
+  const SYNONYM_TIP_REPEAT_DAYS = 7;
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
@@ -574,6 +593,7 @@
   // starkare bevis för bestående kunskap än ett gissningsbart val.
   const GAIN = { recognition: 2.5, recall: 3.0, production: 3.5 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
+
   // Minsta ökning av stabiliteten vid rätt svar (0,10 = +10 %), även när ordet
   // övas om direkt och nästan inget hade glömts. Cramming ger alltså en liten
   // nytta, men utspridd repetition ger fortfarande klart mest.
@@ -697,7 +717,7 @@
 
   // Skriver en rad i konsolen efter varje svar: sannolikheten att minnas ordet
   // just före svaret (R) och hur stabiliteten ändrats (gammal → ny).
-  //   rätt/nästan rätt: S_new = S_old × [1 + max(MIN_GAIN, (G − 1)(1 − R))]  
+  //   rätt/nästan rätt: S_new = S_old × [1 + max(MIN_GAIN, (G − 1)(1 − R))]
   //   fel:              S_new = max(MIN_STABILITY, S_old × LAPSE_FACTOR)
   // before är en kopia av ordets post före svaret (null vid första mötet).
   function logStability(id, before, after, points, mode, now) {
@@ -771,6 +791,7 @@
   const $ = id => document.getElementById(id);
   const show = name => {
     SCREENS.forEach(id => { $(id).hidden = id !== name; });
+    $('synonymTip').hidden = true; // tipset hör bara hemma i en pågående fråga
     document.body.dataset.screen = name;
   };
   const setMessage = text => { $('startMessage').textContent = text; };
@@ -1230,6 +1251,7 @@
     $('counter').textContent = `Fråga ${index + 1} av ${SESSION_LENGTH}`;
     $('barFill').style.width = `${(index / SESSION_LENGTH) * 100}%`;
     $('word').textContent = question.word.swedish.main;
+    $('synonymTip').hidden = true;
 
     Object.entries(PANELS).forEach(([id, panel]) => { $(panel).hidden = id !== mode; });
     ({ recognition: renderRecognition, recall: renderRecall, production: renderProduction })[mode](question);
@@ -1271,6 +1293,24 @@
   }
 
   // ---------- Igenkänning ----------
+  // Tips om synonymer: visas under svarsalternativen första gången en synonym
+  // är det rätta alternativet, och på nytt om det gått mer än
+  // SYNONYM_TIP_REPEAT_DAYS dagar sedan det senast visades. Tidpunkten sparas
+  // också i minnet, så att tipset inte upprepas om lagringen inte fungerar.
+  let synonymTipShownAt = 0;
+  try { synonymTipShownAt = Number(localStorage.getItem(SYNONYM_TIP_KEY)) || 0; } catch {}
+
+  function maybeShowSynonymTip(question) {
+    if (question.correctAnswer === question.word.english.main) return;
+
+    const now = Date.now();
+    if (synonymTipShownAt && now - synonymTipShownAt <= SYNONYM_TIP_REPEAT_DAYS * MS_PER_DAY) return;
+
+    $('synonymTip').hidden = false;
+    synonymTipShownAt = now;
+    try { localStorage.setItem(SYNONYM_TIP_KEY, String(now)); } catch {}
+  }
+
   function renderRecognition(question) {
     $('options').replaceChildren(...question.options.map((option, i) => {
       const button = document.createElement('button');
@@ -1281,6 +1321,7 @@
       button.onclick = () => chooseOption(option);
       return button;
     }));
+    maybeShowSynonymTip(question);
   }
 
   function chooseOption(choice) {
