@@ -528,6 +528,7 @@
   // Sätt till true den dag datan ska exporteras. Då visas exportpanelen längst
   // ner på startsidan. Loggningen sker hela tiden oavsett vad detta är satt till.
   const EXPORT_ENABLED = false;
+  const LOG_STABILITY = true; // skriver i konsolen hur stabiliteten ändrats efter varje svar
   const APP_VERSION = '1.0'; // skrivs i exporten, så att data från olika versioner kan skiljas åt
   const DELAY_CORRECT = 1000;
   const DELAY_OTHER = 2000;
@@ -540,7 +541,7 @@
   // Felaktiga alternativ som råkar vara synonymer sorteras bort.
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
-  const SYNONYM_MIN_STABILITY = 20; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+  const SYNONYM_MIN_STABILITY = 10; // dagar: så stabilt måste ordet vara för att synonymer ska visas
 
   const MODES = [
     { id: 'recognition', name: 'Igenkänning', desc: 'Välj rätt alternativ.', level: 'lätt' },
@@ -571,13 +572,13 @@
 
   // Största möjliga ökning av stabiliteten vid rätt svar. Skrivet svar är
   // starkare bevis för bestående kunskap än ett gissningsbart val.
-  const GAIN = { recognition: 2.0, recall: 2.5, production: 3.0 };
+  const GAIN = { recognition: 2.5, recall: 3.0, production: 3.5 };
   const ALMOST_GAIN = 2.0;     // "nästan rätt" (stavfel) ger bara en liten ökning
 
   // Första mötet med ett ord: eftersom ordet inte har någon tidigare historia
   // kan ökningen inte räknas relativt tidigare minne. I stället får ordet en
   // startstabilitet som beror på hur starkt beviset var.
-  const FIRST_STABILITY = { recognition: 2.0, recall: 2.5, production: 3.0 };
+  const FIRST_STABILITY = { recognition: 2.5, recall: 3.0, production: 3.5 };
   const FIRST_ALMOST = 2.0;
 
   // Urval av ord till en övningsomgång: ett viktat slumpurval där ord som bör
@@ -687,6 +688,27 @@
     entry.days = (entry.days ?? 1) + (seenToday(entry, now) ? 0 : 1);
     entry.lastSeen = now;
     return entry;
+  }
+
+  // Skriver en rad i konsolen efter varje svar: sannolikheten att minnas ordet
+  // just före svaret (R) och hur stabiliteten ändrats (gammal → ny).
+  //   rätt/nästan rätt: S_new = S_old [1 + (G − 1)(1 − R)]
+  //   fel:              S_new = max(MIN_STABILITY, S_old × LAPSE_FACTOR)
+  // before är en kopia av ordets post före svaret (null vid första mötet).
+  function logStability(id, before, after, points, mode, now) {
+    const f = n => n.toLocaleString('sv-SE', { maximumFractionDigits: 2 });
+    const parts = [`[${id}]`, mode, LABELS[STATUS[points]]];
+
+    if (!before) {
+      parts.push('nytt ord', `stabilitet → ${f(after.stability)} dagar`);
+    } else {
+      const r = recallProbability(before, now);
+      parts.push(
+        `sannolikhet att minnas ${Math.round(r * 100)} %`,
+        `stabilitet ${f(before.stability)} → ${f(after.stability)} dagar (×${f(after.stability / before.stability)})`
+      );
+    }
+    console.log(parts.join(' · '));
   }
 
   const seenToday = (entry, now) => new Date(entry.lastSeen).toDateString() === new Date(now).toDateString();
@@ -1220,7 +1242,10 @@
     // Uppdatera minnesmodellen och spara direkt, så inget går förlorat om
     // eleven stänger fliken mitt i ett förhör
     const id = idOf(questions[index].word);
-    progress[id] = updateEntry(progress[id], points, mode, Date.now());
+    const now = Date.now();
+    const before = progress[id] ? { ...progress[id] } : null;
+    progress[id] = updateEntry(progress[id], points, mode, now);
+    if (LOG_STABILITY) logStability(id, before, progress[id], points, mode, now);
     saveProgress();
 
     playSound(points === 1 ? 'correct' : 'wrong');
