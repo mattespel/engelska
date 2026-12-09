@@ -2285,8 +2285,8 @@ export const vocabulary = [
     id: "en-dryg-timme",
     category: "9b - Things to do in Sydney",
     swedish: { main: "en dryg timme", alternatives: ["hel", "bra"] },
-    english: { main: "a good hour", alternatives: ["a full hour"] },
-    multipleChoice: ["a short hour", "a half hour", "almost an hour", "a quick hour", "a bit over an hour"],
+    english: { main: "a good hour", alternatives: ["just over an hour"] },
+    multipleChoice: ["a short hour", "a half hour", "almost an hour", "a quick hour", "a full hour"],
     examples: [{ swedish: "Promenaden tar en dryg timme.", english: "The walk takes a good hour." }]
   },
   {
