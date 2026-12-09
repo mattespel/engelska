@@ -410,9 +410,9 @@ export const vocabulary = [
     examples: [{ swedish: "Något kanske blockerar luftvägarna.", english: "Something may be blocking the airways." }]
   },
   {
-    id: "att-fria",
+    id: "att-rensa",
     category: "5b - The kiss of life",
-    swedish: { main: "att rensa", alternatives: ["att fria"] },
+    swedish: { main: "att rensa", alternatives: [] },
     english: { main: "to clear", alternatives: ["to unblock", "to rinse"] },
     multipleChoice: ["to block", "to close", "to cover", "to damage", "to tighten"],
     examples: [{ swedish: "Försök att rensa luftvägarna.", english: "Try to clear the airways." }]
@@ -783,7 +783,7 @@ export const vocabulary = [
     id: "att-stra",
     category: "6b - The story of Lord Ganesh",
     swedish: { main: "att strö", alternatives: ["att sprinkla"] },
-    english: { main: "to sprinkle", alternatives: ["to scatter"] },
+    english: { main: "to sprinkle", alternatives: ["to scatter", "strew"] },
     multipleChoice: ["to create", "to block", "to obey", "to return", "to cut off"],
     examples: [{ swedish: "Hon strödde vatten över blommorna.", english: "She sprinkled water over the flowers." }]
   },
@@ -1780,15 +1780,15 @@ export const vocabulary = [
     id: "australien",
     category: "9a - Down under",
     swedish: { main: "Australien", alternatives: [] },
-    english: { main: "down under", alternatives: ["Australia"] },
-    multipleChoice: ["up north", "overseas", "back home", "out west", "down south"],
+    english: { main: "Down Under", alternatives: ["Australia"] },
+    multipleChoice: ["Upside Down", "Overseas", "Back Home", "Out West", "Down South"],
     examples: [{ swedish: "Många drömmer om att resa till Australien.", english: "Many people dream of travelling down under." }]
   },
   {
     id: "vildmark",
     category: "9a - Down under",
     swedish: { main: "vildmark", alternatives: ["buskmark", "obygd"] },
-    english: { main: "bushland", alternatives: ["wilderness", "the outback"] },
+    english: { main: "wilderness", alternatives: ["bushland", "the outback"] },
     multipleChoice: ["farmland", "coastline", "suburb", "harbour", "highway"],
     examples: [{ swedish: "Stora delar av Australien består av vildmark.", english: "Large parts of Australia consist of bushland." }]
   },
@@ -1853,7 +1853,7 @@ export const vocabulary = [
     category: "9a - Down under",
     swedish: { main: "en aborigin", alternatives: ["en urinvånare"] },
     english: { main: "an Aboriginal", alternatives: ["an Aborigine", "an indigenous person"], caseSensitive:true },
-    multipleChoice: ["an immigrant", "a settler", "a prisoner", "a tourist", "a pioneer"],
+    multipleChoice: ["an Apache", "an Original", "an Abundant", "a Maasai", "a Māori"],
     examples: [{ swedish: "Som urinvånare har han en djup kunskap om naturen.", english: "As an Aboriginal, he has a deep knowledge of nature." }]
   },
   {
@@ -2017,9 +2017,9 @@ export const vocabulary = [
     examples: [{ swedish: "Bönderna försöker odla grödor i den torra jorden.", english: "The farmers try to grow crops in the dry soil." }]
   },
   {
-    id: "mansklighet",
+    id: "manskligheten",
     category: "9a - Down under",
-    swedish: { main: "mänsklighet", alternatives: [] },
+    swedish: { main: "mänskligheten", alternatives: [] },
     english: { main: "mankind", alternatives: ["humanity", "humankind"] },
     multipleChoice: ["nature", "wildlife", "animals", "machines", "spirits"],
     examples: [{ swedish: "Dessa djur levde isolerade från människan i miljontals år.", english: "These animals lived isolated from man for millions of years." }]
@@ -2028,7 +2028,7 @@ export const vocabulary = [
     id: "att-ge",
     category: "9a - Down under",
     swedish: { main: "att ge", alternatives: ["att framställa", "att producera"] },
-    english: { main: "to produce", alternatives: ["to yield", "to provide", "to give"] },
+    english: { main: "to give", alternatives: ["to yield", "to provide", "to produce"] },
     multipleChoice: ["to consume", "to waste", "to import", "to remove", "to hide"],
     examples: [{ swedish: "Fåren i Australien ger mycket fin ull.", english: "The sheep in Australia produce very fine wool." }]
   },
@@ -2039,6 +2039,14 @@ export const vocabulary = [
     english: { main: "a quarter", alternatives: ["a fourth"], exact:true },
     multipleChoice: ["a half", "a third", "a dozen", "a pair", "a hundred"],
     examples: [{ swedish: "Landet står för ungefär en fjärdedel av världens ull.", english: "The country accounts for about a quarter of the world's wool." }]
+  },
+  {
+    id: "fjarde",
+    category: "9a - Down under",
+    swedish: { main: "fjärde", alternatives: ["den fjärde", "det fjärde"] },
+    english: { main: "fourth", alternatives: ["4th"] },
+    multipleChoice: ["four", "fourteen", "fourteenth", "foray", "quarter"],
+    examples: [{ swedish: "Det är det fjärde största landet i världen till ytan.", english: "It is the fourth largest country in the world by area." }]
   },
   {
     id: "ull",
