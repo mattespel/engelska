@@ -1345,8 +1345,8 @@
     $('submitButton').disabled = true;
     $('feedback').className = `feedback ${status}`;
     $('feedback').textContent =
-      points === 0.5 ? `Nästan! Det stavas: ${match}` :
-      points === 0 ? `Rätt svar: ${question.correctAnswer}` : '';
+      points === 0.5 ? `${match}` :
+      points === 0 ? `${question.correctAnswer}` : '';
   }
 
   // ---------- Resultat ----------
