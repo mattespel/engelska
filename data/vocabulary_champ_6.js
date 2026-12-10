@@ -148,7 +148,7 @@ export const vocabulary = [
     id: "ett-vattenfall",
     category: "4a - Dangerous snow",
     swedish: { main: "ett vattenfall", alternatives: [] },
-    english: { main: "a waterfall", alternatives": [] },
+    english: { main: "a waterfall", alternatives: [] },
     multipleChoice: ["a river", "a lake", "a stream", "a glacier", "a pond"],
     examples: [{ swedish: "Vattnet föll nerför berget som ett vattenfall.", english: "The water fell down the mountain like a waterfall." }]
   },
