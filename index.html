@@ -555,7 +555,7 @@
   // Felaktiga alternativ som råkar vara synonymer sorteras bort.
   // false = bara huvudsvaret (english.main) är rätt, som tidigare.
   const RECOGNITION_ACCEPTS_SYNONYMS = true;
-  const SYNONYM_MIN_STABILITY = 10; // dagar: så stabilt måste ordet vara för att synonymer ska visas
+  const SYNONYM_MIN_STABILITY = 14; // dagar: så stabilt måste ordet vara för att synonymer ska visas
 
   // Tips om synonymer i Igenkänning: visas första gången en synonym dyker upp,
   // och på nytt om det gått mer än så här många dagar sedan det senast visades.
@@ -615,7 +615,7 @@
 
   // Minnesstaplar per ordlista: nedre gränser för 1, 2 och 3 staplar
   // (medelvärdet av sannolikheten att minnas orden just nu, 0–1)
-  const NOW_LEVELS = [0.35, 0.65, 0.95];
+  const NOW_LEVELS = [0.60, 0.75, 0.90];
   const NOW_LABELS = ['Kan nästan inga ord just nu', 'Kan några ord just nu', 'Kan många ord just nu', 'Kan nästan alla ord just nu'];
 
   // Över den här sannolikheten att minnas räknas ett ord som "kan just nu"
