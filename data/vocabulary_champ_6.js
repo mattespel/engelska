@@ -84,14 +84,14 @@ export const vocabulary = [
     id: "mindre",
     category: "4a - Dangerous snow",
     swedish: { main: "mindre", alternatives: ["inte lika mycket"] },
-    english: { main: "less", alternatives: ["a smaller amount of"] },
+    english: { main: "less", alternatives: ["smaller"] },
     multipleChoice: ["more", "most", "larger", "enough", "extra"],
     examples: [{ swedish: "Det fanns mindre snö på den här sidan av berget.", english: "There was less snow on this side of the mountain." }]
   },
   {
-    id: "ett-pudersno",
+    id: "pudersno",
     category: "4a - Dangerous snow",
-    swedish: { main: "ett pudersnö", alternatives: ["pudersnö"] },
+    swedish: { main: "pudersnö", alternatives: [] },
     english: { main: "powder snow", alternatives: ["powder"] },
     multipleChoice: ["wet snow", "hard ice", "slush", "gravel", "mud"],
     examples: [{ swedish: "Hon älskade att åka skidor i pudersnö.", english: "She loved skiing in powder snow." }]
@@ -99,8 +99,8 @@ export const vocabulary = [
   {
     id: "ett-forhallande",
     category: "4a - Dangerous snow",
-    swedish: { main: "ett förhållande", alternatives: ["ett läge"] },
-    english: { main: "a condition", alternatives: ["a circumstance"] },
+    swedish: { main: "förhållande (väder)", alternatives: ["ett läge"] },
+    english: { main: "condition", alternatives: ["conditions", "circumstance"] },
     multipleChoice: ["a location", "a direction", "a distance", "a movement", "a decision"],
     examples: [{ swedish: "Snöförhållandena hade förändrats.", english: "The snow conditions had changed." }]
   },
@@ -113,9 +113,9 @@ export const vocabulary = [
     examples: [{ swedish: "Vädret hade varit fint hela dagen.", english: "The weather had been nice all day." }]
   },
   {
-    id: "ett-solsken",
+    id: "solsken",
     category: "4a - Dangerous snow",
-    swedish: { main: "ett solsken", alternatives: ["solsken"] },
+    swedish: { main: "solsken", alternatives: [] },
     english: { main: "sunshine", alternatives: ["sunlight"] },
     multipleChoice: ["moonlight", "darkness", "rainfall", "snowfall", "cloudiness"],
     examples: [{ swedish: "Solskenet fick snön att glittra.", english: "The sunshine made the snow sparkle." }]
@@ -188,7 +188,7 @@ export const vocabulary = [
     id: "ett-dan",
     category: "4a - Dangerous snow",
     swedish: { main: "ett dån", alternatives: ["ett muller"] },
-    english: { main: "a rumble", alternatives: ["a roar", "a thunderous noise"] },
+    english: { main: "a rumble", alternatives: ["a roar", "a thunder"] },
     multipleChoice: ["a whisper", "a silence", "a melody", "a laugh", "a crack"],
     examples: [{ swedish: "Ett kraftigt dån hördes från berget.", english: "A loud rumble came from the mountain." }]
   },
@@ -217,9 +217,9 @@ export const vocabulary = [
     examples: [{ swedish: "Lavinen slog omkull henne.", english: "The avalanche knocked her over." }]
   },
   {
-    id: "ett-morker",
+    id: "morker",
     category: "4a - Dangerous snow",
-    swedish: { main: "ett mörker", alternatives: ["ett totalt mörker"] },
+    swedish: { main: "mörker", alternatives: [] },
     english: { main: "darkness", alternatives: ["blackness"] },
     multipleChoice: ["brightness", "sunshine", "daylight", "glow", "light"],
     examples: [{ swedish: "Plötsligt omgavs hon av mörker.", english: "Suddenly she was surrounded by darkness." }]
@@ -308,7 +308,7 @@ export const vocabulary = [
     id: "en-hjalm",
     category: "4a - Dangerous snow",
     swedish: { main: "en hjälm", alternatives: [] },
-    english: { main: "a helmet", alternatives: [] },
+    english: { main: "a helmet", alternatives: ["helm"] },
     multipleChoice: ["a hat", "a hood", "a scarf", "a glove", "a mask"],
     examples: [{ swedish: "Hon hade alltid hjälm när hon åkte skidor.", english: "She always wore a helmet when she went skiing." }]
   },
@@ -442,10 +442,10 @@ export const vocabulary = [
     examples: [{ swedish: "Reflektorn hjälpte räddningspersonalen att hitta henne.", english: "The reflector helped the rescue team find her." }]
   },
   {
-    id: "en-sandare-och-en-mottagare",
+    id: "en-sandtagare",
     category: "4b - She was Lucky",
-    swedish: { main: "en sändare och en mottagare", alternatives: ["en lavinsändare"] },
-    english: { main: "a transceiver", alternatives: ["an avalanche transceiver"] },
+    swedish: { main: "en sändtagare", alternatives: [] },
+    english: { main: "a transceiver", alternatives: [] },
     multipleChoice: ["a reflector", "a compass", "a radio tower", "a satellite", "a GPS map"],
     examples: [{ swedish: "Skidåkaren hade en lavinsändare för nödsituationer.", english: "The skier had an avalanche transceiver for emergencies." }]
   },
