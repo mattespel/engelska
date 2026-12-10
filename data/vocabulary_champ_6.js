@@ -1193,7 +1193,7 @@ export const vocabulary = [
     id: "att-fladdra",
     category: "7b - The domino sparrow",
     swedish: { main: "att fladdra", alternatives: [] },
-    english: { main: "to flutter", alternatives: [] },
+    english: { main: "to flutter", alternatives: ["flap"] },
     multipleChoice: ["to crawl", "to swim", "to sleep", "to dig", "to climb"],
     examples: [{ swedish: "Sparven fladdrade med vingarna.", english: "The sparrow fluttered its wings." }]
   },
@@ -1650,8 +1650,8 @@ export const vocabulary = [
   {
     id: "en-mask",
     category: "8b - Enjoy your meal!",
-    swedish: { main: "en mask", alternatives: [] },
-    english: { main: "a worm", alternatives: ["a mask"] },
+    swedish: { main: "en mask (djur)", alternatives: [] },
+    english: { main: "a worm", alternatives: [] },
     multipleChoice: ["a grub", "a grasshopper", "a turtle", "a crocodile", "a butterfly"],
     examples: [{ swedish: "En mask levde i jorden.", english: "A worm lived in the soil." }]
   },
@@ -1868,7 +1868,7 @@ export const vocabulary = [
     id: "fullstandigt",
     category: "9a - Down under",
     swedish: { main: "fullständigt", alternatives: ["helt", "total"] },
-    english: { main: "completely", alternatives: ["totally", "entirely"] },
+    english: { main: "completely", alternatives: ["totally", "entirely", "fully"] },
     multipleChoice: ["partly", "barely", "hardly", "rarely", "slowly"],
     examples: [{ swedish: "Landskapet förändrades fullständigt.", english: "The landscape changed completely." }]
   },
@@ -1892,7 +1892,7 @@ export const vocabulary = [
     id: "att-finnas",
     category: "9a - Down under",
     swedish: { main: "att finnas", alternatives: ["att existera"] },
-    english: { main: "to exist", alternatives: [] },
+    english: { main: "to exist", alternatives: ["to be"] },
     multipleChoice: ["to disappear", "to vanish", "to pretend", "to arrive", "to leave"],
     examples: [{ swedish: "De här djuren finns inte någon annanstans i världen.", english: "These animals do not exist anywhere else in the world." }]
   },
