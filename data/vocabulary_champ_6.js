@@ -1,4 +1,462 @@
 export const vocabulary = [
+  // Chapter 4a: Dangerous snow
+  {
+    id: "sno",
+    category: "4a - Dangerous snow",
+    swedish: { main: "snö", alternatives: [] },
+    english: { main: "snow", alternatives: [] },
+    multipleChoice: ["rain", "ice", "wind", "fog", "cloud"],
+    examples: [{ swedish: "Snön täckte hela berget.", english: "The snow covered the entire mountain." }]
+  },
+  {
+    id: "att-aka-skidor",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att åka skidor", alternatives: ["att skida"] },
+    english: { main: "to go skiing", alternatives: ["to ski"] },
+    multipleChoice: ["to go swimming", "to go hiking", "to go skating", "to go climbing", "to go sailing"],
+    examples: [{ swedish: "Hon älskar att åka skidor.", english: "She loves to go skiing." }]
+  },
+  {
+    id: "pistad",
+    category: "4a - Dangerous snow",
+    swedish: { main: "pistad", alternatives: ["preparerad"] },
+    english: { main: "groomed", alternatives: ["pisted"] },
+    multipleChoice: ["frozen", "icy", "steep", "snow-covered", "slippery"],
+    examples: [{ swedish: "Backen var väl pistad.", english: "The slope was well groomed." }]
+  },
+  {
+    id: "en-backe",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en backe", alternatives: ["en sluttning"] },
+    english: { main: "a slope", alternatives: ["a hillside", "a run"] },
+    multipleChoice: ["a valley", "a mountain peak", "a forest", "a lake", "a cliff"],
+    examples: [{ swedish: "De åkte nerför backen.", english: "They skied down the slope." }]
+  },
+  {
+    id: "entusiastisk",
+    category: "4a - Dangerous snow",
+    swedish: { main: "entusiastisk", alternatives: ["ivrig", "taggad"] },
+    english: { main: "keen", alternatives: ["enthusiastic", "eager"] },
+    multipleChoice: ["reluctant", "bored", "nervous", "disappointed", "indifferent"],
+    examples: [{ swedish: "Hon var entusiastisk inför skidåkningen.", english: "She was keen to go skiing." }]
+  },
+  {
+    id: "utanfor-de-preparerade-backarna",
+    category: "4a - Dangerous snow",
+    swedish: { main: "utanför de preparerade backarna", alternatives: ["utanför pisterna"] },
+    english: { main: "off-piste", alternatives: ["outside the groomed slopes"] },
+    multipleChoice: ["on the ski lift", "at the bottom of the slope", "on a beginner slope", "inside the cabin", "on a mountain road"],
+    examples: [{ swedish: "De bestämde sig för att åka utanför de preparerade backarna.", english: "They decided to ski off-piste." }]
+  },
+  {
+    id: "en-skidakare",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en skidåkare", alternatives: [] },
+    english: { main: "a skier", alternatives: [] },
+    multipleChoice: ["a snowboarder", "a climber", "a hiker", "a swimmer", "a cyclist"],
+    examples: [{ swedish: "Skidåkaren åkte snabbt nerför berget.", english: "The skier went quickly down the mountain." }]
+  },
+  {
+    id: "en-lavin",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en lavin", alternatives: [] },
+    english: { main: "an avalanche", alternatives: [] },
+    multipleChoice: ["a landslide", "a blizzard", "a flood", "a storm", "an earthquake"],
+    examples: [{ swedish: "En lavin begravde skidåkarna i snön.", english: "An avalanche buried the skiers in the snow." }]
+  },
+  {
+    id: "att-ga-utanfor-pisten",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att ge sig utanför pisten", alternatives: ["att åka off-pist"] },
+    english: { main: "to go off-piste", alternatives: ["to leave the groomed slopes"] },
+    multipleChoice: ["to return to the cabin", "to follow the ski lift", "to stop skiing", "to climb the mountain", "to stay on the piste"],
+    examples: [{ swedish: "Hon gav sig utanför pisten.", english: "She went off-piste." }]
+  },
+  {
+    id: "en-stuga",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en stuga", alternatives: ["en liten hydda"] },
+    english: { main: "a cabin", alternatives: ["a cottage", "a hut"] },
+    multipleChoice: ["a hotel", "a tent", "a restaurant", "a garage", "a castle"],
+    examples: [{ swedish: "De bodde i en stuga nära skidbacken.", english: "They stayed in a cabin near the ski slope." }]
+  },
+  {
+    id: "mindre",
+    category: "4a - Dangerous snow",
+    swedish: { main: "mindre", alternatives: ["inte lika mycket"] },
+    english: { main: "less", alternatives: ["a smaller amount of"] },
+    multipleChoice: ["more", "most", "larger", "enough", "extra"],
+    examples: [{ swedish: "Det fanns mindre snö på den här sidan av berget.", english: "There was less snow on this side of the mountain." }]
+  },
+  {
+    id: "ett-pudersno",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett pudersnö", alternatives: ["pudersnö"] },
+    english: { main: "powder snow", alternatives: ["powder"] },
+    multipleChoice: ["wet snow", "hard ice", "slush", "gravel", "mud"],
+    examples: [{ swedish: "Hon älskade att åka skidor i pudersnö.", english: "She loved skiing in powder snow." }]
+  },
+  {
+    id: "ett-forhallande",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett förhållande", alternatives: ["ett läge"] },
+    english: { main: "a condition", alternatives: ["a circumstance"] },
+    multipleChoice: ["a location", "a direction", "a distance", "a movement", "a decision"],
+    examples: [{ swedish: "Snöförhållandena hade förändrats.", english: "The snow conditions had changed." }]
+  },
+  {
+    id: "hade-varit",
+    category: "4a - Dangerous snow",
+    swedish: { main: "hade varit", alternatives: [] },
+    english: { main: "had been", alternatives: [] },
+    multipleChoice: ["has been", "will be", "was going", "would be", "is being"],
+    examples: [{ swedish: "Vädret hade varit fint hela dagen.", english: "The weather had been nice all day." }]
+  },
+  {
+    id: "ett-solsken",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett solsken", alternatives: ["solsken"] },
+    english: { main: "sunshine", alternatives: ["sunlight"] },
+    multipleChoice: ["moonlight", "darkness", "rainfall", "snowfall", "cloudiness"],
+    examples: [{ swedish: "Solskenet fick snön att glittra.", english: "The sunshine made the snow sparkle." }]
+  },
+  {
+    id: "ett-ak",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett åk", alternatives: ["en skidtur"] },
+    english: { main: "a run", alternatives: ["a descent"] },
+    multipleChoice: ["a break", "a climb", "a fall", "a jump", "a race"],
+    examples: [{ swedish: "Det var hennes sista åk för dagen.", english: "It was her last run of the day." }]
+  },
+  {
+    id: "halvvags",
+    category: "4a - Dangerous snow",
+    swedish: { main: "halvvägs", alternatives: ["mitt emellan"] },
+    english: { main: "halfway", alternatives: ["halfway through"] },
+    multipleChoice: ["completely", "almost", "at the beginning", "at the end", "all the way"],
+    examples: [{ swedish: "Hon var halvvägs nerför backen.", english: "She was halfway down the slope." }]
+  },
+  {
+    id: "nedfor",
+    category: "4a - Dangerous snow",
+    swedish: { main: "nerför", alternatives: ["nedför"] },
+    english: { main: "downhill", alternatives: ["down the slope"] },
+    multipleChoice: ["uphill", "sideways", "backwards", "straight ahead", "around"],
+    examples: [{ swedish: "Hon åkte snabbt nerför berget.", english: "She skied quickly downhill." }]
+  },
+  {
+    id: "ett-vattenfall",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett vattenfall", alternatives: [] },
+    english: { main: "a waterfall", alternatives": [] },
+    multipleChoice: ["a river", "a lake", "a stream", "a glacier", "a pond"],
+    examples: [{ swedish: "Vattnet föll nerför berget som ett vattenfall.", english: "The water fell down the mountain like a waterfall." }]
+  },
+  {
+    id: "att-forlora",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att förlora", alternatives: ["att tappa"] },
+    english: { main: "to lose", alternatives: [] },
+    multipleChoice: ["to find", "to win", "to keep", "to save", "to gain"],
+    examples: [{ swedish: "Hon var rädd för att förlora kontrollen.", english: "She was afraid of losing control." }]
+  },
+  {
+    id: "vad-skulle-hon-gora-nu",
+    category: "4a - Dangerous snow",
+    swedish: { main: "Vad skulle hon göra nu?", alternatives: ["Vad skulle hon ta sig till nu?"] },
+    english: { main: "What would she do now?", alternatives: ["What was she going to do now?"] },
+    multipleChoice: ["Where had she gone?", "Why was she skiing?", "Who was with her?", "When would she leave?", "How had she arrived?"],
+    examples: [{ swedish: "Hon var vilse och tänkte: Vad skulle hon göra nu?", english: "She was lost and thought: What would she do now?" }]
+  },
+  {
+    id: "att-boja-sig-ned",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att böja sig ned", alternatives: ["att luta sig ned"] },
+    english: { main: "to bend down", alternatives: ["to lean down"] },
+    multipleChoice: ["to stand up", "to lie down", "to turn around", "to sit down", "to stretch out"],
+    examples: [{ swedish: "Hon böjde sig ned för att plocka upp skidan.", english: "She bent down to pick up the ski." }]
+  },
+  {
+    id: "ett-moln",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett moln", alternatives: [] },
+    english: { main: "a cloud", alternatives: [] },
+    multipleChoice: ["a storm", "a shadow", "a mountain", "a fog", "a snowflake"],
+    examples: [{ swedish: "Ett mörkt moln täckte solen.", english: "A dark cloud covered the sun." }]
+  },
+  {
+    id: "ett-dan",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett dån", alternatives: ["ett muller"] },
+    english: { main: "a rumble", alternatives: ["a roar", "a thunderous noise"] },
+    multipleChoice: ["a whisper", "a silence", "a melody", "a laugh", "a crack"],
+    examples: [{ swedish: "Ett kraftigt dån hördes från berget.", english: "A loud rumble came from the mountain." }]
+  },
+  {
+    id: "radd",
+    category: "4a - Dangerous snow",
+    swedish: { main: "rädd", alternatives: ["skrämd", "orolig"] },
+    english: { main: "scared", alternatives: ["afraid", "frightened"] },
+    multipleChoice: ["brave", "calm", "relaxed", "confident", "cheerful"],
+    examples: [{ swedish: "Hon blev rädd när hon hörde dånet.", english: "She became scared when she heard the rumble." }]
+  },
+  {
+    id: "paralyserad",
+    category: "4a - Dangerous snow",
+    swedish: { main: "paralyserad", alternatives: ["förlamad"] },
+    english: { main: "paralysed", alternatives: ["paralyzed", "frozen with fear"] },
+    multipleChoice: ["excited", "relieved", "exhausted", "confused", "determined"],
+    examples: [{ swedish: "Hon stod paralyserad av skräck.", english: "She stood paralysed with fear." }]
+  },
+  {
+    id: "att-sla-omkull",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att slå omkull", alternatives: ["att välta"] },
+    english: { main: "to knock over", alternatives: ["to topple", "to knock down"] },
+    multipleChoice: ["to lift up", "to hold", "to protect", "to support", "to catch"],
+    examples: [{ swedish: "Lavinen slog omkull henne.", english: "The avalanche knocked her over." }]
+  },
+  {
+    id: "ett-morker",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett mörker", alternatives: ["ett totalt mörker"] },
+    english: { main: "darkness", alternatives: ["blackness"] },
+    multipleChoice: ["brightness", "sunshine", "daylight", "glow", "light"],
+    examples: [{ swedish: "Plötsligt omgavs hon av mörker.", english: "Suddenly she was surrounded by darkness." }]
+  },
+  {
+    id: "begravd",
+    category: "4a - Dangerous snow",
+    swedish: { main: "begravd", alternatives: ["övertäckt"] },
+    english: { main: "buried", alternatives: ["covered"] },
+    multipleChoice: ["rescued", "protected", "released", "visible", "safe"],
+    examples: [{ swedish: "Hon var begravd under snön.", english: "She was buried under the snow." }]
+  },
+  {
+    id: "en-skida",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en skida", alternatives: [] },
+    english: { main: "a ski", alternatives: [] },
+    multipleChoice: ["a ski pole", "a boot", "a helmet", "a snowboard", "a glove"],
+    examples: [{ swedish: "Hon hittade sin skida under snön.", english: "She found her ski under the snow." }]
+  },
+  {
+    id: "att-halla-sig",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att hålla sig", alternatives: ["att förbli"] },
+    english: { main: "to keep", alternatives: ["to remain", "to stay"] },
+    multipleChoice: ["to leave", "to disappear", "to escape", "to fall", "to change"],
+    examples: [{ swedish: "Hon försökte hålla sig lugn.", english: "She tried to keep calm." }]
+  },
+  {
+    id: "ett-raddningsteam",
+    category: "4a - Dangerous snow",
+    swedish: { main: "ett räddningsteam", alternatives: ["en räddningspatrull"] },
+    english: { main: "a rescue team", alternatives: ["a rescue party"] },
+    multipleChoice: ["a ski school", "a police station", "a medical clinic", "a travel group", "a mountain lodge"],
+    examples: [{ swedish: "Ett räddningsteam letade efter henne.", english: "A rescue team was looking for her." }]
+  },
+  {
+    id: "en-overlevande",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en överlevande", alternatives: [] },
+    english: { main: "a survivor", alternatives: [] },
+    multipleChoice: ["a victim", "a rescuer", "a witness", "a visitor", "a passenger"],
+    examples: [{ swedish: "Den överlevande hittades under snön.", english: "The survivor was found under the snow." }]
+  },
+  {
+    id: "en-skidstav",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en skidstav", alternatives: ["en stav"] },
+    english: { main: "a ski pole", alternatives: [] },
+    multipleChoice: ["a ski", "a ski boot", "a helmet", "a backpack", "a snowboard"],
+    examples: [{ swedish: "Hon använde skidstaven för att gräva.", english: "She used the ski pole to dig." }]
+  },
+  {
+    id: "genast",
+    category: "4a - Dangerous snow",
+    swedish: { main: "genast", alternatives: ["omedelbart", "på en gång"] },
+    english: { main: "at once", alternatives: ["immediately", "straight away"] },
+    multipleChoice: ["eventually", "later", "sometimes", "rarely", "slowly"],
+    examples: [{ swedish: "Räddningsteamet började genast leta.", english: "The rescue team began searching at once." }]
+  },
+  {
+    id: "att-grava-efter",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att gräva efter", alternatives: ["att leta efter genom att gräva"] },
+    english: { main: "to dig for", alternatives: ["to dig around for"] },
+    multipleChoice: ["to search for", "to wait for", "to look after", "to call for", "to ask for"],
+    examples: [{ swedish: "De började gräva efter överlevande.", english: "They began to dig for survivors." }]
+  },
+  {
+    id: "att-overleva",
+    category: "4a - Dangerous snow",
+    swedish: { main: "att överleva", alternatives: ["att klara sig"] },
+    english: { main: "to survive", alternatives: ["to stay alive"] },
+    multipleChoice: ["to surrender", "to disappear", "to escape", "to recover", "to rescue"],
+    examples: [{ swedish: "Hon gjorde allt för att överleva.", english: "She did everything she could to survive." }]
+  },
+  {
+    id: "en-ryggplatta",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en ryggplatta", alternatives: ["ett ryggskydd"] },
+    english: { main: "a back protector", alternatives: ["a back plate"] },
+    multipleChoice: ["a helmet", "a knee pad", "a ski jacket", "a life jacket", "a wrist guard"],
+    examples: [{ swedish: "Ryggplattan skyddade hennes rygg.", english: "The back protector protected her back." }]
+  },
+  {
+    id: "en-hjalm",
+    category: "4a - Dangerous snow",
+    swedish: { main: "en hjälm", alternatives: [] },
+    english: { main: "a helmet", alternatives: [] },
+    multipleChoice: ["a hat", "a hood", "a scarf", "a glove", "a mask"],
+    examples: [{ swedish: "Hon hade alltid hjälm när hon åkte skidor.", english: "She always wore a helmet when she went skiing." }]
+  },
+  // Chapter 4b: She was Lucky
+  {
+    id: "att-fastna",
+    category: "4b - She was Lucky",
+    swedish: { main: "att fastna", alternatives: ["att bli fast"] },
+    english: { main: "to get trapped", alternatives: ["to become stuck", "to get stuck"] },
+    multipleChoice: ["to get rescued", "to get lost", "to fall over", "to escape", "to give up"],
+    examples: [{ swedish: "Hon fastnade under snön.", english: "She got trapped under the snow." }]
+  },
+  {
+    id: "att-hamta",
+    category: "4b - She was Lucky",
+    swedish: { main: "att hämta", alternatives: ["att plocka upp"] },
+    english: { main: "to pick up", alternatives: ["to fetch", "to collect"] },
+    multipleChoice: ["to put down", "to throw away", "to leave behind", "to give away", "to drop"],
+    examples: [{ swedish: "Han gick för att hämta hennes skidutrustning.", english: "He went to pick up her ski equipment." }]
+  },
+  {
+    id: "forutom",
+    category: "4b - She was Lucky",
+    swedish: { main: "förutom", alternatives: ["bortsett från"] },
+    english: { main: "except for", alternatives: ["apart from"] },
+    multipleChoice: ["including", "because of", "instead of", "in addition to", "according to"],
+    examples: [{ swedish: "Förutom ett blåmärke var hon oskadd.", english: "Except for a bruise, she was unharmed." }]
+  },
+  {
+    id: "ett-blamarke",
+    category: "4b - She was Lucky",
+    swedish: { main: "ett blåmärke", alternatives: [] },
+    english: { main: "a bruise", alternatives: [] },
+    multipleChoice: ["a cut", "a wound", "a scar", "a burn", "a scratch"],
+    examples: [{ swedish: "Hon hade ett stort blåmärke på benet.", english: "She had a large bruise on her leg." }]
+  },
+  {
+    id: "hade-hittat",
+    category: "4b - She was Lucky",
+    swedish: { main: "hade hittat", alternatives: [] },
+    english: { main: "had found", alternatives: [] },
+    multipleChoice: ["had lost", "had forgotten", "had bought", "had hidden", "had taken"],
+    examples: [{ swedish: "Hon hade hittat sin skidstav.", english: "She had found her ski pole." }]
+  },
+  {
+    id: "hade-sett",
+    category: "4b - She was Lucky",
+    swedish: { main: "hade sett", alternatives: [] },
+    english: { main: "had seen", alternatives: [] },
+    multipleChoice: ["had heard", "had watched", "had found", "had noticed", "had followed"],
+    examples: [{ swedish: "Han hade sett lavinen komma.", english: "He had seen the avalanche coming." }]
+  },
+  {
+    id: "hade-sagt-till",
+    category: "4b - She was Lucky",
+    swedish: { main: "hade sagt till", alternatives: ["hade varnat"] },
+    english: { main: "had warned", alternatives: ["had told", "had informed"] },
+    multipleChoice: ["had forgotten", "had asked", "had promised", "had ignored", "had answered"],
+    examples: [{ swedish: "Hon önskade att hon hade sagt till honom.", english: "She wished she had warned him." }]
+  },
+  {
+    id: "lojlig",
+    category: "4b - She was Lucky",
+    swedish: { main: "löjlig", alternatives: ["fånig", "absurd"] },
+    english: { main: "ridiculous", alternatives: ["silly", "absurd"] },
+    multipleChoice: ["serious", "reasonable", "sensible", "ordinary", "important"],
+    examples: [{ swedish: "Det var en löjlig idé.", english: "It was a ridiculous idea." }]
+  },
+  {
+    id: "omojlig",
+    category: "4b - She was Lucky",
+    swedish: { main: "omöjlig", alternatives: ["ogenomförbar"] },
+    english: { main: "impossible", alternatives: ["unachievable"] },
+    multipleChoice: ["possible", "likely", "simple", "easy", "certain"],
+    examples: [{ swedish: "Det verkade omöjligt att ta sig därifrån.", english: "It seemed impossible to get out of there." }]
+  },
+  {
+    id: "att-rora-sig",
+    category: "4b - She was Lucky",
+    swedish: { main: "att röra sig", alternatives: ["att förflytta sig"] },
+    english: { main: "to move", alternatives: ["to move around"] },
+    multipleChoice: ["to stay still", "to disappear", "to fall asleep", "to stand up", "to look around"],
+    examples: [{ swedish: "Hon kunde knappt röra sig.", english: "She could hardly move." }]
+  },
+  {
+    id: "att-raka",
+    category: "4b - She was Lucky",
+    swedish: { main: "att råka", alternatives: ["att av en händelse"] },
+    english: { main: "to happen to", alternatives: ["to accidentally"] },
+    multipleChoice: ["to plan to", "to decide to", "to refuse to", "to intend to", "to try to"],
+    examples: [{ swedish: "Hon råkade tappa sin skidstav.", english: "She happened to drop her ski pole." }]
+  },
+  {
+    id: "ett-slut",
+    category: "4b - She was Lucky",
+    swedish: { main: "ett slut", alternatives: ["en ände"] },
+    english: { main: "an end", alternatives: ["a finish"] },
+    multipleChoice: ["a beginning", "a middle", "a start", "a continuation", "an opening"],
+    examples: [{ swedish: "Till slut hittade räddningspatrullen henne.", english: "In the end, the rescue team found her." }]
+  },
+  {
+    id: "att-erkanna",
+    category: "4b - She was Lucky",
+    swedish: { main: "att erkänna", alternatives: ["att medge"] },
+    english: { main: "to admit", alternatives: ["to confess", "to acknowledge"] },
+    multipleChoice: ["to deny", "to refuse", "to hide", "to forget", "to accuse"],
+    examples: [{ swedish: "Hon var tvungen att erkänna att hon hade gjort ett misstag.", english: "She had to admit that she had made a mistake." }]
+  },
+  {
+    id: "en-lavinrapport",
+    category: "4b - She was Lucky",
+    swedish: { main: "en lavinrapport", alternatives: ["en lavinprognos"] },
+    english: { main: "an avalanche bulletin", alternatives: ["an avalanche report", "an avalanche forecast"] },
+    multipleChoice: ["a weather station", "a rescue operation", "a ski map", "a safety instruction", "a mountain guide"],
+    examples: [{ swedish: "Hon borde ha läst lavinrapporten innan hon gav sig ut.", english: "She should have read the avalanche bulletin before heading out." }]
+  },
+  {
+    id: "att-undvika",
+    category: "4b - She was Lucky",
+    swedish: { main: "att undvika", alternatives: ["att slippa"] },
+    english: { main: "to avoid", alternatives: ["to stay away from"] },
+    multipleChoice: ["to approach", "to face", "to follow", "to accept", "to enter"],
+    examples: [{ swedish: "Hon försökte undvika farliga områden.", english: "She tried to avoid dangerous areas." }]
+  },
+  {
+    id: "en-reflektor",
+    category: "4b - She was Lucky",
+    swedish: { main: "en reflektor", alternatives: ["en reflex"] },
+    english: { main: "a reflector", alternatives: ["a reflective marker"] },
+    multipleChoice: ["a transmitter", "a receiver", "a compass", "a signal", "a flashlight"],
+    examples: [{ swedish: "Reflektorn hjälpte räddningspersonalen att hitta henne.", english: "The reflector helped the rescue team find her." }]
+  },
+  {
+    id: "en-sandare-och-en-mottagare",
+    category: "4b - She was Lucky",
+    swedish: { main: "en sändare och en mottagare", alternatives: ["en lavinsändare"] },
+    english: { main: "a transceiver", alternatives: ["an avalanche transceiver"] },
+    multipleChoice: ["a reflector", "a compass", "a radio tower", "a satellite", "a GPS map"],
+    examples: [{ swedish: "Skidåkaren hade en lavinsändare för nödsituationer.", english: "The skier had an avalanche transceiver for emergencies." }]
+  },
+  {
+    id: "att-uppleva",
+    category: "4b - She was Lucky",
+    swedish: { main: "att uppleva", alternatives: ["att erfara", "att vara med om"] },
+    english: { main: "to experience", alternatives: ["to go through", "to undergo"] },
+    multipleChoice: ["to imagine", "to forget", "to avoid", "to explain", "to observe"],
+    examples: [{ swedish: "Hon hade upplevt något fruktansvärt.", english: "She had experienced something terrible." }]
+  },
   // 5a - Harvey
   {
     id: "att-komma-pa",
