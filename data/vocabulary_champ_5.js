@@ -116,7 +116,7 @@ export const vocabulary = [
     id: "en-bank",
     category: "8 - Shameless",
     swedish: { main: "en bänk", alternatives: ["en sittbänk"] },
-    english: { main: "a bench", alternatives: ["a seat"] },
+    english: { main: "a bench", alternatives: ["a seat", "a desk", "a counter"] },
     multipleChoice: ["a table", "a chair", "a shelf", "a bed", "a desk"]
   },
   {
@@ -287,13 +287,6 @@ export const vocabulary = [
     swedish: { main: "en lärare", alternatives: ["en pedagog"] },
     english: { main: "a teacher", alternatives: [] },
     multipleChoice: ["a pupil", "a doctor", "a farmer", "a driver", "a neighbour"]
-  },
-  {
-    id: "en-bank",
-    category: "9 - You're in trouble!",
-    swedish: { main: "en bänk", alternatives: [] },
-    english: { main: "a desk", alternatives: ["a counter", "a bench"] },
-    multipleChoice: ["a chair", "a door", "a window", "a shelf", "a cupboard"]
   },
   {
     id: "en-handvaska",
@@ -493,11 +486,11 @@ export const vocabulary = [
     multipleChoice: ["Scotland", "Wales", "England", "the Republic of Ireland", "Great Britain"]
   },
   {
-    id: "bort",
+    id: "titta-bort",
     category: "10 - Great Britain and the UK",
-    swedish: { main: "bort", alternatives: ["iväg"] },
-    english: { main: "away", alternatives: ["far"] },
-    multipleChoice: ["here", "near", "inside", "together", "upstairs"]
+    swedish: { main: "titta bort", alternatives: [] },
+    english: { main: "look away", alternatives: [] },
+    multipleChoice: ["look here", "look near", "look out", "look far", "look there"]
   },
   {
     id: "brittisk",
@@ -644,7 +637,7 @@ export const vocabulary = [
     id: "ett-samtal",
     category: "11 - The case of the empty safe",
     swedish: { main: "ett samtal", alternatives: ["ett telefonsamtal"] },
-    english: { main: "a call", alternatives: ["a phone call"] },
+    english: { main: "a call", alternatives: ["a phone call", "a talk"] },
     multipleChoice: ["a message", "a letter", "an email", "a meeting", "a conversation"]
   },
   {
@@ -735,7 +728,7 @@ export const vocabulary = [
     id: "min-herre",
     category: "11 - The case of the empty safe",
     swedish: { main: "min herre", alternatives: ["herrn"] },
-    english: { main: "sir", alternatives: ["mister"] },
+    english: { main: "sir", alternatives: ["mister", "my lord"] },
     multipleChoice: ["madam", "miss", "friend", "officer", "gentleman"]
   },
   {
@@ -805,7 +798,7 @@ export const vocabulary = [
     id: "att-vakna",
     category: "11 - The case of the empty safe",
     swedish: { main: "att vakna", alternatives: ["att vakna upp"] },
-    english: { main: "to wake up", alternatives: ["to awaken"] },
+    english: { main: "to wake up", alternatives: ["to wake", "to awaken"] },
     multipleChoice: ["to fall asleep", "to dream", "to rest", "to lie down", "to get dressed"]
   },
   {
