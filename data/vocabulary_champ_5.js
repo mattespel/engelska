@@ -1,4 +1,355 @@
 export const vocabulary = [
+  // Chapter 7: How embarrassing
+  {
+    id: "vad-pinsamt",
+    category: "7 - How embarrassing",
+    swedish: { main: "Vad pinsamt!", alternatives: ["Så pinsamt!"] },
+    english: { main: "How embarrassing!", alternatives: ["How awkward!"] },
+    multipleChoice: ["How wonderful!", "How exciting!", "How annoying!", "How surprising!", "How unfortunate!"]
+  },
+  {
+    id: "eller",
+    category: "7 - How embarrassing",
+    swedish: { main: "eller", alternatives: [] },
+    english: { main: "or", alternatives: [] },
+    multipleChoice: ["and", "but", "because", "although", "unless"]
+  },
+  {
+    id: "att-kanna",
+    category: "7 - How embarrassing",
+    swedish: { main: "att känna", alternatives: ["att uppleva"] },
+    english: { main: "to feel", alternatives: ["to experience"] },
+    multipleChoice: ["to hear", "to see", "to touch", "to smell", "to taste"]
+  },
+  {
+    id: "att-gora",
+    category: "7 - How embarrassing",
+    swedish: { main: "att göra", alternatives: ["att utföra"] },
+    english: { main: "to do", alternatives: ["to make", "to perform"] },
+    multipleChoice: ["to feel", "to hear", "to find", "to leave", "to take"]
+  },
+  {
+    id: "att-gora-bort-sig",
+    category: "7 - How embarrassing",
+    swedish: { main: "att göra bort sig", alternatives: ["att skämma ut sig"] },
+    english: { main: "to make a fool of oneself", alternatives: ["to embarrass oneself"] },
+    multipleChoice: ["to introduce oneself", "to enjoy oneself", "to behave oneself", "to express oneself", "to defend oneself"]
+  },
+  {
+    id: "ett-lager",
+    category: "7 - How embarrassing",
+    swedish: { main: "ett lager (rum)", alternatives: ["ett förråd"] },
+    english: { main: "a stockroom", alternatives: ["a storeroom", "a storage room"] },
+    multipleChoice: ["a big room", "an office", "a stamp room", "a checkout", "a waiting room"]
+  },
+  {
+    id: "att-fylla-pa",
+    category: "7 - How embarrassing",
+    swedish: { main: "att fylla på", alternatives: ["att fylla upp"] },
+    english: { main: "to restock", alternatives: ["to refill", "to replenish"] },
+    multipleChoice: ["to empty", "to remove", "to throw away", "to break", "to repair"]
+  },
+  {
+    id: "en-burk",
+    category: "7 - How embarrassing",
+    swedish: { main: "en burk", alternatives: ["en konservburk"] },
+    english: { main: "a tin", alternatives: ["a can"] },
+    multipleChoice: ["a box", "a bottle", "a bag", "a jar lid", "a carton"]
+  },
+  {
+    id: "en-lada",
+    category: "7 - How embarrassing",
+    swedish: { main: "en låda", alternatives: ["en kartong"] },
+    english: { main: "a box", alternatives: ["a carton"] },
+    multipleChoice: ["a tin", "a bottle", "a shelf", "a cupboard", "a basket"]
+  },
+  {
+    id: "en-lapp",
+    category: "7 - How embarrassing",
+    swedish: { main: "en läpp", alternatives: [] },
+    english: { main: "a lip", alternatives: [] },
+    multipleChoice: ["a cheek", "a chin", "a tongue", "a tooth", "a nose"]
+  },
+  {
+    id: "att-vara",
+    category: "7 - How embarrassing",
+    swedish: { main: "att vara", alternatives: ["att befinna sig"] },
+    english: { main: "to be", alternatives: [] },
+    multipleChoice: ["to have", "to do", "to become", "to seem", "to remain"]
+  },
+  {
+    id: "torr",
+    category: "7 - How embarrassing",
+    swedish: { main: "torr", alternatives: ["uttorkad"] },
+    english: { main: "dry", alternatives: ["dried out"] },
+    multipleChoice: ["wet", "damp", "soft", "smooth", "sticky"]
+  },
+  {
+    id: "att-ta-fram",
+    category: "7 - How embarrassing",
+    swedish: { main: "att ta fram", alternatives: ["att plocka fram"] },
+    english: { main: "to take out", alternatives: ["to bring out", "to get out"] },
+    multipleChoice: ["to put away", "to throw away", "to put back", "to hide", "to leave behind"]
+  },
+  {
+    id: "ett-cerat",
+    category: "7 - How embarrassing",
+    swedish: { main: "ett cerat (läppbalsam)", alternatives: ["ett läppbalsam"] },
+    english: { main: "a lip balm", alternatives: [] },
+    multipleChoice: ["a lipstick", "a lip liner", "a lip gloss", "a face cream", "a hand cream"]
+  },
+  {
+    id: "att-lagga",
+    category: "7 - How embarrassing",
+    swedish: { main: "att lägga", alternatives: ["att placera"] },
+    english: { main: "to put", alternatives: ["to place", "to lay"] },
+    multipleChoice: ["to take", "to lift", "to throw", "to catch", "to hold"]
+  },
+  {
+    id: "att-hora",
+    category: "7 - How embarrassing",
+    swedish: { main: "att höra", alternatives: ["att lyssna till"] },
+    english: { main: "to hear", alternatives: [] },
+    multipleChoice: ["to see", "to feel", "to touch", "to smell", "to taste"]
+  },
+  {
+    id: "en-hogtalare",
+    category: "7 - How embarrassing",
+    swedish: { main: "en högtalare", alternatives: [] },
+    english: { main: "a loudspeaker", alternatives: ["a speaker"] },
+    multipleChoice: ["a microphone", "a headphone", "a keyboard", "a screen", "a camera"]
+  },
+  {
+    id: "att-springa",
+    category: "7 - How embarrassing",
+    swedish: { main: "att springa", alternatives: ["att löpa"] },
+    english: { main: "to run", alternatives: ["to jog"] },
+    multipleChoice: ["to walk", "to crawl", "to swim", "to climb", "to jump"]
+  },
+  {
+    id: "att-satta-sig",
+    category: "7 - How embarrassing",
+    swedish: { main: "att sätta sig", alternatives: ["att slå sig ner"] },
+    english: { main: "to sit down", alternatives: ["to take a seat"] },
+    multipleChoice: ["to stand up", "to lie down", "to get up", "to kneel down", "to bend down"]
+  },
+  {
+    id: "en-kassa",
+    category: "7 - How embarrassing",
+    swedish: { main: "en kassa", alternatives: ["en kassapparat"] },
+    english: { main: "a cash register", alternatives: ["a till", "a checkout"] },
+    multipleChoice: ["a stockroom", "a shelf", "a shopping basket", "a receipt", "a counter"]
+  },
+  {
+    id: "att-borja",
+    category: "7 - How embarrassing",
+    swedish: { main: "att börja", alternatives: ["att inleda"] },
+    english: { main: "to begin", alternatives: ["to start"] },
+    multipleChoice: ["to finish", "to stop", "to continue", "to leave", "to end"]
+  },
+  {
+    id: "att-betjana",
+    category: "7 - How embarrassing",
+    swedish: { main: "att betjäna", alternatives: ["att expediera"] },
+    english: { main: "to serve", alternatives: ["to attend to"] },
+    multipleChoice: ["to order", "to purchase", "to return", "to complain", "to deliver"]
+  },
+  {
+    id: "en-ko",
+    category: "7 - How embarrassing",
+    swedish: { main: "en kö", alternatives: ["en väntkö"] },
+    english: { main: "a queue", alternatives: ["a line"] },
+    multipleChoice: ["a crowd", "a group", "a team", "a row", "a meeting"]
+  },
+  {
+    id: "en-kund",
+    category: "7 - How embarrassing",
+    swedish: { main: "en kund", alternatives: ["en köpare"] },
+    english: { main: "a customer", alternatives: ["a client"] },
+    multipleChoice: ["a seller", "a cashier", "a manager", "an employee", "a supplier"]
+  },
+  {
+    id: "trevlig",
+    category: "7 - How embarrassing",
+    swedish: { main: "trevlig", alternatives: ["vänlig", "behaglig"] },
+    english: { main: "nice", alternatives: ["pleasant", "friendly"] },
+    multipleChoice: ["rude", "unpleasant", "angry", "boring", "unfriendly"]
+  },
+  {
+    id: "att-le-mot",
+    category: "7 - How embarrassing",
+    swedish: { main: "att le mot", alternatives: [] },
+    english: { main: "to smile at", alternatives: [] },
+    multipleChoice: ["to shout at", "to stare at", "to laugh at", "to wave at", "to point at"]
+  },
+  {
+    id: "att-lamna",
+    category: "7 - How embarrassing",
+    swedish: { main: "att lämna", alternatives: ["att gå ifrån"] },
+    english: { main: "to leave", alternatives: ["to depart"] },
+    multipleChoice: ["to arrive", "to enter", "to stay", "to return", "to approach"]
+  },
+  {
+    id: "en-efter-en",
+    category: "7 - How embarrassing",
+    swedish: { main: "en efter en", alternatives: ["en i taget"] },
+    english: { main: "one by one", alternatives: ["one at a time", "one after another"] },
+    multipleChoice: ["all at once", "side by side", "at the same time", "once again", "every now and then"]
+  },
+  {
+    id: "glad",
+    category: "7 - How embarrassing",
+    swedish: { main: "glad", alternatives: ["lycklig", "munter"] },
+    english: { main: "cheerful", alternatives: ["happy", "merry"] },
+    multipleChoice: ["sad", "angry", "worried", "nervous", "disappointed"]
+  },
+  {
+    id: "att-ga",
+    category: "7 - How embarrassing",
+    swedish: { main: "att gå", alternatives: ["att promenera"] },
+    english: { main: "to go", alternatives: ["to walk"] },
+    multipleChoice: ["to run", "to stay", "to sit", "to stand", "to sleep"]
+  },
+  {
+    id: "borta",
+    category: "7 - How embarrassing",
+    swedish: { main: "borta", alternatives: ["försvunnen"] },
+    english: { main: "gone", alternatives: ["missing", "away"] },
+    multipleChoice: ["present", "nearby", "available", "visible", "found"]
+  },
+  {
+    id: "att-ta",
+    category: "7 - How embarrassing",
+    swedish: { main: "att ta", alternatives: ["att plocka"] },
+    english: { main: "to take", alternatives: ["to grab"] },
+    multipleChoice: ["to give", "to leave", "to bring", "to lend", "to send"]
+  },
+  {
+    id: "snabb",
+    category: "7 - How embarrassing",
+    swedish: { main: "snabb", alternatives: ["kvick", "rask"] },
+    english: { main: "quick", alternatives: ["fast", "rapid"] },
+    multipleChoice: ["slow", "late", "weak", "careful", "quiet"]
+  },
+  {
+    id: "en-blick",
+    category: "7 - How embarrassing",
+    swedish: { main: "en blick", alternatives: ["en titt"] },
+    english: { main: "a look", alternatives: ["a glance"] },
+    multipleChoice: ["a sound", "a smile", "a word", "a thought", "a touch"]
+  },
+  {
+    id: "att-se",
+    category: "7 - How embarrassing",
+    swedish: { main: "att se", alternatives: ["att betrakta"] },
+    english: { main: "to see", alternatives: ["to look at"] },
+    multipleChoice: ["to hear", "to smell", "to touch", "to taste", "to feel"]
+  },
+  {
+    id: "ett-lappstift",
+    category: "7 - How embarrassing",
+    swedish: { main: "ett läppstift", alternatives: [] },
+    english: { main: "a lipstick", alternatives: [] },
+    multipleChoice: ["a lip balm", "a lip gloss", "a mascara", "an eyeliner", "a foundation"]
+  },
+  {
+    id: "kar-i",
+    category: "7 - How embarrassing",
+    swedish: { main: "kär i", alternatives: ["förälskad i"] },
+    english: { main: "in love with", alternatives: [] },
+    multipleChoice: ["satisfied with", "afraid of", "jealous of", "disappointed in", "worried about"]
+  },
+  {
+    id: "innan",
+    category: "7 - How embarrassing",
+    swedish: { main: "innan", alternatives: ["före"] },
+    english: { main: "before", alternatives: ["prior to"] },
+    multipleChoice: ["after", "during", "since", "until", "while"]
+  },
+  {
+    id: "att-somna",
+    category: "7 - How embarrassing",
+    swedish: { main: "att somna", alternatives: [] },
+    english: { main: "to fall asleep", alternatives: ["to drift off"] },
+    multipleChoice: ["to wake up", "to get up", "to lie down", "to dream", "to stay awake"]
+  },
+  {
+    id: "igar-kvall",
+    category: "7 - How embarrassing",
+    swedish: { main: "igår kväll", alternatives: [] },
+    english: { main: "last night", alternatives: ["yesterday evening"] },
+    multipleChoice: ["this morning", "last week", "tomorrow night", "this afternoon", "yesterday morning"]
+  },
+  {
+    id: "faktiskt",
+    category: "7 - How embarrassing",
+    swedish: { main: "faktiskt", alternatives: ["i själva verket"] },
+    english: { main: "actually", alternatives: ["in fact"] },
+    multipleChoice: ["perhaps", "probably", "suddenly", "usually", "eventually"]
+  },
+  {
+    id: "jag-skulle-vara",
+    category: "7 - How embarrassing",
+    swedish: { main: "jag skulle vara", alternatives: ["jag vore"] },
+    english: { main: "I would be", alternatives: ["I'd be"] },
+    multipleChoice: ["I have been", "I will be", "I should have been", "I used to be", "I am"]
+  },
+  {
+    id: "tacksam",
+    category: "7 - How embarrassing",
+    swedish: { main: "tacksam", alternatives: ["uppskattande"] },
+    english: { main: "grateful", alternatives: ["thankful"] },
+    multipleChoice: ["angry", "disappointed", "worried", "confused", "ashamed"]
+  },
+  {
+    id: "att-forestalla-sig",
+    category: "7 - How embarrassing",
+    swedish: { main: "att föreställa sig", alternatives: ["att tänka sig"] },
+    english: { main: "to imagine", alternatives: ["to picture"] },
+    multipleChoice: ["to remember", "to forget", "to explain", "to notice", "to discover"]
+  },
+  {
+    id: "att-ge-sig-av-till",
+    category: "7 - How embarrassing",
+    swedish: { main: "att ge sig av till", alternatives: ["att bege sig till"] },
+    english: { main: "to set off for", alternatives: ["to leave for", "to head for"] },
+    multipleChoice: ["to arrive at", "to return from", "to stay at", "to look for", "to wait for"]
+  },
+  {
+    id: "att-inse",
+    category: "7 - How embarrassing",
+    swedish: { main: "att inse", alternatives: ["att förstå", "att komma underfund med"] },
+    english: { main: "to realise", alternatives: ["to realize", "to become aware"] },
+    multipleChoice: ["to forget", "to imagine", "to explain", "to wonder", "to pretend"]
+  },
+  {
+    id: "att-ha-skickat",
+    category: "7 - How embarrassing",
+    swedish: { main: "att ha skickat", alternatives: [] },
+    english: { main: "to have sent", alternatives: [] },
+    multipleChoice: ["to have received", "to have written", "to have deleted", "to have read", "to have lost"]
+  },
+  {
+    id: "att-traffa-pa",
+    category: "7 - How embarrassing",
+    swedish: { main: "att träffa på", alternatives: ["att stöta på", "att råka möta"] },
+    english: { main: "to run into", alternatives: ["to bump into", "to come across"] },
+    multipleChoice: ["to look after", "to get along with", "to wait for", "to talk about", "to search for"]
+  },
+  {
+    id: "tursam",
+    category: "7 - How embarrassing",
+    swedish: { main: "tursam", alternatives: ["lyckosam"] },
+    english: { main: "lucky", alternatives: ["fortunate"] },
+    multipleChoice: ["unlucky", "unfortunate", "careless", "unhappy", "unsuccessful"]
+  },
+  {
+    id: "oturs",
+    category: "7 - How embarrassing",
+    swedish: { main: "oturs-", alternatives: ["olycks-"] },
+    english: { main: "unlucky", alternatives: ["unfortunate"] },
+    multipleChoice: ["lucky", "fortunate", "successful", "cheerful", "hopeful"]
+  },
   // Chapter 8: Shameless
   {
     id: "skamlos",
